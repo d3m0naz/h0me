@@ -356,3 +356,6 @@ h2 .arg { color: var(--cyan); }
 .top .lang a { display: inline-block; width: 22px; height: 15px; border-radius: 2px; opacity: .5; overflow: hidden; line-height: 0; }
 .top .lang a:hover, .top .lang a[aria-current] { opacity: 1; outline: 1px solid var(--line2, var(--line)); }
 .top .lang svg { width: 100%; height: 100%; display: block; }
+
+.since { font-family: var(--mono); font-size: .8rem; color: var(--dim); margin: -8px 0 18px; }
+.since #since { color: var(--violet); font-variant-numeric: tabular-nums; }
