@@ -1,7 +1,29 @@
 # ai@oliverheld.com
 
-Statische Website (HTML/CSS, kein Build-Framework). Quelle in `site/`, live auf
-https://oliverheld.com über GitHub Pages (Repo `d3m0naz/h0me`, Branch `gh-pages`).
+Statische Website (HTML/CSS, kein Build-Framework, nur ein Python-Skript für die Dokus).
+Quelle in `site/`, live auf https://oliverheld.com über GitHub Pages (Repo `d3m0naz/h0me`, Branch `gh-pages`).
+
+## Befehle
+
+- Dokus und Demos neu bauen: `python3 tools/build_doku.py` (schreibt `site/doku/`, `site/de/doku/`, `site/demo/`).
+  Die zwei handgeschriebenen Dokus (siehe Sprachen) werden nicht gebaut.
+- Impressum-SVG: siehe Abschnitt Impressum (braucht die gitignorte `impressum.txt`).
+- Tests und Linter: keine vorhanden. Prüfung über die Asserts in `build_doku.py` und per Screenshot.
+- Lokal zeigen: `open site/index.html` (bzw. `preview.html`), Screenshots siehe Werkzeuge.
+- Deploy: siehe Abschnitt Deploy.
+
+## Architektur
+
+Der Datenfluss, der aus mehreren Dateien besteht:
+
+- `pool/` (deutsch) und `pool/en/` (englisch) sind die Quellen der Dokus. Die Originale bleiben unverändert.
+- `tools/build_doku.py` macht daraus `site/` (siehe Dokus und Demos): Site-Kopf und -Fuß, Farben über
+  `theme_vars()`/`PAL`, Textkorrekturen über `REPLACE`, `STORAGE`/`FONTS` entfernen localStorage und
+  Google-Fonts, `NAMES` und `SKIP` steuern Dateinamen und Auslassungen, `DEMOS` werden ohne Doku-Kopf gebaut.
+- `site/` ist die einzige veröffentlichte Ausgabe. Was nicht committet ist, geht nicht live.
+- `preview.html` ist eine Kopie von `index.html`, keine Ableitung. Beide müssen gleich sein.
+- Jede Seite hat Kopf, Flaggen-Umschalter, Theme-Knopf (`theme.js`) und Footer. Änderungen am Kopf
+  oder Fuß betreffen deshalb jede Seite in beiden Sprachen.
 
 ## Harte Regeln
 
@@ -35,12 +57,15 @@ https://oliverheld.com über GitHub Pages (Repo `d3m0naz/h0me`, Branch `gh-pages
   der `aria-label`-Beschreibung des `.term` nachziehen.
 - `ueber-mich.html`: finger, `#werdegang` (C116 → … → Arch-Derivat „btw“), `#damals`
   (früherer Redirect auf thewebsiteisdown.com).
-- Funfact Domain: registriert 2001-12-07 (25 Jahre am 07.12.2026), erste eigene Website
-  21.11.2026. Steht als `whois`-Block in `#damals` und als neofetch-Zeile `domain`.
-  Feste Daten statt „gestern“ o. Ä., damit der Text nicht veraltet.
 - `docs.html`: `.inc`-Karten auf `doku/*`. In der Meta-Zeile nach `ki-generiert` steht
   `<span class="ok">✓ umgesetzt</span>`, wenn die Doku in echt umgesetzt wurde, sonst `<span class="draft">○ ungetestet</span>` (amber, z. B. Matrix-Stack). Neue Doku → Karte hier und Peek/Zähler
   der Docs-Karte in `index.html` anpassen.
+- Startseite (Hero, `index.html` / `de/index.html`): Kicker `// mostly ai-generated …`, dann der Slogan
+  in Großschreibung wie im Text (EN „We built what will replace us.“, DE „Die Schöpfung überlebt ihren Schöpfer.“).
+  Nicht in Kleinbuchstaben umwandeln. Zeitgebundene Zeilen darunter stehen in „Startseiten-Inhalte“.
+- `preview.html` ist eine `noindex`-Kopie von `index.html` (zum Prüfen vor dem Veröffentlichen).
+  Bei jeder Änderung an `index.html` auch `preview.html` angleichen.
+- Mobil (≤ 600 px): `.pipe .nw` darf umbrechen (Pipeline-Zeile unter der Hero), sonst scrollt die Seite seitlich.
 - Wording: „Incidents“ statt „Probleme“ (Startseite, Docs).
 - `projekte.html`: Repo-Karten, Thumbnails lokal in `assets/thumbs/`.
 - `musik.html`, `impressum.html`, `datenschutz.html` (geht von Hosting auf GitHub Pages aus).
@@ -65,6 +90,9 @@ https://oliverheld.com über GitHub Pages (Repo `d3m0naz/h0me`, Branch `gh-pages
 - Die zwei handgeschriebenen Dokus `nas-sata-controller-ausfall` und `radius-opnsense-unifi`
   werden vom Build nicht erzeugt. Sie liegen als Kopien in `site/doku/` (EN) und `site/de/doku/` (DE).
   Änderungen in beiden Dateien nachziehen.
+  Pfade dort: in `site/doku/` (EN) `../assets/` für `theme.js`, Favicon und Stil; in `site/de/doku/` (DE)
+  `../../assets/`. Falsche Pfade lassen `theme.js` ins Leere laufen, dann funktioniert der Dunkel-Modus nicht
+  (passiert schon einmal). Der Kopf braucht das `.vlb .lang`-CSS (Flaggen), das der Build sonst mitliefert.
 - Script-Ausgaben und Konfigurationsdateien in den Dokus bleiben in der Originalsprache
   (echte Artefakte), mit einem Hinweis auf der englischen Seite.
 
@@ -104,17 +132,36 @@ fontTools braucht eine venv (`python3 -m venv … && pip install fonttools`).
 Nach Änderung `width`/`height` des `<img>` in `site/impressum.html` prüfen.
 Das SVG hat feste helle Farben, die `.imprint`-Box ist in beiden Themes dunkel.
 
+## Startseiten-Inhalte (zeitgebunden, Stand 2026-12)
+
+Diese Zeilen sind Inhalt, keine Regeln, und veralten. Vor Änderungen prüfen, ob das Datum schon vorbei ist.
+
+- Zähler: `..using ai since <span id="since" data-start="2026-09-22T00:00:00Z">`, Start des Zählers ist der
+  Release von Opus 5.5 (laut Claude-Docs 22. September 2026, Uhrzeit unbekannt, deshalb 00:00 UTC).
+  Der Zähler läuft per Inline-Skript jede Sekunde, ohne Speicher.
+- Jahrestag: `25 years of oliverheld.com on December 7, 2026.` bzw. `25 Jahre oliverheld.com am 7. Dezember 2026.`
+  Die „25“ ist in `.since .red` rot. Nach dem 07.12.2026 Zeile entfernen oder ersetzen.
+- Funfact Domain: registriert 2001-12-07, erste eigene Website 21.11.2026. Steht als `whois`-Block in
+  `#damals` (`ueber-mich.html`) und als neofetch-Zeile `domain`. Feste Daten statt „gestern“ o. Ä.
+- neofetch-Box: `nas` (Debian, OMV, IronWolf 12tb), `disks` (toshiba n300 18tb · toshiba n300 6tb),
+  Kommentar `# all disks contain 80% garbage` (DE: `# alle platten bestehen zu 80% aus müll`),
+  `ghostwr.` mit `claude haiku 5.5` (das Modell, das die Seiten schreibt).
+  Jede neofetch-Änderung auch in der `aria-label`-Beschreibung des `.term` nachziehen.
+
 ## Deploy
 
-`tools/deploy.sh` macht es im Prinzip. Aus der Claude-Sandbox scheitert SSH-Push, deshalb:
+Erst nach „publish“ (bzw. „pub“). Der Remote `origin` ist HTTPS (`https://github.com/d3m0naz/h0me.git`);
+SSH scheitert aus der Sandbox. `gh-pages` wird aus dem committeten `site/` gebaut: live geht nur, was committet ist.
+
+`sh tools/deploy.sh` macht den Push-Teil (Schritte 2–4 unten) ohne den Credential-Helper-Umweg. Wenn der
+Push über HTTPS nach Auth verlangt, den manuellen Block nehmen. Vorher committen, das Skript committet nicht.
 
 ```sh
-git add site tools/build_doku.py && git commit -m "…"
-git remote set-url origin https://github.com/d3m0naz/h0me.git
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin main
+git add <geänderte Dateien>          # nicht tools/__pycache__/ mitcommitten
+git -c user.name=d3m0naz -c user.email=11614755+d3m0naz@users.noreply.github.com commit -m "…" -m "Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>"
+git push origin main
 git branch -f gh-pages "$(git subtree split --prefix site 2>/dev/null)"
 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -f origin gh-pages
-git remote set-url origin git@github.com:d3m0naz/h0me.git
 ```
 
 Danach warten, bis `gh api repos/d3m0naz/h0me/pages/builds/latest --jq .status` `built`
@@ -130,5 +177,6 @@ Custom Domain über `site/CNAME`, HTTPS erzwungen.
 - Screenshots: `tools/shot/shot.swift` (WKWebView, mit `swiftc` kompilieren),
   `shot <datei|url> <out.png> <w> <h> [dark]`. Zum Scrollen eine Kopie mit
   `<script>scrollTo(…)</script>` nehmen. Canvas-/rAF-Inhalte erscheinen evtl. nicht.
+- `tools/deploy.sh` (Push-Teil des Deploys, siehe oben).
 - `grep` ist auf `rg` aliasiert (respektiert .gitignore) → `command grep` nutzen.
 - Kein nacktes `sleep 60`, stattdessen `until …; do sleep 5; done`.
