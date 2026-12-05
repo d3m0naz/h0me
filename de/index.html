@@ -32,6 +32,7 @@
     <div>
       <p class="kicker">// größtenteils <em>ki-generiert</em>. die incidents glücklicherweise nicht.</p>
       <p class="slogan">Die Schöpfung überlebt ihren Schöpfer.</p>
+      <p class="since">Mensch nutzt ki seit <span id="since" data-start="2026-09-22T00:00:00Z" title="Claude Opus 5.5 wurde am 22. September 2026 veröffentlicht">22. Sep 2026</span></p>
       <p class="since"><span class="red">25</span> Jahre oliverheld.com am 7. Dezember 2026.</p>
       <h1 id="t">Echtes Leben.<br><span class="syn">Synthetischer Output.</span></h1>
       <p class="lead">Hinter <b class="me">oliverheld.com</b> steckt tatsächlich ein Mensch mit Homelab, zu vielen offenen
@@ -117,5 +118,19 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var el = document.getElementById('since');
+  if (!el) return;
+  var t0 = Date.parse(el.getAttribute('data-start'));
+  function tick() {
+    var s = Math.max(0, Math.floor((Date.now() - t0) / 1000));
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    el.textContent = d + 'd ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 </body>
 </html>
