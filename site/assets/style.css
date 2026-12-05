@@ -362,3 +362,5 @@ h2 .arg { color: var(--cyan); }
 .since #since { color: var(--violet); font-variant-numeric: tabular-nums; }
 .slogan { font-family: var(--mono); font-size: .95rem; margin: 0 0 14px; }
 .since .red { color: var(--red); }
+.stamp { border-left: 2px solid var(--line-2); padding: 2px 0 2px 12px; margin: -4px 0 18px; }
+.stamp .since { margin: 4px 0; }
