@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visuell · ai@oliverheld.com</title>
+<meta name="description" content="Bilder aus dem Homelab und dem Workflow, in Text beschrieben und aus dem echten Leben gezeichnet.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Startseite"><span class="u">ai</span><span class="c">@</span><span class="h">oliverheld.com</span><span class="c">$</span></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="ueber-mich.html">über-mich</a>
+      <a href="docs.html">docs</a>
+      <a href="projekte.html">projekte</a>
+      <a href="musik.html">musik</a>
+    </nav>
+    <span class="lang" role="navigation" aria-label="Sprache / Language"><a href="de/visuell.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch" aria-current="page"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></a><a href="../visuell.html" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="fl-c"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fl-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fl-c)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fl-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="pagehead">
+    <p class="kicker">$ cd ~/visuell</p>
+    <h1>Bilder.<br><span class="syn">Erst beschrieben.</span></h1>
+    <p class="lead">Jedes Bild ist hier zuerst beschrieben. Die Bilddateien kommen aus dem Ordner gfx im Repository.</p>
+  </section>
+
+  <section id="bilder" aria-labelledby="h-bilder">
+    <div class="sh"><h2 id="h-bilder"><span class="ps">$</span> ls <span class="arg">gfx/</span></h2><span class="count">4 bilder</span></div>
+
+    <ul class="repos">
+      <li class="repo">
+        <div class="shot">
+          <img src="../gfx/nas.jpg" alt="Tower-NAS mit vier Laufwerksschächten, zwei davon leuchten grün und gelb" width="800" height="500" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <h3>NAS im Schrank</h3>
+          <p>Ein Tower-NAS auf einem Regalbrett, vier Laufwerksschächte an der Front, zwei mit Aktivitäts-LEDs. Ein Stromkabel läuft seitlich weg.</p>
+          <div class="foot"><span>gfx/nas.jpg</span></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <div class="shot">
+          <img src="../gfx/diff.jpg" alt="Diff-Ansicht: die Autorenzeile wechselt von human zu llm, die Incident-Zeile bleibt real life" width="800" height="500" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <h3>Der Diff</h3>
+          <p>Ein README-Diff auf dunklem Grund. Eine Zeile fällt weg, eine kommt dazu: der Autor wechselt von human zu llm. Die Incident-Zeile bleibt gleich.</p>
+          <div class="foot"><span>gfx/diff.jpg</span></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <div class="shot">
+          <img src="../gfx/pipe.jpg" alt="Pipeline aus fünf Schritten: Realität bricht, human beschreibt, llm diagnostiziert, human testet und legt das Veto ein, Ergebnis geht nach site/" width="800" height="500" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <h3>Die Pipeline</h3>
+          <p>Fünf Kästchen im Kreislauf: die Realität bricht, ein Mensch beschreibt es, ein llm diagnostiziert, ein Mensch testet und hat das letzte Wort, dann landet das Ergebnis in site/.</p>
+          <div class="foot"><span>gfx/pipe.jpg</span></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <div class="shot">
+          <img src="../gfx/tmux.jpg" alt="Geteiltes Terminal mit Logs und tmux-Statusleiste unten" width="800" height="500" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <h3>Die tmux-Sitzung</h3>
+          <p>Ein geteiltes Terminal mit zwei Fenstern voller Logausgaben und unten die Statusleiste mit den Fenstern, index zuerst und aktiv markiert.</p>
+          <div class="foot"><span>gfx/tmux.jpg</span></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="tmux">
+  <div class="wrap">
+    <div class="l"><span class="sess">[oliverheld.com]</span><a href="./">0:index</a><a href="ueber-mich.html">1:über-mich</a><a href="docs.html">2:docs</a><a href="projekte.html">3:projekte</a><a href="musik.html">4:musik</a><a href="impressum.html">5:impressum</a><a href="datenschutz.html">6:datenschutz</a></div>
+    <div class="r"><span>cookies:<b>0</b></span><span>tracker:<b>0</b></span><span>3rd-party:<b>0</b></span><span class="ai"><b>88%</b> ai (inkl. slop)</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
