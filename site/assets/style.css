@@ -364,3 +364,6 @@ h2 .arg { color: var(--cyan); }
 .since .red { color: var(--red); }
 .stamp { border-left: 2px solid var(--line-2); padding: 2px 0 2px 12px; margin: -4px 0 18px; }
 .stamp .since { margin: 4px 0; }
+
+/* Preview: git-log-Zeilen dürfen auf dem Handy umbrechen */
+@media (max-width: 600px) { .log.gl > span { white-space: normal; } }
