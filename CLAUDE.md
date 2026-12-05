@@ -136,7 +136,7 @@ Das SVG hat feste helle Farben, die `.imprint`-Box ist in beiden Themes dunkel.
 
 Diese Zeilen sind Inhalt, keine Regeln, und veralten. Vor Änderungen prüfen, ob das Datum schon vorbei ist.
 
-- Zähler: `..using ai since <span id="since" data-start="2026-09-22T00:00:00Z">`, Start des Zählers ist der
+- Zähler: `Human is using ai since <span id="since" data-start="2026-09-22T00:00:00Z">`, Start des Zählers ist der
   Release von Opus 5.5 (laut Claude-Docs 22. September 2026, Uhrzeit unbekannt, deshalb 00:00 UTC).
   Der Zähler läuft per Inline-Skript jede Sekunde, ohne Speicher.
 - Jahrestag: `25 years of oliverheld.com on December 7, 2026.` bzw. `25 Jahre oliverheld.com am 7. Dezember 2026.`
