@@ -1,0 +1,485 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Headscale on my own VPS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,600;87,750&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Runbook – feste Inhaltsleiste links, eine Lesespalte rechts, Schritte als echte Reihenfolge */
+:root {
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --fg: #16201b;
+  --muted: #56635c;
+  --line: #d6ddd8;
+  --accent: #0b6b4c;
+  --accent-soft: #e1efe8;
+  --code-bg: #eaeeeb;
+  --warn: #8a5a00;
+  --warn-soft: #fbf0d9;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111714; --surface: #18201c; --fg: #e2e9e5; --muted: #9aa8a0; --line: #2c3832;
+    --accent: #5ec89d; --accent-soft: #1b3229; --code-bg: #1d2622; --warn: #e8b04b; --warn-soft: #33290f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111714; --surface: #18201c; --fg: #e2e9e5; --muted: #9aa8a0; --line: #2c3832;
+  --accent: #5ec89d; --accent-soft: #1b3229; --code-bg: #1d2622; --warn: #e8b04b; --warn-soft: #33290f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 32px; }
+@media (min-width: 960px) { .wrap { grid-template-columns: 232px minmax(0, 1fr); gap: 56px; } }
+
+header.top { max-width: 1120px; margin: 0 auto; padding-block: 48px 32px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 750; font-stretch: 87%; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.05; margin: 12px 0 16px; text-wrap: balance; letter-spacing: -.01em; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 1.07rem; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font: 13px/1.4 var(--font-mono); color: var(--muted); }
+
+nav.toc { font-size: 14px; }
+@media (min-width: 960px) { nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; } }
+nav.toc details { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+nav.toc summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; }
+nav.toc summary::-webkit-details-marker { display: none; }
+@media (min-width: 960px) { nav.toc details { border: 0; background: transparent; } nav.toc summary { padding: 0 0 10px; pointer-events: none; } }
+nav.toc ol { list-style: none; margin: 0; padding: 0 14px 12px; display: grid; gap: 2px; counter-reset: t; }
+@media (min-width: 960px) { nav.toc ol { padding: 0; } }
+nav.toc li a { display: grid; grid-template-columns: 2.2em 1fr; padding: 4px 0; color: var(--muted); text-decoration: none; }
+nav.toc li a:hover { color: var(--fg); }
+nav.toc li a .n { font: 12px/1.7 var(--font-mono); color: var(--accent); }
+nav.toc .grp { margin-top: 10px; font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 0; }
+
+main { min-width: 0; max-width: 760px; }
+section { padding-block: 8px 28px; scroll-margin-top: 24px; }
+section + section { border-top: 1px solid var(--line); padding-top: 28px; }
+h2 { font-family: var(--font-display); font-weight: 600; font-stretch: 87%; font-size: 1.55rem; line-height: 1.2; margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; text-wrap: balance; }
+h2 .n { font: 500 14px/1 var(--font-mono); color: var(--accent); }
+h3 { font-size: 1rem; font-weight: 600; margin: 22px 0 6px; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 12px; }
+ul, ol { padding-left: 1.3em; margin: 0 0 12px; }
+li + li { margin-top: 4px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+
+.pill { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pill.req { color: var(--accent); border-color: var(--accent); }
+
+.code { position: relative; margin: 10px 0 16px; }
+.code .label { font: 12px/1 var(--font-mono); color: var(--muted); padding: 0 0 6px; display: block; overflow-wrap: anywhere; }
+.code pre { margin: 0; background: var(--code-bg); border-radius: 6px; padding: 14px 16px; overflow-x: auto; font: 13.5px/1.6 var(--font-mono); tab-size: 2; }
+.code pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.code .c { color: var(--muted); }
+.copy { position: absolute; right: 8px; bottom: calc(100% - 26px - 22px); font: 500 12px/1 var(--font-body); padding: 6px 9px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.code .label + .copy { bottom: auto; top: 26px; }
+.code > .copy:first-child { top: 6px; bottom: auto; }
+.copy:hover { color: var(--fg); }
+.code:has(.copy) pre { padding-right: 76px; }
+
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0 16px; max-width: 68ch; }
+.note.warn { border-color: var(--warn); background: var(--warn-soft); }
+.note strong:first-child { display: block; font-size: .85rem; letter-spacing: .02em; margin-bottom: 2px; }
+.note.warn strong:first-child { color: var(--warn); }
+.note p:last-child { margin-bottom: 0; }
+
+.table { overflow-x: auto; margin: 10px 0 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 12px/1.3 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+td code { white-space: nowrap; }
+
+.checks { list-style: none; padding: 0; display: grid; gap: 6px; }
+.checks li { position: relative; padding-left: 1.6em; margin-top: 0; }
+.checks li::before { content: "□"; position: absolute; left: 0; top: 0; color: var(--accent); font-family: var(--font-mono); }
+
+footer { max-width: 1120px; margin: 48px auto 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<header class="top">
+  <div class="eyebrow">Runbook · Debian 13 · headscale + Caddy</div>
+  <h1>Headscale on a fresh VPS</h1>
+  <p class="lede">Your own coordination server for Tailscale clients: from a fresh Debian server through hardening and a reverse proxy with automatic TLS, up to ACLs and an optional exit node.</p>
+  <div class="meta"><span>Beispielwerte: RFC 5737 / 3849 / 2606</span><span>As of: November 2026</span></div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <details open id="toc-details">
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#platzhalter"><span class="n">00</span>Placeholders</a></li>
+        <li class="grp">Prepare the server</li>
+        <li><a href="#dns"><span class="n">01</span>DNS records</a></li>
+        <li><a href="#admin"><span class="n">02</span>Admin user &amp; SSH</a></li>
+        <li><a href="#updates"><span class="n">03</span>Automatic updates</a></li>
+        <li><a href="#firewall"><span class="n">04</span>Firewall &amp; fail2ban</a></li>
+        <li><a href="#system"><span class="n">05</span>Kernel &amp; services</a></li>
+        <li class="grp">headscale</li>
+        <li><a href="#install"><span class="n">06</span>Install</a></li>
+        <li><a href="#config"><span class="n">07</span>Configure</a></li>
+        <li><a href="#caddy"><span class="n">08</span>Caddy &amp; TLS</a></li>
+        <li><a href="#verwaltung"><span class="n">09</span>Users &amp; keys</a></li>
+        <li><a href="#clients"><span class="n">10</span>Connect clients</a></li>
+        <li class="grp">Optional</li>
+        <li><a href="#acl"><span class="n">11</span>ACLs</a></li>
+        <li><a href="#exit"><span class="n">12</span>Exit-Node</a></li>
+        <li class="grp">Operations</li>
+        <li><a href="#backup"><span class="n">13</span>Backup</a></li>
+        <li><a href="#debug"><span class="n">14</span>Troubleshooting</a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main>
+    <section id="platzhalter">
+      <h2><span class="n">00</span>Placeholders</h2>
+      <p>All values in this guide are examples from the reserved documentation ranges. Replace them with your own before copying.</p>
+      <div class="table"><table>
+        <thead><tr><th>Placeholder</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>hs.example.com</code></td><td>Public name of the headscale server</td></tr>
+          <tr><td><code>ts.example.com</code></td><td>MagicDNS domain for devices in the tailnet. Must differ from the server domain.</td></tr>
+          <tr><td><code>203.0.113.10</code></td><td>Public IPv4 of the VPS</td></tr>
+          <tr><td><code>2001:db8::10</code></td><td>Public IPv6 of the VPS</td></tr>
+          <tr><td><code>admin</code></td><td>Your admin user on the server</td></tr>
+          <tr><td><code>alice</code>, <code>bob</code></td><td>headscale users, usually one user per device or person</td></tr>
+          <tr><td><code>100.64.0.X</code></td><td>Tailnet IP of a device, from <code>headscale nodes list</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Requirements: a VPS with a fresh Debian 13 (trixie), root access via SSH, and a domain whose DNS you can manage.</p>
+    </section>
+
+    <section id="dns">
+      <h2><span class="n">01</span>DNS records <span class="pill req">required</span></h2>
+      <p>Create two records with your DNS provider. Caddy only gets the TLS certificate once the name points to the server.</p>
+      <div class="table"><table>
+        <thead><tr><th>Name</th><th>Type</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td><code>hs.example.com</code></td><td>A</td><td><code>203.0.113.10</code></td></tr>
+          <tr><td><code>hs.example.com</code></td><td>AAAA</td><td><code>2001:db8::10</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>You don't need a record for <code>ts.example.com</code>. MagicDNS only resolves these names inside the tailnet.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>dig +short hs.example.com A
+dig +short hs.example.com AAAA</code></pre></div>
+    </section>
+
+    <section id="admin">
+      <h2><span class="n">02</span>Admin user &amp; SSH <span class="pill req">required</span></h2>
+      <p>Log in as root, set the hostname and create your own admin user with sudo.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>apt update &amp;&amp; apt full-upgrade -y
+hostnamectl set-hostname hs
+sed -i 's/^127\.0\.1\.1.*/127.0.1.1 hs.example.com hs/' /etc/hosts
+
+adduser admin
+usermod -aG sudo admin
+echo 'admin ALL=(ALL:ALL) ALL' &gt; /etc/sudoers.d/90-admin
+chmod 440 /etc/sudoers.d/90-admin
+visudo -c</code></pre></div>
+      <p>From your own machine, install the SSH key and test the login:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>ssh-copy-id admin@hs.example.com
+ssh admin@hs.example.com</code></pre></div>
+      <h3>Harden SSH</h3>
+      <div class="code"><span class="label">/etc/ssh/sshd_config.d/10-hardening.conf</span><button class="copy" type="button">Copy</button><pre><code>PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no</code></pre></div>
+      <div class="code"><span class="label">/etc/ssh/sshd_config.d/20-extra.conf</span><button class="copy" type="button">Copy</button><pre><code>AllowUsers admin
+MaxAuthTries 3
+X11Forwarding no
+AllowAgentForwarding no</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></pre></div>
+      <div class="note warn"><strong>Avoid locking yourself out</strong><p>Keep the current session open and test the key login in a second terminal before closing it. From here on, everything runs as <code>admin</code> with <code>sudo</code>.</p></div>
+    </section>
+
+    <section id="updates">
+      <h2><span class="n">03</span>Automatic updates <span class="pill req">required</span></h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y unattended-upgrades</code></pre></div>
+      <div class="code"><span class="label">/etc/apt/apt.conf.d/20auto-upgrades</span><button class="copy" type="button">Copy</button><pre><code>APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";</code></pre></div>
+      <div class="code"><span class="label">/etc/apt/apt.conf.d/52unattended-reboot</span><button class="copy" type="button">Copy</button><pre><code>Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:00";</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo unattended-upgrade --dry-run --debug 2&gt;&amp;1 | tail -n 20</code></pre></div>
+      <p>unattended-upgrades only updates packages from the Debian sources. You have to update headscale (its own <code>.deb</code>) and Tailscale (its own repo) yourself.</p>
+    </section>
+
+    <section id="firewall">
+      <h2><span class="n">04</span>Firewall &amp; fail2ban <span class="pill req">required</span></h2>
+      <p>All incoming traffic is blocked except SSH (rate-limited) and HTTP/HTTPS for Caddy.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw limit 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status verbose</code></pre></div>
+      <h3>fail2ban</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y fail2ban python3-systemd</code></pre></div>
+      <div class="code"><span class="label">/etc/fail2ban/jail.local</span><button class="copy" type="button">Copy</button><pre><code>[DEFAULT]
+backend   = systemd
+banaction = ufw
+
+[sshd]
+enabled = true</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd</code></pre></div>
+    </section>
+
+    <section id="system">
+      <h2><span class="n">05</span>Kernel &amp; services <span class="pill">recommended</span></h2>
+      <div class="code"><span class="label">/etc/sysctl.d/99-hardening.conf</span><button class="copy" type="button">Copy</button><pre><code><span class="c"># loose instead of strict, so that a later exit node works</span>
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.default.accept_redirects = 0
+net.ipv6.conf.all.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv6.conf.all.accept_source_route = 0
+net.ipv4.tcp_syncookies = 1
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+kernel.kptr_restrict = 2
+kernel.dmesg_restrict = 1</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo sysctl --system &gt;/dev/null</code></pre></div>
+      <h3>Disable LLMNR and mDNS</h3>
+      <p>Only needed if <code>systemd-resolved</code> is running (<code>systemctl is-active systemd-resolved</code>).</p>
+      <div class="code"><span class="label">/etc/systemd/resolved.conf.d/no-llmnr.conf</span><button class="copy" type="button">Copy</button><pre><code>[Resolve]
+LLMNR=no
+MulticastDNS=no</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl restart systemd-resolved</code></pre></div>
+      <h3>Remove unnecessary packages</h3>
+      <p>Many VPS images ship with a mail server. If the server shouldn't send any mail:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt purge -y 'exim4*' logwatch &amp;&amp; sudo apt autoremove -y</code></pre></div>
+    </section>
+
+    <section id="install">
+      <h2><span class="n">06</span>Install headscale <span class="pill req">required</span></h2>
+      <p>headscale has no apt repo. The official <code>.deb</code> from the GitHub releases contains the binary, the systemd unit and an example configuration. Read the <a href="https://github.com/juanfont/headscale/releases">release notes</a> before every update, because config options and CLI flags change between versions.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>VER=$(curl -s https://api.github.com/repos/juanfont/headscale/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
+ARCH=$(dpkg --print-architecture)
+curl -fLo /tmp/headscale.deb "https://github.com/juanfont/headscale/releases/download/v${VER}/headscale_${VER}_linux_${ARCH}.deb"
+sudo apt install -y /tmp/headscale.deb &amp;&amp; rm /tmp/headscale.deb
+headscale version</code></pre></div>
+      <p>For a later update, run the same block again and then restart with <code>sudo systemctl restart headscale</code>.</p>
+    </section>
+
+    <section id="config">
+      <h2><span class="n">07</span>Configure headscale <span class="pill req">required</span></h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo cp /etc/headscale/config.yaml /etc/headscale/config.yaml.orig
+sudoedit /etc/headscale/config.yaml</code></pre></div>
+      <p>Adjust these three values; leave everything else at the default:</p>
+      <div class="code"><span class="label">/etc/headscale/config.yaml (Auszug)</span><button class="copy" type="button">Copy</button><pre><code>server_url: https://hs.example.com
+listen_addr: 127.0.0.1:8080   <span class="c"># local only, Caddy handles TLS</span>
+dns:
+  base_domain: ts.example.com</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl enable --now headscale
+sudo systemctl status headscale --no-pager</code></pre></div>
+    </section>
+
+    <section id="caddy">
+      <h2><span class="n">08</span>Caddy &amp; TLS <span class="pill req">required</span></h2>
+      <p>Caddy is included in Debian, gets the Let's Encrypt certificate itself and forwards to the local headscale port.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y caddy</code></pre></div>
+      <div class="code"><span class="label">/etc/caddy/Caddyfile</span><button class="copy" type="button">Copy</button><pre><code>hs.example.com {
+    reverse_proxy 127.0.0.1:8080
+}</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl reload caddy
+curl -s https://hs.example.com/health</code></pre></div>
+      <p>Expected response: <code>{"status":"pass"}</code>. If the certificate is missing, check DNS and whether port 80 is open.</p>
+    </section>
+
+    <section id="verwaltung">
+      <h2><span class="n">09</span>Users &amp; keys <span class="pill req">required</span></h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo headscale users create alice
+sudo headscale users list
+sudo headscale preauthkeys create --user alice --expiration 24h
+sudo headscale nodes list</code></pre></div>
+      <p>Depending on the version, <code>--user</code> expects the name or the numeric ID from <code>users list</code>. The message "user not found" usually means the user hasn't been created yet.</p>
+      <div class="note"><strong>One user per device</strong><p>ACLs work with users. If you want to grant devices different permissions later, give each one its own user.</p></div>
+    </section>
+
+    <section id="clients">
+      <h2><span class="n">10</span>Connect clients <span class="pill req">required</span></h2>
+      <h3>Linux and macOS (CLI) with a pre-auth key</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo tailscale up --login-server https://hs.example.com --authkey &lt;KEY&gt;</code></pre></div>
+      <ul>
+        <li>macOS app via CLI: <code>/Applications/Tailscale.app/Contents/MacOS/Tailscale up …</code></li>
+        <li>Homebrew: first <code>sudo brew services start tailscale</code>, then <code>tailscale up …</code></li>
+      </ul>
+      <h3>macOS-App (GUI)</h3>
+      <p>Hold down <kbd>⌥</kbd> and click the menu bar icon, then choose <em>Debug → Custom Login Server</em> and enter <code>https://hs.example.com</code>.</p>
+      <h3>iPhone and iPad</h3>
+      <p>In the Tailscale app, tap <em>Log in</em>, then <em>⋯ → Use custom coordination server</em> and enter <code>https://hs.example.com</code>. In older versions the option is under iOS Settings → Tailscale → <em>Alternate Coordination Server URL</em>.</p>
+      <p>The login page shows a registration key. Confirm it on the server:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo headscale nodes register --user alice --key &lt;KEY&gt;</code></pre></div>
+    </section>
+
+    <section id="acl">
+      <h2><span class="n">11</span>ACLs <span class="pill">optional</span></h2>
+      <p>Without a policy, every device can reach every other device. The example implements three typical roles:</p>
+      <div class="table"><table>
+        <thead><tr><th>User</th><th>Role</th><th>Allowed to reach</th></tr></thead>
+        <tbody>
+          <tr><td><code>alice@</code>, <code>bob@</code>, <code>nas@</code></td><td>trusted</td><td>everything</td></tr>
+          <tr><td><code>kiosk@</code></td><td>restricted</td><td>nothing on its own, but reachable</td></tr>
+          <tr><td><code>gast@</code></td><td>guest</td><td>only <code>8096/tcp</code> on the media server</td></tr>
+        </tbody>
+      </table></div>
+      <div class="code"><span class="label">/etc/headscale/acl.hujson</span><button class="copy" type="button">Copy</button><pre><code>{
+  "groups": {
+    <span class="c">// all devices except kiosk and guest</span>
+    "group:trusted": ["alice@", "bob@", "nas@"]
+  },
+  "hosts": {
+    <span class="c">// tailnet IP of the media server</span>
+    "media": "100.64.0.X/32"
+  },
+  "acls": [
+    { "action": "accept", "src": ["group:trusted"], "dst": ["*:*"] },
+    <span class="c">// guest: only the media server, only 8096/tcp</span>
+    { "action": "accept", "src": ["gast@"], "proto": "tcp", "dst": ["media:8096"] }
+    <span class="c">// kiosk@: no rule, may not initiate anything</span>
+  ]
+}</code></pre></div>
+      <ul>
+        <li>ACLs are stateful. Replies to allowed connections always come back, so <code>kiosk@</code> doesn't need its own rule.</li>
+        <li>Allow the media server by IP via <code>hosts</code>, not by user. Otherwise all devices of that user would be reachable on port 8096.</li>
+        <li>The guest needs its own user and doesn't belong in <code>group:trusted</code>.</li>
+        <li>The notation with a trailing <code>@</code> applies from headscale 0.26.</li>
+      </ul>
+      <p>Enable the policy in the config:</p>
+      <div class="code"><span class="label">/etc/headscale/config.yaml (Auszug)</span><button class="copy" type="button">Copy</button><pre><code>policy:
+  mode: file
+  path: /etc/headscale/acl.hujson</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl restart headscale
+journalctl -u headscale -n 20 --no-pager</code></pre></div>
+      <h3>Testing</h3>
+      <p><code>tailscale ping</code> ignores ACLs. Test with plain <code>ping</code> and <code>curl</code>:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="c"># from a trusted device: works</span>
+ping -c2 100.64.0.1
+<span class="c"># from kiosk: blocked</span>
+ping -c2 -W2 100.64.0.2
+<span class="c"># from guest: response from the media server</span>
+curl -sI http://100.64.0.X:8096 | head -1
+<span class="c"># from guest: blocked</span>
+ping -c2 -W2 100.64.0.X</code></pre></div>
+      <p>The guest reaches the media server by IP. The <code>hosts</code> entry only applies to IPv4. Via the MagicDNS name, the client may try IPv6 first and hang.</p>
+      <div class="note warn"><strong>Caution</strong><p>New devices have no access until their user is in <code>group:trusted</code>. A broken policy can lock out the whole tailnet. SSH over the public IP remains the way out.</p></div>
+      <p>If a restricted device should use the exit node, add: <code>{ "action": "accept", "src": ["kiosk@"], "dst": ["autogroup:internet:*"] }</code></p>
+    </section>
+
+    <section id="exit">
+      <h2><span class="n">12</span>Exit node <span class="pill">optional</span></h2>
+      <p>The server forwards all of a client's internet traffic, for example on a foreign Wi-Fi network. For this, a Tailscale client also runs on the server and logs in to your own headscale.</p>
+      <div class="code"><span class="label">Tailscale client from the official repo</span><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg &gt;/dev/null
+curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list | sudo tee /etc/apt/sources.list.d/tailscale.list &gt;/dev/null
+sudo apt update &amp;&amp; sudo apt install -y tailscale</code></pre></div>
+      <div class="code"><span class="label">IP-Forwarding</span><button class="copy" type="button">Copy</button><pre><code>sudo tee /etc/sysctl.d/99-tailscale.conf &gt;/dev/null &lt;&lt;'EOF'
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = 1
+EOF
+sudo sysctl --system &gt;/dev/null</code></pre></div>
+      <div class="code"><span class="label">Firewall</span><button class="copy" type="button">Copy</button><pre><code>WAN=$(ip route show default | awk '{print $5; exit}')
+sudo ufw allow 41641/udp
+sudo ufw route allow in on tailscale0 out on "$WAN"</code></pre></div>
+      <div class="code"><span class="label">Connect and offer the exit node</span><button class="copy" type="button">Copy</button><pre><code>sudo headscale preauthkeys create --user admin --expiration 1h
+sudo tailscale up --login-server https://hs.example.com --authkey &lt;KEY&gt; \
+  --advertise-exit-node --accept-dns=false</code></pre></div>
+      <div class="code"><span class="label">Approve in headscale</span><button class="copy" type="button">Copy</button><pre><code>sudo headscale nodes list
+sudo headscale nodes approve-routes --identifier &lt;ID&gt; --routes 0.0.0.0/0,::/0
+sudo headscale nodes list-routes</code></pre></div>
+      <p>For the server client, create a user first with <code>headscale users create admin</code>. If you use ACLs, this user must be in <code>group:trusted</code>.</p>
+      <h3>Using it</h3>
+      <ul>
+        <li>iPhone: <em>Exit Node → hs</em></li>
+        <li>macOS-App: <em>Exit Nodes → hs</em></li>
+        <li>CLI: <code>tailscale set --exit-node=hs</code></li>
+      </ul>
+      <p>Test: <a href="https://ifconfig.me">ifconfig.me</a> should now show the server's IP.</p>
+      <div class="note"><strong>Updates</strong><p>Tailscale comes from a third-party repo and is not picked up by unattended-upgrades. Either run <code>apt upgrade</code> regularly, or add the origin from <code>apt-cache policy tailscale</code> to <code>Unattended-Upgrade::Origins-Pattern</code>.</p></div>
+    </section>
+
+    <section id="backup">
+      <h2><span class="n">13</span>Backup</h2>
+      <p>These paths are enough to rebuild the server without clients having to log in again:</p>
+      <div class="table"><table>
+        <thead><tr><th>Path</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td><code>/var/lib/headscale/</code></td><td>Database, Noise and DERP keys</td></tr>
+          <tr><td><code>/etc/headscale/config.yaml</code></td><td>Configuration</td></tr>
+          <tr><td><code>/etc/headscale/acl.hujson</code></td><td>Policy, if used</td></tr>
+          <tr><td><code>/etc/caddy/Caddyfile</code></td><td>Reverse proxy</td></tr>
+        </tbody>
+      </table></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl stop headscale
+sudo tar czf ~/headscale-backup-$(date +%F).tar.gz \
+  /var/lib/headscale /etc/headscale /etc/caddy/Caddyfile
+sudo systemctl start headscale</code></pre></div>
+      <p>The archive contains private keys. Only copy it to another machine in encrypted form.</p>
+    </section>
+
+    <section id="debug">
+      <h2><span class="n">14</span>Troubleshooting</h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>journalctl -u headscale -n 50 --no-pager
+journalctl -u caddy -n 50 --no-pager
+sudo fail2ban-client status sshd
+sudo ufw status verbose
+curl -s https://hs.example.com/health</code></pre></div>
+      <h3>Abschluss-Check</h3>
+      <ul class="checks">
+        <li>SSH login only with a key as <code>admin</code>, root login refused</li>
+        <li><code>ufw status</code> shows only 22, 80, 443 (plus 41641/udp with an exit node)</li>
+        <li><code>/health</code> responds with <code>pass</code> over valid TLS</li>
+        <li>At least two clients see each other in <code>tailscale status</code></li>
+        <li>MagicDNS names under <code>ts.example.com</code> resolve</li>
+        <li>Backup is stored off the server</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>All names, domains and addresses are examples (example.com, 203.0.113.0/24, 2001:db8::/32).</footer>
+
+<script>
+document.querySelectorAll('.code .copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = btn.parentElement.querySelector('pre');
+    var text = pre.innerText.replace(/\n$/, '');
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      done('Selected');
+    };
+    try {
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+// start with the table of contents collapsed on narrow screens
+if (window.matchMedia('(max-width: 959px)').matches) {
+  var d = document.getElementById('toc-details'); if (d) d.open = false;
+}
+</script>
+
+</body></html>

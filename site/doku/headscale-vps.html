@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="referrer" content="no-referrer">
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="referrer" content="no-referrer">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
 .vlb{--v-bg:#13161a;--v-line:#262c33;--v-ink:#d4d9d0;--v-muted:#7d8791;--v-dim:#535c66;--v-green:#7ee787;--v-violet:#c49bff;--v-cyan:#79c0ff;--v-on:#0d0f11}
@@ -12,6 +12,10 @@
 .vlb a{color:var(--v-ink);text-decoration:none}.vlb a:hover{color:var(--v-green)}
 .vlb b{color:var(--v-green);font-weight:400}.vlb s{color:var(--v-dim);text-decoration:none}.vlb i{font-style:normal;color:var(--v-violet)}
 .vlb .h{color:var(--v-cyan)}
+.vlb .lang{display:inline-flex;gap:6px;align-items:center}
+.vlb .lang a{display:inline-block;width:22px;height:15px;border-radius:2px;opacity:.55;overflow:hidden;line-height:0}
+.vlb .lang a:hover,.vlb .lang a[aria-current]{opacity:1}
+.vlb .lang svg{width:100%;height:100%;display:block}
 header.vlb,footer.vlb{margin:0;padding:0;max-width:none}  /* allgemeine header/footer-Regeln der Dokus nicht erben */
 footer.vlb-foot{border-top:1px solid var(--v-line);border-bottom:0;margin-top:32px}
 .vlb-foot .sess{background:var(--v-green);color:var(--v-on);padding:2px 8px;font-weight:600;margin-right:8px}
@@ -28,8 +32,8 @@ body{background:var(--bg)!important}
 </style>
 <script src="../assets/theme.js"></script>
 </head><body>
-<header class="vlb"><div><a href="../" style="text-decoration:none"><b>ai</b><s>@</s><span class="h">oliverheld.com</span><s>$</s></a><a href="../docs.html">← docs</a><span><i>ki-generiert</i> · von einem menschen geprüft · <i>...for now.</i></span></div></header>
-<title>Headscale auf eigenem VPS</title>
+<header class="vlb"><div><a href="../" style="text-decoration:none"><b>ai</b><s>@</s><span class="h">oliverheld.com</span><s>$</s></a><a href="../docs.html">← docs</a><span><i>ai-generated</i> · checked by a human · <i>...for now.</i></span><span class="lang" role="navigation" aria-label="Sprache / Language"><a href="../de/doku/headscale-vps.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></a><a href="../doku/headscale-vps.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="fl-c"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fl-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fl-c)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fl-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span></div></header>
+<title>Headscale on my own VPS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: Runbook – feste Inhaltsleiste links, eine Lesespalte rechts, Schritte als echte Reihenfolge */
@@ -143,77 +147,77 @@ footer { max-width: 1120px; margin: 48px auto 0; padding-top: 20px; border-top: 
 
 <header class="top">
   <div class="eyebrow">Runbook · Debian 13 · headscale + Caddy</div>
-  <h1>Headscale auf einem neuen VPS</h1>
-  <p class="lede">Ein eigener Koordinationsserver für Tailscale-Clients: vom frischen Debian-Server über Härtung, Reverse-Proxy mit automatischem TLS bis zu ACLs und optionalem Exit-Node.</p>
-  <div class="meta"><span>Beispielwerte: RFC 5737 / 3849 / 2606</span><span>Stand: November 2026</span></div>
+  <h1>Headscale on a fresh VPS</h1>
+  <p class="lede">Your own coordination server for Tailscale clients: from a fresh Debian server through hardening and a reverse proxy with automatic TLS, up to ACLs and an optional exit node.</p>
+  <div class="meta"><span>Beispielwerte: RFC 5737 / 3849 / 2606</span><span>As of: November 2026</span></div>
 </header>
 
 <div class="wrap">
-  <nav class="toc" aria-label="Inhalt">
+  <nav class="toc" aria-label="Contents">
     <details open id="toc-details">
-      <summary>Inhalt</summary>
+      <summary>Contents</summary>
       <ol>
-        <li><a href="#platzhalter"><span class="n">00</span>Platzhalter</a></li>
-        <li class="grp">Server vorbereiten</li>
-        <li><a href="#dns"><span class="n">01</span>DNS-Einträge</a></li>
-        <li><a href="#admin"><span class="n">02</span>Admin-User &amp; SSH</a></li>
-        <li><a href="#updates"><span class="n">03</span>Automatische Updates</a></li>
+        <li><a href="#platzhalter"><span class="n">00</span>Placeholders</a></li>
+        <li class="grp">Prepare the server</li>
+        <li><a href="#dns"><span class="n">01</span>DNS records</a></li>
+        <li><a href="#admin"><span class="n">02</span>Admin user &amp; SSH</a></li>
+        <li><a href="#updates"><span class="n">03</span>Automatic updates</a></li>
         <li><a href="#firewall"><span class="n">04</span>Firewall &amp; fail2ban</a></li>
-        <li><a href="#system"><span class="n">05</span>Kernel &amp; Dienste</a></li>
+        <li><a href="#system"><span class="n">05</span>Kernel &amp; services</a></li>
         <li class="grp">headscale</li>
-        <li><a href="#install"><span class="n">06</span>Installieren</a></li>
-        <li><a href="#config"><span class="n">07</span>Konfigurieren</a></li>
+        <li><a href="#install"><span class="n">06</span>Install</a></li>
+        <li><a href="#config"><span class="n">07</span>Configure</a></li>
         <li><a href="#caddy"><span class="n">08</span>Caddy &amp; TLS</a></li>
-        <li><a href="#verwaltung"><span class="n">09</span>User &amp; Keys</a></li>
-        <li><a href="#clients"><span class="n">10</span>Clients verbinden</a></li>
+        <li><a href="#verwaltung"><span class="n">09</span>Users &amp; keys</a></li>
+        <li><a href="#clients"><span class="n">10</span>Connect clients</a></li>
         <li class="grp">Optional</li>
         <li><a href="#acl"><span class="n">11</span>ACLs</a></li>
         <li><a href="#exit"><span class="n">12</span>Exit-Node</a></li>
-        <li class="grp">Betrieb</li>
+        <li class="grp">Operations</li>
         <li><a href="#backup"><span class="n">13</span>Backup</a></li>
-        <li><a href="#debug"><span class="n">14</span>Fehlersuche</a></li>
+        <li><a href="#debug"><span class="n">14</span>Troubleshooting</a></li>
       </ol>
     </details>
   </nav>
 
   <main>
     <section id="platzhalter">
-      <h2><span class="n">00</span>Platzhalter</h2>
-      <p>Alle Werte in dieser Anleitung sind Beispiele aus den reservierten Dokumentationsbereichen. Ersetze sie vor dem Kopieren durch deine eigenen.</p>
+      <h2><span class="n">00</span>Placeholders</h2>
+      <p>All values in this guide are examples from the reserved documentation ranges. Replace them with your own before copying.</p>
       <div class="table"><table>
-        <thead><tr><th>Platzhalter</th><th>Bedeutung</th></tr></thead>
+        <thead><tr><th>Placeholder</th><th>Meaning</th></tr></thead>
         <tbody>
-          <tr><td><code>hs.example.com</code></td><td>Öffentlicher Name des headscale-Servers</td></tr>
-          <tr><td><code>ts.example.com</code></td><td>MagicDNS-Domain für Geräte im Tailnet. Muss sich von der Server-Domain unterscheiden.</td></tr>
-          <tr><td><code>203.0.113.10</code></td><td>Öffentliche IPv4 des VPS</td></tr>
-          <tr><td><code>2001:db8::10</code></td><td>Öffentliche IPv6 des VPS</td></tr>
-          <tr><td><code>admin</code></td><td>Dein Admin-Benutzer auf dem Server</td></tr>
-          <tr><td><code>alice</code>, <code>bob</code></td><td>headscale-User, meist ein User pro Gerät oder Person</td></tr>
-          <tr><td><code>100.64.0.X</code></td><td>Tailnet-IP eines Geräts, aus <code>headscale nodes list</code></td></tr>
+          <tr><td><code>hs.example.com</code></td><td>Public name of the headscale server</td></tr>
+          <tr><td><code>ts.example.com</code></td><td>MagicDNS domain for devices in the tailnet. Must differ from the server domain.</td></tr>
+          <tr><td><code>203.0.113.10</code></td><td>Public IPv4 of the VPS</td></tr>
+          <tr><td><code>2001:db8::10</code></td><td>Public IPv6 of the VPS</td></tr>
+          <tr><td><code>admin</code></td><td>Your admin user on the server</td></tr>
+          <tr><td><code>alice</code>, <code>bob</code></td><td>headscale users, usually one user per device or person</td></tr>
+          <tr><td><code>100.64.0.X</code></td><td>Tailnet IP of a device, from <code>headscale nodes list</code></td></tr>
         </tbody>
       </table></div>
-      <p>Voraussetzung: ein VPS mit frischem Debian 13 (trixie), Root-Zugang per SSH und eine Domain, deren DNS du verwalten kannst.</p>
+      <p>Requirements: a VPS with a fresh Debian 13 (trixie), root access via SSH, and a domain whose DNS you can manage.</p>
     </section>
 
     <section id="dns">
-      <h2><span class="n">01</span>DNS-Einträge <span class="pill req">Pflicht</span></h2>
-      <p>Lege beim DNS-Anbieter zwei Einträge an. Caddy holt das TLS-Zertifikat erst, wenn der Name auf den Server zeigt.</p>
+      <h2><span class="n">01</span>DNS records <span class="pill req">required</span></h2>
+      <p>Create two records with your DNS provider. Caddy only gets the TLS certificate once the name points to the server.</p>
       <div class="table"><table>
-        <thead><tr><th>Name</th><th>Typ</th><th>Wert</th></tr></thead>
+        <thead><tr><th>Name</th><th>Type</th><th>Value</th></tr></thead>
         <tbody>
           <tr><td><code>hs.example.com</code></td><td>A</td><td><code>203.0.113.10</code></td></tr>
           <tr><td><code>hs.example.com</code></td><td>AAAA</td><td><code>2001:db8::10</code></td></tr>
         </tbody>
       </table></div>
-      <p>Für <code>ts.example.com</code> brauchst du keinen Eintrag. MagicDNS löst diese Namen nur innerhalb des Tailnets auf.</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>dig +short hs.example.com A
+      <p>You don't need a record for <code>ts.example.com</code>. MagicDNS only resolves these names inside the tailnet.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>dig +short hs.example.com A
 dig +short hs.example.com AAAA</code></pre></div>
     </section>
 
     <section id="admin">
-      <h2><span class="n">02</span>Admin-User &amp; SSH <span class="pill req">Pflicht</span></h2>
-      <p>Als root anmelden, Hostname setzen und einen eigenen Admin-User mit sudo anlegen.</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>apt update &amp;&amp; apt full-upgrade -y
+      <h2><span class="n">02</span>Admin user &amp; SSH <span class="pill req">required</span></h2>
+      <p>Log in as root, set the hostname and create your own admin user with sudo.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>apt update &amp;&amp; apt full-upgrade -y
 hostnamectl set-hostname hs
 sed -i 's/^127\.0\.1\.1.*/127.0.1.1 hs.example.com hs/' /etc/hosts
 
@@ -222,36 +226,36 @@ usermod -aG sudo admin
 echo 'admin ALL=(ALL:ALL) ALL' &gt; /etc/sudoers.d/90-admin
 chmod 440 /etc/sudoers.d/90-admin
 visudo -c</code></pre></div>
-      <p>Vom eigenen Rechner aus den SSH-Key hinterlegen und den Login testen:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>ssh-copy-id admin@hs.example.com
+      <p>From your own machine, install the SSH key and test the login:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>ssh-copy-id admin@hs.example.com
 ssh admin@hs.example.com</code></pre></div>
-      <h3>SSH absichern</h3>
-      <div class="code"><span class="label">/etc/ssh/sshd_config.d/10-hardening.conf</span><button class="copy" type="button">Kopieren</button><pre><code>PermitRootLogin no
+      <h3>Harden SSH</h3>
+      <div class="code"><span class="label">/etc/ssh/sshd_config.d/10-hardening.conf</span><button class="copy" type="button">Copy</button><pre><code>PermitRootLogin no
 PasswordAuthentication no
 KbdInteractiveAuthentication no</code></pre></div>
-      <div class="code"><span class="label">/etc/ssh/sshd_config.d/20-extra.conf</span><button class="copy" type="button">Kopieren</button><pre><code>AllowUsers admin
+      <div class="code"><span class="label">/etc/ssh/sshd_config.d/20-extra.conf</span><button class="copy" type="button">Copy</button><pre><code>AllowUsers admin
 MaxAuthTries 3
 X11Forwarding no
 AllowAgentForwarding no</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></pre></div>
-      <div class="note warn"><strong>Aussperren vermeiden</strong><p>Lass die aktuelle Sitzung offen und teste den Key-Login in einem zweiten Terminal, bevor du sie schließt. Ab hier läuft alles als <code>admin</code> mit <code>sudo</code>.</p></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></pre></div>
+      <div class="note warn"><strong>Avoid locking yourself out</strong><p>Keep the current session open and test the key login in a second terminal before closing it. From here on, everything runs as <code>admin</code> with <code>sudo</code>.</p></div>
     </section>
 
     <section id="updates">
-      <h2><span class="n">03</span>Automatische Updates <span class="pill req">Pflicht</span></h2>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo apt install -y unattended-upgrades</code></pre></div>
-      <div class="code"><span class="label">/etc/apt/apt.conf.d/20auto-upgrades</span><button class="copy" type="button">Kopieren</button><pre><code>APT::Periodic::Update-Package-Lists "1";
+      <h2><span class="n">03</span>Automatic updates <span class="pill req">required</span></h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y unattended-upgrades</code></pre></div>
+      <div class="code"><span class="label">/etc/apt/apt.conf.d/20auto-upgrades</span><button class="copy" type="button">Copy</button><pre><code>APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";</code></pre></div>
-      <div class="code"><span class="label">/etc/apt/apt.conf.d/52unattended-reboot</span><button class="copy" type="button">Kopieren</button><pre><code>Unattended-Upgrade::Automatic-Reboot "true";
+      <div class="code"><span class="label">/etc/apt/apt.conf.d/52unattended-reboot</span><button class="copy" type="button">Copy</button><pre><code>Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-Time "04:00";</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo unattended-upgrade --dry-run --debug 2&gt;&amp;1 | tail -n 20</code></pre></div>
-      <p>unattended-upgrades aktualisiert nur Pakete aus den Debian-Quellen. headscale (eigenes <code>.deb</code>) und Tailscale (eigenes Repo) musst du selbst aktualisieren.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo unattended-upgrade --dry-run --debug 2&gt;&amp;1 | tail -n 20</code></pre></div>
+      <p>unattended-upgrades only updates packages from the Debian sources. You have to update headscale (its own <code>.deb</code>) and Tailscale (its own repo) yourself.</p>
     </section>
 
     <section id="firewall">
-      <h2><span class="n">04</span>Firewall &amp; fail2ban <span class="pill req">Pflicht</span></h2>
-      <p>Eingehend ist alles gesperrt, außer SSH mit Rate-Limit und HTTP/HTTPS für Caddy.</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo apt install -y ufw
+      <h2><span class="n">04</span>Firewall &amp; fail2ban <span class="pill req">required</span></h2>
+      <p>All incoming traffic is blocked except SSH (rate-limited) and HTTP/HTTPS for Caddy.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y ufw
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw limit 22/tcp
@@ -260,20 +264,20 @@ sudo ufw allow 443/tcp
 sudo ufw enable
 sudo ufw status verbose</code></pre></div>
       <h3>fail2ban</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo apt install -y fail2ban python3-systemd</code></pre></div>
-      <div class="code"><span class="label">/etc/fail2ban/jail.local</span><button class="copy" type="button">Kopieren</button><pre><code>[DEFAULT]
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y fail2ban python3-systemd</code></pre></div>
+      <div class="code"><span class="label">/etc/fail2ban/jail.local</span><button class="copy" type="button">Copy</button><pre><code>[DEFAULT]
 backend   = systemd
 banaction = ufw
 
 [sshd]
 enabled = true</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo systemctl restart fail2ban
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl restart fail2ban
 sudo fail2ban-client status sshd</code></pre></div>
     </section>
 
     <section id="system">
-      <h2><span class="n">05</span>Kernel &amp; Dienste <span class="pill">Empfohlen</span></h2>
-      <div class="code"><span class="label">/etc/sysctl.d/99-hardening.conf</span><button class="copy" type="button">Kopieren</button><pre><code><span class="c"># Loose statt strict, damit ein späterer Exit-Node funktioniert</span>
+      <h2><span class="n">05</span>Kernel &amp; services <span class="pill">recommended</span></h2>
+      <div class="code"><span class="label">/etc/sysctl.d/99-hardening.conf</span><button class="copy" type="button">Copy</button><pre><code><span class="c"># loose instead of strict, so that a later exit node works</span>
 net.ipv4.conf.all.rp_filter = 2
 net.ipv4.conf.default.rp_filter = 2
 net.ipv4.conf.all.accept_redirects = 0
@@ -287,227 +291,227 @@ net.ipv4.tcp_syncookies = 1
 net.ipv4.icmp_echo_ignore_broadcasts = 1
 kernel.kptr_restrict = 2
 kernel.dmesg_restrict = 1</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo sysctl --system &gt;/dev/null</code></pre></div>
-      <h3>LLMNR und mDNS abschalten</h3>
-      <p>Nur nötig, wenn <code>systemd-resolved</code> läuft (<code>systemctl is-active systemd-resolved</code>).</p>
-      <div class="code"><span class="label">/etc/systemd/resolved.conf.d/no-llmnr.conf</span><button class="copy" type="button">Kopieren</button><pre><code>[Resolve]
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo sysctl --system &gt;/dev/null</code></pre></div>
+      <h3>Disable LLMNR and mDNS</h3>
+      <p>Only needed if <code>systemd-resolved</code> is running (<code>systemctl is-active systemd-resolved</code>).</p>
+      <div class="code"><span class="label">/etc/systemd/resolved.conf.d/no-llmnr.conf</span><button class="copy" type="button">Copy</button><pre><code>[Resolve]
 LLMNR=no
 MulticastDNS=no</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo systemctl restart systemd-resolved</code></pre></div>
-      <h3>Unnötige Pakete entfernen</h3>
-      <p>Viele VPS-Images bringen einen Mailserver mit. Wenn der Server keine Mails verschicken soll:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo apt purge -y 'exim4*' logwatch &amp;&amp; sudo apt autoremove -y</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl restart systemd-resolved</code></pre></div>
+      <h3>Remove unnecessary packages</h3>
+      <p>Many VPS images ship with a mail server. If the server shouldn't send any mail:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt purge -y 'exim4*' logwatch &amp;&amp; sudo apt autoremove -y</code></pre></div>
     </section>
 
     <section id="install">
-      <h2><span class="n">06</span>headscale installieren <span class="pill req">Pflicht</span></h2>
-      <p>headscale hat kein apt-Repo. Das offizielle <code>.deb</code> aus den GitHub-Releases enthält Binary, systemd-Unit und Beispielkonfiguration. Lies vor jedem Update die <a href="https://github.com/juanfont/headscale/releases">Release-Notes</a>, weil sich Config-Optionen und CLI-Flags zwischen Versionen ändern.</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>VER=$(curl -s https://api.github.com/repos/juanfont/headscale/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
+      <h2><span class="n">06</span>Install headscale <span class="pill req">required</span></h2>
+      <p>headscale has no apt repo. The official <code>.deb</code> from the GitHub releases contains the binary, the systemd unit and an example configuration. Read the <a href="https://github.com/juanfont/headscale/releases">release notes</a> before every update, because config options and CLI flags change between versions.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>VER=$(curl -s https://api.github.com/repos/juanfont/headscale/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
 ARCH=$(dpkg --print-architecture)
 curl -fLo /tmp/headscale.deb "https://github.com/juanfont/headscale/releases/download/v${VER}/headscale_${VER}_linux_${ARCH}.deb"
 sudo apt install -y /tmp/headscale.deb &amp;&amp; rm /tmp/headscale.deb
 headscale version</code></pre></div>
-      <p>Für ein späteres Update führst du denselben Block noch einmal aus und startest danach mit <code>sudo systemctl restart headscale</code> neu.</p>
+      <p>For a later update, run the same block again and then restart with <code>sudo systemctl restart headscale</code>.</p>
     </section>
 
     <section id="config">
-      <h2><span class="n">07</span>headscale konfigurieren <span class="pill req">Pflicht</span></h2>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo cp /etc/headscale/config.yaml /etc/headscale/config.yaml.orig
+      <h2><span class="n">07</span>Configure headscale <span class="pill req">required</span></h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo cp /etc/headscale/config.yaml /etc/headscale/config.yaml.orig
 sudoedit /etc/headscale/config.yaml</code></pre></div>
-      <p>Diese drei Werte anpassen, alles andere bleibt auf dem Standard:</p>
-      <div class="code"><span class="label">/etc/headscale/config.yaml (Auszug)</span><button class="copy" type="button">Kopieren</button><pre><code>server_url: https://hs.example.com
-listen_addr: 127.0.0.1:8080   <span class="c"># nur lokal, Caddy macht TLS</span>
+      <p>Adjust these three values; leave everything else at the default:</p>
+      <div class="code"><span class="label">/etc/headscale/config.yaml (Auszug)</span><button class="copy" type="button">Copy</button><pre><code>server_url: https://hs.example.com
+listen_addr: 127.0.0.1:8080   <span class="c"># local only, Caddy handles TLS</span>
 dns:
   base_domain: ts.example.com</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo systemctl enable --now headscale
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl enable --now headscale
 sudo systemctl status headscale --no-pager</code></pre></div>
     </section>
 
     <section id="caddy">
-      <h2><span class="n">08</span>Caddy &amp; TLS <span class="pill req">Pflicht</span></h2>
-      <p>Caddy ist in Debian enthalten, holt das Let's-Encrypt-Zertifikat selbst und leitet auf den lokalen headscale-Port weiter.</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo apt install -y caddy</code></pre></div>
-      <div class="code"><span class="label">/etc/caddy/Caddyfile</span><button class="copy" type="button">Kopieren</button><pre><code>hs.example.com {
+      <h2><span class="n">08</span>Caddy &amp; TLS <span class="pill req">required</span></h2>
+      <p>Caddy is included in Debian, gets the Let's Encrypt certificate itself and forwards to the local headscale port.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y caddy</code></pre></div>
+      <div class="code"><span class="label">/etc/caddy/Caddyfile</span><button class="copy" type="button">Copy</button><pre><code>hs.example.com {
     reverse_proxy 127.0.0.1:8080
 }</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo systemctl reload caddy
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl reload caddy
 curl -s https://hs.example.com/health</code></pre></div>
-      <p>Erwartete Antwort: <code>{"status":"pass"}</code>. Wenn das Zertifikat fehlt, prüfe DNS und ob Port 80 offen ist.</p>
+      <p>Expected response: <code>{"status":"pass"}</code>. If the certificate is missing, check DNS and whether port 80 is open.</p>
     </section>
 
     <section id="verwaltung">
-      <h2><span class="n">09</span>User &amp; Keys <span class="pill req">Pflicht</span></h2>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo headscale users create alice
+      <h2><span class="n">09</span>Users &amp; keys <span class="pill req">required</span></h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo headscale users create alice
 sudo headscale users list
 sudo headscale preauthkeys create --user alice --expiration 24h
 sudo headscale nodes list</code></pre></div>
-      <p>Je nach Version erwartet <code>--user</code> den Namen oder die numerische ID aus <code>users list</code>. Die Meldung „user not found“ heißt meist, dass der User noch nicht angelegt ist.</p>
-      <div class="note"><strong>Ein User pro Gerät</strong><p>ACLs arbeiten mit Usern. Wenn du Geräte später unterschiedlich berechtigen willst, gib jedem einen eigenen User.</p></div>
+      <p>Depending on the version, <code>--user</code> expects the name or the numeric ID from <code>users list</code>. The message "user not found" usually means the user hasn't been created yet.</p>
+      <div class="note"><strong>One user per device</strong><p>ACLs work with users. If you want to grant devices different permissions later, give each one its own user.</p></div>
     </section>
 
     <section id="clients">
-      <h2><span class="n">10</span>Clients verbinden <span class="pill req">Pflicht</span></h2>
-      <h3>Linux und macOS (CLI) mit Pre-Auth-Key</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo tailscale up --login-server https://hs.example.com --authkey &lt;KEY&gt;</code></pre></div>
+      <h2><span class="n">10</span>Connect clients <span class="pill req">required</span></h2>
+      <h3>Linux and macOS (CLI) with a pre-auth key</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo tailscale up --login-server https://hs.example.com --authkey &lt;KEY&gt;</code></pre></div>
       <ul>
-        <li>macOS-App per CLI: <code>/Applications/Tailscale.app/Contents/MacOS/Tailscale up …</code></li>
-        <li>Homebrew: erst <code>sudo brew services start tailscale</code>, dann <code>tailscale up …</code></li>
+        <li>macOS app via CLI: <code>/Applications/Tailscale.app/Contents/MacOS/Tailscale up …</code></li>
+        <li>Homebrew: first <code>sudo brew services start tailscale</code>, then <code>tailscale up …</code></li>
       </ul>
       <h3>macOS-App (GUI)</h3>
-      <p>Mit gedrückter <kbd>⌥</kbd>-Taste aufs Menüleisten-Icon klicken, dann <em>Debug → Custom Login Server</em> und <code>https://hs.example.com</code> eintragen.</p>
-      <h3>iPhone und iPad</h3>
-      <p>In der Tailscale-App auf <em>Log in</em> tippen, dann <em>⋯ → Use custom coordination server</em> und <code>https://hs.example.com</code> eintragen. In älteren Versionen steht die Option unter iOS-Einstellungen → Tailscale → <em>Alternate Coordination Server URL</em>.</p>
-      <p>Die Login-Seite zeigt einen Registrierungs-Key. Diesen auf dem Server bestätigen:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo headscale nodes register --user alice --key &lt;KEY&gt;</code></pre></div>
+      <p>Hold down <kbd>⌥</kbd> and click the menu bar icon, then choose <em>Debug → Custom Login Server</em> and enter <code>https://hs.example.com</code>.</p>
+      <h3>iPhone and iPad</h3>
+      <p>In the Tailscale app, tap <em>Log in</em>, then <em>⋯ → Use custom coordination server</em> and enter <code>https://hs.example.com</code>. In older versions the option is under iOS Settings → Tailscale → <em>Alternate Coordination Server URL</em>.</p>
+      <p>The login page shows a registration key. Confirm it on the server:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo headscale nodes register --user alice --key &lt;KEY&gt;</code></pre></div>
     </section>
 
     <section id="acl">
-      <h2><span class="n">11</span>ACLs <span class="pill">Optional</span></h2>
-      <p>Ohne Policy darf jedes Gerät jedes andere erreichen. Das Beispiel setzt drei typische Rollen um:</p>
+      <h2><span class="n">11</span>ACLs <span class="pill">optional</span></h2>
+      <p>Without a policy, every device can reach every other device. The example implements three typical roles:</p>
       <div class="table"><table>
-        <thead><tr><th>User</th><th>Rolle</th><th>Darf erreichen</th></tr></thead>
+        <thead><tr><th>User</th><th>Role</th><th>Allowed to reach</th></tr></thead>
         <tbody>
-          <tr><td><code>alice@</code>, <code>bob@</code>, <code>nas@</code></td><td>vertraut</td><td>alles</td></tr>
-          <tr><td><code>kiosk@</code></td><td>eingeschränkt</td><td>nichts von sich aus, ist aber erreichbar</td></tr>
-          <tr><td><code>gast@</code></td><td>Gast</td><td>nur <code>8096/tcp</code> auf dem Medienserver</td></tr>
+          <tr><td><code>alice@</code>, <code>bob@</code>, <code>nas@</code></td><td>trusted</td><td>everything</td></tr>
+          <tr><td><code>kiosk@</code></td><td>restricted</td><td>nothing on its own, but reachable</td></tr>
+          <tr><td><code>gast@</code></td><td>guest</td><td>only <code>8096/tcp</code> on the media server</td></tr>
         </tbody>
       </table></div>
-      <div class="code"><span class="label">/etc/headscale/acl.hujson</span><button class="copy" type="button">Kopieren</button><pre><code>{
+      <div class="code"><span class="label">/etc/headscale/acl.hujson</span><button class="copy" type="button">Copy</button><pre><code>{
   "groups": {
-    <span class="c">// alle Geräte außer kiosk und gast</span>
+    <span class="c">// all devices except kiosk and guest</span>
     "group:trusted": ["alice@", "bob@", "nas@"]
   },
   "hosts": {
-    <span class="c">// Tailnet-IP des Medienservers</span>
+    <span class="c">// tailnet IP of the media server</span>
     "media": "100.64.0.X/32"
   },
   "acls": [
     { "action": "accept", "src": ["group:trusted"], "dst": ["*:*"] },
-    <span class="c">// gast: nur Medienserver, nur 8096/tcp</span>
+    <span class="c">// guest: only the media server, only 8096/tcp</span>
     { "action": "accept", "src": ["gast@"], "proto": "tcp", "dst": ["media:8096"] }
-    <span class="c">// kiosk@: keine Regel, darf nichts initiieren</span>
+    <span class="c">// kiosk@: no rule, may not initiate anything</span>
   ]
 }</code></pre></div>
       <ul>
-        <li>ACLs sind stateful. Antworten auf erlaubte Verbindungen kommen immer zurück, deshalb braucht <code>kiosk@</code> keine eigene Regel.</li>
-        <li>Den Medienserver über <code>hosts</code> per IP freigeben, nicht per User. Sonst wären alle Geräte dieses Users auf Port 8096 erreichbar.</li>
-        <li>Der Gast braucht einen eigenen User und gehört nicht in <code>group:trusted</code>.</li>
-        <li>Die Schreibweise mit <code>@</code> am Ende gilt ab headscale 0.26.</li>
+        <li>ACLs are stateful. Replies to allowed connections always come back, so <code>kiosk@</code> doesn't need its own rule.</li>
+        <li>Allow the media server by IP via <code>hosts</code>, not by user. Otherwise all devices of that user would be reachable on port 8096.</li>
+        <li>The guest needs its own user and doesn't belong in <code>group:trusted</code>.</li>
+        <li>The notation with a trailing <code>@</code> applies from headscale 0.26.</li>
       </ul>
-      <p>Policy in der Config aktivieren:</p>
-      <div class="code"><span class="label">/etc/headscale/config.yaml (Auszug)</span><button class="copy" type="button">Kopieren</button><pre><code>policy:
+      <p>Enable the policy in the config:</p>
+      <div class="code"><span class="label">/etc/headscale/config.yaml (Auszug)</span><button class="copy" type="button">Copy</button><pre><code>policy:
   mode: file
   path: /etc/headscale/acl.hujson</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo systemctl restart headscale
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl restart headscale
 journalctl -u headscale -n 20 --no-pager</code></pre></div>
-      <h3>Testen</h3>
-      <p><code>tailscale ping</code> ignoriert ACLs. Teste mit normalem <code>ping</code> und <code>curl</code>:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code><span class="c"># auf einem vertrauten Gerät: klappt</span>
+      <h3>Testing</h3>
+      <p><code>tailscale ping</code> ignores ACLs. Test with plain <code>ping</code> and <code>curl</code>:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="c"># from a trusted device: works</span>
 ping -c2 100.64.0.1
-<span class="c"># auf kiosk: blockiert</span>
+<span class="c"># from kiosk: blocked</span>
 ping -c2 -W2 100.64.0.2
-<span class="c"># auf gast: Antwort vom Medienserver</span>
+<span class="c"># from guest: response from the media server</span>
 curl -sI http://100.64.0.X:8096 | head -1
-<span class="c"># auf gast: blockiert</span>
+<span class="c"># from guest: blocked</span>
 ping -c2 -W2 100.64.0.X</code></pre></div>
-      <p>Der Gast ruft den Medienserver per IP auf. Der <code>hosts</code>-Eintrag gilt nur für IPv4. Über den MagicDNS-Namen probiert der Client eventuell zuerst IPv6 und hängt.</p>
-      <div class="note warn"><strong>Vorsicht</strong><p>Neue Geräte haben keinen Zugriff, bis ihr User in <code>group:trusted</code> steht. Eine fehlerhafte Policy kann das ganze Tailnet sperren. SSH über die öffentliche IP bleibt der Rettungsweg.</p></div>
-      <p>Soll ein eingeschränktes Gerät den Exit-Node nutzen, ergänze: <code>{ "action": "accept", "src": ["kiosk@"], "dst": ["autogroup:internet:*"] }</code></p>
+      <p>The guest reaches the media server by IP. The <code>hosts</code> entry only applies to IPv4. Via the MagicDNS name, the client may try IPv6 first and hang.</p>
+      <div class="note warn"><strong>Caution</strong><p>New devices have no access until their user is in <code>group:trusted</code>. A broken policy can lock out the whole tailnet. SSH over the public IP remains the way out.</p></div>
+      <p>If a restricted device should use the exit node, add: <code>{ "action": "accept", "src": ["kiosk@"], "dst": ["autogroup:internet:*"] }</code></p>
     </section>
 
     <section id="exit">
-      <h2><span class="n">12</span>Exit-Node <span class="pill">Optional</span></h2>
-      <p>Der Server leitet den gesamten Internet-Verkehr eines Clients weiter, zum Beispiel im fremden WLAN. Dafür läuft auf dem Server zusätzlich ein Tailscale-Client, der sich am eigenen headscale anmeldet.</p>
-      <div class="code"><span class="label">Tailscale-Client aus dem offiziellen Repo</span><button class="copy" type="button">Kopieren</button><pre><code>curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg &gt;/dev/null
+      <h2><span class="n">12</span>Exit node <span class="pill">optional</span></h2>
+      <p>The server forwards all of a client's internet traffic, for example on a foreign Wi-Fi network. For this, a Tailscale client also runs on the server and logs in to your own headscale.</p>
+      <div class="code"><span class="label">Tailscale client from the official repo</span><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg &gt;/dev/null
 curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list | sudo tee /etc/apt/sources.list.d/tailscale.list &gt;/dev/null
 sudo apt update &amp;&amp; sudo apt install -y tailscale</code></pre></div>
-      <div class="code"><span class="label">IP-Forwarding</span><button class="copy" type="button">Kopieren</button><pre><code>sudo tee /etc/sysctl.d/99-tailscale.conf &gt;/dev/null &lt;&lt;'EOF'
+      <div class="code"><span class="label">IP-Forwarding</span><button class="copy" type="button">Copy</button><pre><code>sudo tee /etc/sysctl.d/99-tailscale.conf &gt;/dev/null &lt;&lt;'EOF'
 net.ipv4.ip_forward = 1
 net.ipv6.conf.all.forwarding = 1
 EOF
 sudo sysctl --system &gt;/dev/null</code></pre></div>
-      <div class="code"><span class="label">Firewall</span><button class="copy" type="button">Kopieren</button><pre><code>WAN=$(ip route show default | awk '{print $5; exit}')
+      <div class="code"><span class="label">Firewall</span><button class="copy" type="button">Copy</button><pre><code>WAN=$(ip route show default | awk '{print $5; exit}')
 sudo ufw allow 41641/udp
 sudo ufw route allow in on tailscale0 out on "$WAN"</code></pre></div>
-      <div class="code"><span class="label">Verbinden und Exit-Node anbieten</span><button class="copy" type="button">Kopieren</button><pre><code>sudo headscale preauthkeys create --user admin --expiration 1h
+      <div class="code"><span class="label">Connect and offer the exit node</span><button class="copy" type="button">Copy</button><pre><code>sudo headscale preauthkeys create --user admin --expiration 1h
 sudo tailscale up --login-server https://hs.example.com --authkey &lt;KEY&gt; \
   --advertise-exit-node --accept-dns=false</code></pre></div>
-      <div class="code"><span class="label">In headscale freigeben</span><button class="copy" type="button">Kopieren</button><pre><code>sudo headscale nodes list
+      <div class="code"><span class="label">Approve in headscale</span><button class="copy" type="button">Copy</button><pre><code>sudo headscale nodes list
 sudo headscale nodes approve-routes --identifier &lt;ID&gt; --routes 0.0.0.0/0,::/0
 sudo headscale nodes list-routes</code></pre></div>
-      <p>Für den Server-Client legst du vorher mit <code>headscale users create admin</code> einen User an. Nutzt du ACLs, muss dieser User in <code>group:trusted</code> stehen.</p>
-      <h3>Nutzen</h3>
+      <p>For the server client, create a user first with <code>headscale users create admin</code>. If you use ACLs, this user must be in <code>group:trusted</code>.</p>
+      <h3>Using it</h3>
       <ul>
         <li>iPhone: <em>Exit Node → hs</em></li>
         <li>macOS-App: <em>Exit Nodes → hs</em></li>
         <li>CLI: <code>tailscale set --exit-node=hs</code></li>
       </ul>
-      <p>Test: <a href="https://ifconfig.me">ifconfig.me</a> zeigt jetzt die IP des Servers.</p>
-      <div class="note"><strong>Updates</strong><p>Tailscale kommt aus einem Fremd-Repo und wird von unattended-upgrades nicht erfasst. Entweder regelmäßig <code>apt upgrade</code> ausführen oder den Origin aus <code>apt-cache policy tailscale</code> in <code>Unattended-Upgrade::Origins-Pattern</code> aufnehmen.</p></div>
+      <p>Test: <a href="https://ifconfig.me">ifconfig.me</a> should now show the server's IP.</p>
+      <div class="note"><strong>Updates</strong><p>Tailscale comes from a third-party repo and is not picked up by unattended-upgrades. Either run <code>apt upgrade</code> regularly, or add the origin from <code>apt-cache policy tailscale</code> to <code>Unattended-Upgrade::Origins-Pattern</code>.</p></div>
     </section>
 
     <section id="backup">
       <h2><span class="n">13</span>Backup</h2>
-      <p>Diese Pfade reichen, um den Server neu aufzusetzen, ohne dass sich Clients neu anmelden müssen:</p>
+      <p>These paths are enough to rebuild the server without clients having to log in again:</p>
       <div class="table"><table>
-        <thead><tr><th>Pfad</th><th>Inhalt</th></tr></thead>
+        <thead><tr><th>Path</th><th>Contents</th></tr></thead>
         <tbody>
-          <tr><td><code>/var/lib/headscale/</code></td><td>Datenbank, Noise- und DERP-Keys</td></tr>
-          <tr><td><code>/etc/headscale/config.yaml</code></td><td>Konfiguration</td></tr>
-          <tr><td><code>/etc/headscale/acl.hujson</code></td><td>Policy, falls genutzt</td></tr>
-          <tr><td><code>/etc/caddy/Caddyfile</code></td><td>Reverse-Proxy</td></tr>
+          <tr><td><code>/var/lib/headscale/</code></td><td>Database, Noise and DERP keys</td></tr>
+          <tr><td><code>/etc/headscale/config.yaml</code></td><td>Configuration</td></tr>
+          <tr><td><code>/etc/headscale/acl.hujson</code></td><td>Policy, if used</td></tr>
+          <tr><td><code>/etc/caddy/Caddyfile</code></td><td>Reverse proxy</td></tr>
         </tbody>
       </table></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo systemctl stop headscale
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl stop headscale
 sudo tar czf ~/headscale-backup-$(date +%F).tar.gz \
   /var/lib/headscale /etc/headscale /etc/caddy/Caddyfile
 sudo systemctl start headscale</code></pre></div>
-      <p>Das Archiv enthält private Schlüssel. Lade es nur verschlüsselt auf einen anderen Rechner.</p>
+      <p>The archive contains private keys. Only copy it to another machine in encrypted form.</p>
     </section>
 
     <section id="debug">
-      <h2><span class="n">14</span>Fehlersuche</h2>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>journalctl -u headscale -n 50 --no-pager
+      <h2><span class="n">14</span>Troubleshooting</h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>journalctl -u headscale -n 50 --no-pager
 journalctl -u caddy -n 50 --no-pager
 sudo fail2ban-client status sshd
 sudo ufw status verbose
 curl -s https://hs.example.com/health</code></pre></div>
       <h3>Abschluss-Check</h3>
       <ul class="checks">
-        <li>SSH-Login nur mit Key als <code>admin</code>, root-Login abgelehnt</li>
-        <li><code>ufw status</code> zeigt nur 22, 80, 443 (plus 41641/udp mit Exit-Node)</li>
-        <li><code>/health</code> antwortet mit <code>pass</code> über gültiges TLS</li>
-        <li>Mindestens zwei Clients sehen sich in <code>tailscale status</code></li>
-        <li>MagicDNS-Namen unter <code>ts.example.com</code> lösen auf</li>
-        <li>Backup liegt außerhalb des Servers</li>
+        <li>SSH login only with a key as <code>admin</code>, root login refused</li>
+        <li><code>ufw status</code> shows only 22, 80, 443 (plus 41641/udp with an exit node)</li>
+        <li><code>/health</code> responds with <code>pass</code> over valid TLS</li>
+        <li>At least two clients see each other in <code>tailscale status</code></li>
+        <li>MagicDNS names under <code>ts.example.com</code> resolve</li>
+        <li>Backup is stored off the server</li>
       </ul>
     </section>
   </main>
 </div>
 
-<footer>Alle Namen, Domains und Adressen sind Beispiele (example.com, 203.0.113.0/24, 2001:db8::/32).</footer>
+<footer>All names, domains and addresses are examples (example.com, 203.0.113.0/24, 2001:db8::/32).</footer>
 
 <script>
 document.querySelectorAll('.code .copy').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var pre = btn.parentElement.querySelector('pre');
     var text = pre.innerText.replace(/\n$/, '');
-    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Kopieren'; }, 1500); };
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
     var fallback = function () {
       var r = document.createRange(); r.selectNodeContents(pre);
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      done('Markiert');
+      done('Selected');
     };
     try {
-      navigator.clipboard.writeText(text).then(function () { done('Kopiert'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback);
     } catch (e) { fallback(); }
   });
 });
-// Inhaltsverzeichnis auf schmalen Bildschirmen eingeklappt starten
+// start with the table of contents collapsed on narrow screens
 if (window.matchMedia('(max-width: 959px)').matches) {
   var d = document.getElementById('toc-details'); if (d) d.open = false;
 }
 </script>
 
-<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span><a href="../">0:index</a> &nbsp;<a href="../ueber-mich.html">1:über-mich</a> &nbsp;<a href="../docs.html">2:docs</a> &nbsp;<a href="../projekte.html">3:projekte</a> &nbsp;<a href="../musik.html">4:musik</a> &nbsp;<a href="../impressum.html">5:impressum</a> &nbsp;<a href="../datenschutz.html">6:datenschutz</a></span><span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>
+<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span><a href="../">0:index</a> &nbsp;<a href="../ueber-mich.html">1:about-me</a> &nbsp;<a href="../docs.html">2:docs</a> &nbsp;<a href="../projekte.html">3:projects</a> &nbsp;<a href="../musik.html">4:music</a> &nbsp;<a href="../impressum.html">5:imprint</a> &nbsp;<a href="../datenschutz.html">6:privacy</a></span><span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>
 </body></html>

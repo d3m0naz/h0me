@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gehäuselüfter-Überwachung</title>
+<title>Case fan monitoring</title>
 <style>
   :root { --fg:#1d2327; --muted:#5b6670; --bg:#ffffff; --code:#f4f6f8; --line:#dde2e6; --accent:#1f6feb; --warn:#9a6700; --warnbg:#fff8e5; }
   * { box-sizing:border-box; }
@@ -39,6 +39,10 @@
 .vlb a{color:var(--v-ink);text-decoration:none}.vlb a:hover{color:var(--v-green)}
 .vlb b{color:var(--v-green);font-weight:400}.vlb s{color:var(--v-dim);text-decoration:none}.vlb i{font-style:normal;color:var(--v-violet)}
 .vlb .h{color:var(--v-cyan)}
+.vlb .lang{display:inline-flex;gap:6px;align-items:center}
+.vlb .lang a{display:inline-block;width:22px;height:15px;border-radius:2px;opacity:.55;overflow:hidden;line-height:0}
+.vlb .lang a:hover,.vlb .lang a[aria-current]{opacity:1}
+.vlb .lang svg{width:100%;height:100%;display:block}
 header.vlb,footer.vlb{margin:0;padding:0;max-width:none}  /* allgemeine header/footer-Regeln der Dokus nicht erben */
 footer.vlb-foot{border-top:1px solid var(--v-line);border-bottom:0;margin-top:32px}
 .vlb-foot .sess{background:var(--v-green);color:var(--v-on);padding:2px 8px;font-weight:600;margin-right:8px}
@@ -56,80 +60,81 @@ body{background:var(--bg)!important}
 <script src="../assets/theme.js"></script>
 </head>
 <body>
-<header class="vlb"><div><a href="../" style="text-decoration:none"><b>ai</b><s>@</s><span class="h">oliverheld.com</span><s>$</s></a><a href="../docs.html">← docs</a><span><i>ki-generiert</i> · von einem menschen geprüft · <i>...for now.</i></span></div></header>
+<header class="vlb"><div><a href="../" style="text-decoration:none"><b>ai</b><s>@</s><span class="h">oliverheld.com</span><s>$</s></a><a href="../docs.html">← docs</a><span><i>ai-generated</i> · checked by a human · <i>...for now.</i></span><span class="lang" role="navigation" aria-label="Sprache / Language"><a href="../de/doku/luefter-ueberwachung.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></a><a href="../doku/luefter-ueberwachung.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="fl-c"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fl-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fl-c)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fl-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span></div></header>
 <main>
-<h1>Gehäuselüfter-Überwachung</h1>
-<p class="sub">openmediavault 8 · Stand: 21.11.2026</p>
+<h1>Case fan monitoring</h1>
+<p class="sub">openmediavault 8 · as of 2026-11-21</p>
 
 <nav><ol>
-  <li><a href="#ueberblick">Überblick</a></li>
+  <li><a href="#ueberblick">Overview</a></li>
   <li><a href="#system">System</a></li>
-  <li><a href="#treiber">Sensortreiber</a></li>
-  <li><a href="#skript">Überwachungsskript</a></li>
-  <li><a href="#systemd">Zeitsteuerung (systemd)</a></li>
-  <li><a href="#mail">Mail-Benachrichtigung</a></li>
-  <li><a href="#test">Funktion prüfen und testen</a></li>
-  <li><a href="#fehler">Fehlerbehebung</a></li>
-  <li><a href="#dateien">Dateiübersicht</a></li>
+  <li><a href="#treiber">Sensor driver</a></li>
+  <li><a href="#skript">Monitoring script</a></li>
+  <li><a href="#systemd">Scheduling (systemd)</a></li>
+  <li><a href="#mail">Email notifications</a></li>
+  <li><a href="#test">Checking and testing it</a></li>
+  <li><a href="#fehler">Troubleshooting</a></li>
+  <li><a href="#dateien">File overview</a></li>
 </ol></nav>
 
-<h2 id="ueberblick">1. Überblick</h2>
-<p>Ein Shell-Skript liest jede Minute die Drehzahl des Gehäuselüfters über den Linux-hwmon-Sensor aus. Liegt die Drehzahl <strong>drei Messungen in Folge</strong> unter dem Grenzwert, wird einmalig eine Warnung ins Systemlog geschrieben und per Mail verschickt. Sobald der Lüfter wieder läuft, folgt eine Entwarnung. Weitere Mails gibt es währenddessen nicht.</p>
+<h2 id="ueberblick">1. Overview</h2>
+<p>A shell script reads the case fan speed every minute through the Linux hwmon sensor. If the speed is below the limit <strong>for three measurements in a row</strong>, a warning is written once to the system log and sent by email. As soon as the fan runs again, an all-clear follows. No further emails are sent in the meantime.</p>
 
 <h2 id="system">2. System</h2>
 <table>
-  <tr><th>Komponente</th><th>Wert</th></tr>
+  <tr><th>Component</th><th>Value</th></tr>
   <tr><td>Mainboard</td><td>ASRock J5005-ITX (Intel Pentium Silver J5005)</td></tr>
-  <tr><td>Betriebssystem</td><td>openmediavault 8.x (Debian 13), Kernel <code>7.3.4+deb13-amd64</code></td></tr>
-  <tr><td>Sensor-Chip</td><td>Nuvoton, hwmon-Name <code>nct6796</code> (z. B. <code>/sys/class/hwmon/hwmon3</code>)</td></tr>
-  <tr><td>Kernelmodul</td><td><code>nct6775</code> (deckt alle Nuvoton-NCT67xx-Chips ab)</td></tr>
+  <tr><td>Operating system</td><td>openmediavault 8.x (Debian 13), Kernel <code>7.3.4+deb13-amd64</code></td></tr>
+  <tr><td>Sensor chip</td><td>Nuvoton, hwmon name <code>nct6796</code> (e.g. <code>/sys/class/hwmon/hwmon3</code>)</td></tr>
+  <tr><td>Kernel module</td><td><code>nct6775</code> (covers all Nuvoton NCT67xx chips)</td></tr>
 </table>
 
-<h2 id="treiber">3. Sensortreiber</h2>
-<h3>Installation und Laden</h3>
+<h2 id="treiber">3. Sensor driver</h2>
+<h3>Installing and loading</h3>
 <pre><code>apt install lm-sensors
 sensors-detect --auto
 modprobe nct6775
-echo nct6775 &gt; /etc/modules-load.d/nct6775.conf   # beim Booten automatisch laden
+echo nct6775 &gt; /etc/modules-load.d/nct6775.conf   # load automatically at boot
 sensors</code></pre>
-<div class="note"><strong>Modulname ≠ Chipname:</strong> Das Kernelmodul heißt immer <code>nct6775</code>. Unter <code>/sys/class/hwmon/hwmon*/name</code> steht dagegen der tatsächliche Chip, hier <code>nct6796</code>. Ein Modul <code>nct6796</code> gibt es nicht. <code>modprobe nct6796</code> schlägt daher fehl, und <code>lsmod | grep nct6796</code> findet nichts. Richtig ist <code>lsmod | grep nct</code>.</div>
+<div class="note"><strong>Module name ≠ chip name:</strong> the kernel module is always called <code>nct6775</code>. <code>/sys/class/hwmon/hwmon*/name</code>, on the other hand, shows the actual chip, here <code>nct6796</code>. There is no module called <code>nct6796</code>. So <code>modprobe nct6796</code> fails, and <code>lsmod | grep nct6796</code> finds nothing. The right check is <code>lsmod | grep nct</code>.</div>
 
-<h3>Chip und Lüfter ermitteln</h3>
+<h3>Finding the chip and fan</h3>
 <pre><code>grep . /sys/class/hwmon/hwmon*/name
 # acpitz, acpi_fan, coretemp, nct6796
 
 grep . /sys/class/hwmon/hwmon*/fan*_input
-watch -n1 sensors      # Gehäuselüfter kurz anhalten: der Wert, der auf 0 fällt, ist der richtige</code></pre>
-<p>Nicht belegte Lüfteranschlüsse zeigen dauerhaft 0 RPM und werden ignoriert.</p>
+watch -n1 sensors      # briefly stop the case fan: the value that drops to 0 is the right one</code></pre>
+<p>Unused fan connectors permanently show 0 RPM and are ignored.</p>
 
-<h3>Falls der Chip nicht erkannt wird</h3>
-<p>Zeigt <code>dmesg | grep -i nct</code> einen „resource conflict“, reserviert das BIOS die Sensoradressen per ACPI. Abhilfe in <code>/etc/default/grub</code>:</p>
+<h3>If the chip isn't detected</h3>
+<p>If <code>dmesg | grep -i nct</code> shows a "resource conflict", the BIOS reserves the sensor addresses via ACPI. Fix in <code>/etc/default/grub</code>:</p>
 <pre><code>GRUB_CMDLINE_LINUX_DEFAULT=&quot;quiet acpi_enforce_resources=lax&quot;</code></pre>
 <pre><code>update-grub &amp;&amp; reboot</code></pre>
 
-<h2 id="skript">4. Überwachungsskript</h2>
-<p>Pfad: <code>/usr/local/sbin/fan-monitor.sh</code> (Rechte <code>755</code>, Besitzer root)</p>
-<h3>Konfiguration</h3>
+<h2 id="skript">4. Monitoring script</h2>
+<p>Path: <code>/usr/local/sbin/fan-monitor.sh</code> (permissions <code>755</code>, owner root)</p>
+<h3>Configuration</h3>
 <table>
-  <tr><th>Variable</th><th>Wert</th><th>Bedeutung</th></tr>
-  <tr><td><code>CHIP</code></td><td><code>nct6796</code></td><td>hwmon-Name des Sensor-Chips. Das Skript sucht das passende <code>hwmonX</code>-Verzeichnis selbst, weil sich die Nummer nach einem Neustart ändern kann.</td></tr>
-  <tr><td><code>FAN</code></td><td><code>fan1</code> / <code>fan2</code> …</td><td>Anschluss des Gehäuselüfters (siehe Abschnitt 3)</td></tr>
-  <tr><td><code>MIN_RPM</code></td><td><code>300</code></td><td>Unterhalb dieses Werts gilt der Lüfter als ausgefallen. Empfehlung: etwa ein Drittel der normalen Drehzahl.</td></tr>
-  <tr><td><code>FAIL_COUNT</code></td><td><code>3</code></td><td>So viele Fehlmessungen in Folge lösen den Alarm aus (verhindert Fehlalarme)</td></tr>
-  <tr><td><code>STATE_DIR</code></td><td><code>/var/lib/fan-monitor</code></td><td>Zähler- und Alarmdateien</td></tr>
-  <tr><td><code>MAIL_TO</code></td><td>leer</td><td>Leer bedeutet: Empfänger aus der OMV-Benachrichtigung, ersatzweise <code>root</code></td></tr>
+  <tr><th>Variable</th><th>Value</th><th>Meaning</th></tr>
+  <tr><td><code>CHIP</code></td><td><code>nct6796</code></td><td>hwmon name of the sensor chip. The script finds the matching <code>hwmonX</code> directory itself, because the number can change after a reboot.</td></tr>
+  <tr><td><code>FAN</code></td><td><code>fan1</code> / <code>fan2</code> …</td><td>Connector of the case fan (see section 3)</td></tr>
+  <tr><td><code>MIN_RPM</code></td><td><code>300</code></td><td>Below this value the fan counts as failed. Recommendation: about a third of the normal speed.</td></tr>
+  <tr><td><code>FAIL_COUNT</code></td><td><code>3</code></td><td>This many failed measurements in a row trigger the alarm (prevents false alarms)</td></tr>
+  <tr><td><code>STATE_DIR</code></td><td><code>/var/lib/fan-monitor</code></td><td>Counter and alarm files</td></tr>
+  <tr><td><code>MAIL_TO</code></td><td>empty</td><td>Empty means: recipient from the OMV notification settings, otherwise <code>root</code></td></tr>
 </table>
-<p>Aktuelle Werte anzeigen:</p>
+<p>Show the current values:</p>
 <pre><code>grep -E &#x27;^(CHIP|FAN|MIN_RPM|FAIL_COUNT)=&#x27; /usr/local/sbin/fan-monitor.sh</code></pre>
 
-<h3>Ablauf</h3>
+<h3>How it works</h3>
 <ol>
-  <li>Sensorverzeichnis anhand von <code>CHIP</code> suchen und <code>FAN_input</code> lesen. Ist der Sensor nicht lesbar, gilt der Wert als −1 und wird wie ein Ausfall behandelt.</li>
-  <li>Drehzahl unter <code>MIN_RPM</code>: Zähler erhöhen. Erreicht er <code>FAIL_COUNT</code> und besteht noch kein Alarm, werden Logeintrag und Mail mit der kompletten <code>sensors</code>-Ausgabe erzeugt und die Alarmdatei angelegt.</li>
-  <li>Drehzahl in Ordnung: Zähler auf 0 setzen. Bestand ein Alarm, werden Entwarnung ins Log und per Mail geschickt und die Alarmdatei gelöscht.</li>
+  <li>Find the sensor directory from <code>CHIP</code> and read <code>FAN_input</code>. If the sensor can't be read, the value counts as −1 and is treated like a failure.</li>
+  <li>Speed below <code>MIN_RPM</code>: increase the counter. When it reaches <code>FAIL_COUNT</code> and no alarm exists yet, a log entry and an email with the full <code>sensors</code> output are created, and the alarm file is written.</li>
+  <li>Speed OK: reset the counter to 0. If an alarm was active, an all-clear is logged and emailed, and the alarm file is deleted.</li>
 </ol>
 
-<h3>Quelltext</h3>
+<h3>Source code</h3>
+<p>The script's log messages, email texts and comments are in German. The source is kept exactly as in the file you download, so the messages below match what you will get.</p>
 <pre><code>#!/bin/bash
 # fan-monitor.sh – Überwacht einen Gehäuselüfter (lm-sensors / hwmon)
 # und meldet Ausfall/Wiederherstellung per Mail (OMV-Benachrichtigung) und syslog.
@@ -206,16 +211,16 @@ Zeitpunkt: $(date &#x27;+%d.%m.%Y %H:%M:%S&#x27;)&quot;
     fi
 fi</code></pre>
 
-<h2 id="systemd">5. Zeitsteuerung (systemd)</h2>
+<h2 id="systemd">5. Scheduling (systemd)</h2>
 <h3><code>/etc/systemd/system/fan-monitor.service</code></h3>
 <pre><code>[Unit]
-Description=Gehäuselüfter prüfen
+Description=Check case fan
 [Service]
 Type=oneshot
 ExecStart=/usr/local/sbin/fan-monitor.sh</code></pre>
 <h3><code>/etc/systemd/system/fan-monitor.timer</code></h3>
 <pre><code>[Unit]
-Description=Gehäuselüfter jede Minute prüfen
+Description=Check case fan every minute
 [Timer]
 OnBootSec=2min
 OnUnitActiveSec=60s
@@ -224,57 +229,57 @@ WantedBy=timers.target</code></pre>
 <h3>Aktivieren</h3>
 <pre><code>systemctl daemon-reload
 systemctl enable --now fan-monitor.timer</code></pre>
-<p>Der Timer startet das Skript 2 Minuten nach dem Booten und danach jede Minute. Änderungen am Skript gelten ab dem nächsten Aufruf, ein Neustart des Timers ist nicht nötig.</p>
+<p>The timer starts the script 2 minutes after boot, and then every minute. Changes to the script apply from the next run; restarting the timer is not needed.</p>
 
-<h2 id="mail">6. Mail-Benachrichtigung</h2>
-<p>Der Versand läuft über den in OMV konfigurierten Mailversand (<code>/usr/sbin/sendmail</code>). Voraussetzung: <em>System → Benachrichtigung → Einstellungen</em> ist aktiviert und eine Hauptempfänger-Adresse ist eingetragen. Der Betreff beginnt mit dem Hostnamen in eckigen Klammern.</p>
+<h2 id="mail">6. Email notifications</h2>
+<p>Mail goes out through the mail setup configured in OMV (<code>/usr/sbin/sendmail</code>). Requirement: <em>System → Notification → Settings</em> is enabled and a primary recipient address is entered. The subject starts with the hostname in square brackets.</p>
 <table>
-  <tr><th>Ereignis</th><th>Betreff</th></tr>
-  <tr><td>Ausfall</td><td><code>WARNUNG: Gehäuselüfter ausgefallen</code></td></tr>
-  <tr><td>Wiederherstellung</td><td><code>OK: Gehäuselüfter läuft wieder</code></td></tr>
+  <tr><th>Event</th><th>Subject</th></tr>
+  <tr><td>Failure</td><td><code>WARNUNG: Gehäuselüfter ausgefallen</code></td></tr>
+  <tr><td>Recovery</td><td><code>OK: Gehäuselüfter läuft wieder</code></td></tr>
 </table>
 
-<h2 id="test">7. Funktion prüfen und testen</h2>
-<h3>Laufenden Betrieb prüfen</h3>
-<pre><code>systemctl list-timers fan-monitor.timer   # nächste/letzte Ausführung
-systemctl status fan-monitor.service      # Ergebnis der letzten Prüfung
-cat /var/lib/fan-monitor/*.count          # Fehlmessungen in Folge (normal: 0)
-journalctl -t fan-monitor --since today   # nur Einträge von heute</code></pre>
-<div class="note"><strong>Hinweis zum Journal:</strong> <code>journalctl</code> zeigt den gesamten Verlauf. Alte Einträge bleiben stehen, auch wenn das Problem behoben ist. Das Skript schreibt nur bei Alarm oder Entwarnung. Kommen keine neuen Einträge dazu, ist alles in Ordnung.</div>
+<h2 id="test">7. Checking and testing it</h2>
+<h3>Checking normal operation</h3>
+<pre><code>systemctl list-timers fan-monitor.timer   # next/last run
+systemctl status fan-monitor.service      # result of the last check
+cat /var/lib/fan-monitor/*.count          # failed measurements in a row (normal: 0)
+journalctl -t fan-monitor --since today   # only today's entries</code></pre>
+<div class="note"><strong>Note on the journal:</strong> <code>journalctl</code> shows the entire history. Old entries stay there even after the problem is fixed. The script only writes when there is an alarm or an all-clear. If no new entries appear, everything is fine.</div>
 
-<h3>Alarm testweise auslösen</h3>
+<h3>Triggering a test alarm</h3>
 <pre><code>sed -i &#x27;s/^MIN_RPM=.*/MIN_RPM=99999/&#x27; /usr/local/sbin/fan-monitor.sh
-# ca. 3 Minuten warten
-journalctl -t fan-monitor -n 5            # ALARM-Eintrag + Mail prüfen
+# wait about 3 minutes
+journalctl -t fan-monitor -n 5            # check the ALARM entry and the email
 
 sed -i &#x27;s/^MIN_RPM=.*/MIN_RPM=300/&#x27; /usr/local/sbin/fan-monitor.sh
-# innerhalb einer Minute: OK-Eintrag + Entwarnungs-Mail</code></pre>
+# within a minute: OK entry and all-clear email</code></pre>
 
-<h3>Zustand zurücksetzen</h3>
+<h3>Resetting the state</h3>
 <pre><code>rm -f /var/lib/fan-monitor/*</code></pre>
 
-<h2 id="fehler">8. Fehlerbehebung</h2>
+<h2 id="fehler">8. Troubleshooting</h2>
 <table>
-  <tr><th>Symptom</th><th>Ursache / Lösung</th></tr>
-  <tr><td>„Lüftersensor … ist nicht lesbar (Treiber geladen?)“</td><td><code>CHIP</code> stimmt nicht mit <code>/sys/class/hwmon/hwmon*/name</code> überein (hier: <code>nct6796</code>, nicht <code>nct6775</code>). Oder das Modul ist nicht geladen: <code>modprobe nct6775</code>.</td></tr>
-  <tr><td><code>modprobe nct6796</code>: Module not found</td><td>Normal, das Modul heißt <code>nct6775</code>.</td></tr>
-  <tr><td>Keine Lüfter in <code>sensors</code></td><td><code>dmesg | grep -i nct</code> prüfen, gegebenenfalls <code>acpi_enforce_resources=lax</code> setzen (Abschnitt 3).</td></tr>
-  <tr><td>Lüfter zeigt immer 0 RPM</td><td>Falscher Anschluss in <code>FAN</code>, oder 2-Pin-Lüfter ohne Drehzahlsignal (3- oder 4-Pin-Lüfter nötig).</td></tr>
-  <tr><td>Keine Mail trotz Alarm</td><td>OMV-Benachrichtigung prüfen (Testmail in der Weboberfläche), <code>journalctl -u postfix</code> ansehen.</td></tr>
-  <tr><td>Änderung im Skript wirkt nicht</td><td>Datei wirklich gespeichert? (vim: <code>:wq</code>) Mit <code>grep '^CHIP' /usr/local/sbin/fan-monitor.sh</code> prüfen.</td></tr>
+  <tr><th>Symptom</th><th>Cause / fix</th></tr>
+  <tr><td>„Lüftersensor … ist nicht lesbar (Treiber geladen?)“</td><td><code>CHIP</code> doesn't match <code>/sys/class/hwmon/hwmon*/name</code> (here: <code>nct6796</code>, not <code>nct6775</code>). Or the module isn't loaded: <code>modprobe nct6775</code>.</td></tr>
+  <tr><td><code>modprobe nct6796</code>: Module not found</td><td>Expected: the module is called <code>nct6775</code>.</td></tr>
+  <tr><td>No fans in <code>sensors</code></td><td>Check <code>dmesg | grep -i nct</code>, and if needed set <code>acpi_enforce_resources=lax</code> (section 3).</td></tr>
+  <tr><td>Fan always shows 0 RPM</td><td>Wrong connector in <code>FAN</code>, or a 2-pin fan without a speed signal (a 3- or 4-pin fan is needed).</td></tr>
+  <tr><td>No email despite an alarm</td><td>Check the OMV notification settings (send a test email in the web interface) and look at <code>journalctl -u postfix</code>.</td></tr>
+  <tr><td>Change in the script has no effect</td><td>Was the file really saved? (vim: <code>:wq</code>) Check with <code>grep '^CHIP' /usr/local/sbin/fan-monitor.sh</code>.</td></tr>
 </table>
 
-<h2 id="dateien">9. Dateiübersicht</h2>
+<h2 id="dateien">9. File overview</h2>
 <table>
-  <tr><th>Datei</th><th>Zweck</th></tr>
-  <tr><td><code>/usr/local/sbin/fan-monitor.sh</code></td><td>Überwachungsskript</td></tr>
-  <tr><td><code>/etc/systemd/system/fan-monitor.service</code></td><td>systemd-Dienst (einmalige Ausführung)</td></tr>
-  <tr><td><code>/etc/systemd/system/fan-monitor.timer</code></td><td>Timer, minütlich</td></tr>
-  <tr><td><code>/etc/modules-load.d/nct6775.conf</code></td><td>Lädt den Sensortreiber beim Booten</td></tr>
-  <tr><td><code>/var/lib/fan-monitor/&lt;fan&gt;.count</code></td><td>Zähler der Fehlmessungen</td></tr>
-  <tr><td><code>/var/lib/fan-monitor/&lt;fan&gt;.alarm</code></td><td>Vorhanden, solange ein Alarm aktiv ist</td></tr>
+  <tr><th>File</th><th>Purpose</th></tr>
+  <tr><td><code>/usr/local/sbin/fan-monitor.sh</code></td><td>Monitoring script</td></tr>
+  <tr><td><code>/etc/systemd/system/fan-monitor.service</code></td><td>systemd service (runs once per call)</td></tr>
+  <tr><td><code>/etc/systemd/system/fan-monitor.timer</code></td><td>Timer, every minute</td></tr>
+  <tr><td><code>/etc/modules-load.d/nct6775.conf</code></td><td>Loads the sensor driver at boot</td></tr>
+  <tr><td><code>/var/lib/fan-monitor/&lt;fan&gt;.count</code></td><td>Counter of failed measurements</td></tr>
+  <tr><td><code>/var/lib/fan-monitor/&lt;fan&gt;.alarm</code></td><td>Present as long as an alarm is active</td></tr>
 </table>
 </main>
-<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span><a href="../">0:index</a> &nbsp;<a href="../ueber-mich.html">1:über-mich</a> &nbsp;<a href="../docs.html">2:docs</a> &nbsp;<a href="../projekte.html">3:projekte</a> &nbsp;<a href="../musik.html">4:musik</a> &nbsp;<a href="../impressum.html">5:impressum</a> &nbsp;<a href="../datenschutz.html">6:datenschutz</a></span><span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>
+<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span><a href="../">0:index</a> &nbsp;<a href="../ueber-mich.html">1:about-me</a> &nbsp;<a href="../docs.html">2:docs</a> &nbsp;<a href="../projekte.html">3:projects</a> &nbsp;<a href="../musik.html">4:music</a> &nbsp;<a href="../impressum.html">5:imprint</a> &nbsp;<a href="../datenschutz.html">6:privacy</a></span><span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>
 </body>
 </html>

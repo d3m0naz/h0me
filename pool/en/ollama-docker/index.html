@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · AI stack</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --sidebar: #f3f1ed;
+  --text: #1f1d1a;
+  --muted: #6b665e;
+  --border: #e2ddd5;
+  --accent: #b4532a;
+  --accent-soft: #f6e7df;
+  --code-bg: #f1eee9;
+  --pre-bg: #1e1c1a;
+  --pre-text: #ece8e1;
+  --note-bg: #fdf6e8;
+  --note-border: #d9a441;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171614;
+    --surface: #1e1d1a;
+    --sidebar: #1b1a17;
+    --text: #e9e5de;
+    --muted: #a19b91;
+    --border: #34312c;
+    --accent: #e58a5c;
+    --accent-soft: #3a2a21;
+    --code-bg: #2a2824;
+    --pre-bg: #121110;
+    --pre-text: #e9e5de;
+    --note-bg: #2a2418;
+    --note-border: #b98a2e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171614;
+  --surface: #1e1d1a;
+  --sidebar: #1b1a17;
+  --text: #e9e5de;
+  --muted: #a19b91;
+  --border: #34312c;
+  --accent: #e58a5c;
+  --accent-soft: #3a2a21;
+  --code-bg: #2a2824;
+  --pre-bg: #121110;
+  --pre-text: #e9e5de;
+  --note-bg: #2a2418;
+  --note-border: #b98a2e;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--sidebar); border-right: 1px solid var(--border);
+  padding: 28px 20px 40px;
+}
+.brand { font-weight: 650; font-size: 15px; line-height: 1.35; margin: 0 0 4px; }
+.brand-sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+nav.sidebar ol { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+nav.sidebar > ol > li { margin: 2px 0; }
+nav.sidebar a {
+  display: block; color: var(--text); text-decoration: none;
+  font-size: 14px; padding: 5px 10px; border-radius: 6px;
+}
+nav.sidebar a:hover { background: var(--accent-soft); }
+nav.sidebar a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+nav.sidebar ol ol { margin: 2px 0 6px 10px; border-left: 1px solid var(--border); }
+nav.sidebar ol ol a { font-size: 13px; color: var(--muted); padding: 3px 10px; }
+
+main { padding: 48px 56px 96px; max-width: 980px; width: 100%; }
+header.top { margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+header.top h1 { font-size: 32px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+header.top p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.theme {
+  float: right; margin-left: 12px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer;
+}
+
+h2, h3, h4 { position: relative; line-height: 1.3; }
+h2 { font-size: 24px; margin: 56px 0 16px; padding-top: 8px; letter-spacing: -0.01em; }
+h3 { font-size: 19px; margin: 36px 0 12px; }
+h4 { font-size: 16px; margin: 28px 0 10px; }
+.anchor {
+  position: absolute; left: -22px; color: var(--muted); text-decoration: none;
+  opacity: 0; font-weight: 400;
+}
+h2:hover .anchor, h3:hover .anchor, h4:hover .anchor { opacity: 1; }
+
+p, ul, ol { margin: 0 0 14px; }
+main ul, main ol { padding-left: 24px; }
+li { margin: 4px 0; }
+a { color: var(--accent); }
+strong { font-weight: 650; }
+
+code {
+  font: 0.88em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.code { position: relative; margin: 0 0 18px; }
+.code pre {
+  margin: 0; background: var(--pre-bg); color: var(--pre-text);
+  padding: 16px 18px; border-radius: 8px; overflow-x: auto;
+}
+.code pre code { background: none; padding: 0; font-size: 13.5px; overflow-wrap: normal; color: inherit; }
+.code .lang {
+  position: absolute; top: 8px; right: 92px;
+  font: 11px/1 ui-monospace, monospace; color: #8f897f; text-transform: uppercase;
+  padding-top: 5px;
+}
+.copy {
+  position: absolute; top: 8px; right: 8px;
+  background: #34312c; color: #ece8e1; border: 1px solid #4a463f; border-radius: 5px;
+  font: 12px/1 system-ui, sans-serif; padding: 5px 9px; cursor: pointer;
+}
+.copy:hover { background: #46423b; }
+
+.table { overflow-x: auto; margin: 0 0 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+th { background: var(--sidebar); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+aside.note {
+  background: var(--note-bg); border-left: 3px solid var(--note-border);
+  padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 0 0 18px;
+}
+aside.note p { margin: 0; }
+
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+
+.pages { display: flex; gap: 4px; padding: 3px; margin: 0 0 22px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+.pages a {
+  flex: 1; text-align: center; font-size: 13px; padding: 6px 8px; border-radius: 6px;
+  color: var(--muted); text-decoration: none;
+}
+.pages a:hover { color: var(--text); }
+.pages a.current { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+
+li.task { list-style: none; margin-left: -22px; }
+li.task input { margin: 0 6px 0 0; accent-color: var(--accent); }
+
+.menu-toggle { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  nav.sidebar {
+    position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+  .brand-sub { margin-bottom: 12px; }
+  .pages { margin-bottom: 0; }
+  .menu-toggle {
+    display: inline-block; margin-top: 10px;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  nav.sidebar > ol { display: none; margin-top: 12px; }
+  nav.sidebar.open > ol { display: block; }
+  main { padding: 28px 16px 64px; }
+  header.top h1 { font-size: 26px; }
+  .anchor { display: none; }
+}
+
+@media print {
+  nav.sidebar, .copy, .theme { display: none; }
+  .layout { display: block; }
+  main { padding: 0; max-width: none; }
+  .code pre { white-space: pre-wrap; background: #f4f2ee; color: #1f1d1a; border: 1px solid #ddd; }
+  h2 { break-after: avoid; }
+  .table, .code { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <p class="brand">AI stack docs</p>
+    <p class="brand-sub">Ollama · OpenCode · Hermes</p>
+    <div class="pages"><a href="index.html" class="current" aria-current="page">Overview</a><a href="modell-optimieren.html">Optimize model</a></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+    <ol><li><a href="#1-ordnerstruktur">1. Folder structure</a></li><li><a href="#2-modellwahl-warum-moe">2. Model choice: why MoE</a><ol><li><a href="#eingesetztes-modell">Model in use</a></li><li><a href="#alternativen">Alternatives</a></li></ol></li><li><a href="#3-dateien">3. Files</a><ol><li><a href="#composeyaml"><code>compose.yaml</code></a></li><li><a href="#opencodedockerfile"><code>opencode.Dockerfile</code></a></li><li><a href="#opencodejson"><code>opencode.json</code></a></li><li><a href="#hermes-dataconfigyaml-relevante-abschnitte"><code>hermes-data/config.yaml</code> (relevant sections)</a></li></ol></li><li><a href="#4-ersteinrichtung">4. First-time setup</a><ol><li><a href="#41-ollama-starten-und-modell-laden">4.1 Start Ollama and load a model</a></li><li><a href="#42-erster-test">4.2 First test</a></li><li><a href="#43-arbeitsordner-anlegen">4.3 Create the working folder</a></li><li><a href="#44-opencode">4.4 OpenCode</a></li><li><a href="#45-hermes-agent">4.5 Hermes Agent</a></li></ol></li><li><a href="#5-täglicher-betrieb">5. Daily operation</a></li><li><a href="#6-sessions-verwalten">6. Managing sessions</a><ol><li><a href="#opencode">OpenCode</a></li><li><a href="#hermes">Hermes</a></li></ol></li><li><a href="#7-modelle-verwalten">7. Managing models</a></li><li><a href="#8-performance">8. Performance</a><ol><li><a href="#gemessene-werte-qwen3-coder-30b-a3b-q4_k_m-5700g">Measured values (Qwen3-Coder-30B-A3B Q4_K_M, 5700G)</a></li><li><a href="#ollama--hardware">Ollama / Hardware</a></li><li><a href="#hermes">Hermes</a></li></ol></li><li><a href="#9-arbeiten-mit-hermes-prompt-tipps">9. Working with Hermes: prompt tips</a></li><li><a href="#10-fehlerbehebung">10. Troubleshooting</a><ol><li><a href="#allgemein">General</a></li><li><a href="#hermes-spezifisch">Hermes-specific</a></li></ol></li><li><a href="#11-fallstudien">11. Case studies</a><ol><li><a href="#111-tool-calls-zum-laufen-bringen">11.1 Getting tool calls to work</a></li><li><a href="#112-hermes-prompt-verkleinern">11.2 Shrinking the Hermes prompt</a></li><li><a href="#113-leerer-workspace">11.3 Empty workspace</a></li></ol></li><li><a href="#12-quellen">12. Sources</a></li></ol>
+  </nav>
+  <main>
+    <header class="top">
+      <button class="theme" type="button" id="theme">Hell/Dunkel</button>
+      <h1>Local AI stack: Ollama + OpenCode + Hermes Agent</h1>
+      <p>Generated from README.md on 2026-11-21</p>
+    </header>
+    <p>A fully local AI stack in Docker Compose. All models run on your own hardware, with no cloud API and no data leaving the network.</p>
+<div class="table"><table><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody><tr><td><strong>Ollama</strong></td><td>LLM server, provides an OpenAI-compatible API (<code>http://ollama:11434/v1</code>)</td></tr><tr><td><strong>OpenCode</strong></td><td>Coding agent in the terminal (TUI), works in <code>/workspace</code></td></tr><tr><td><strong>Hermes Agent</strong></td><td>Autonomous agent by Nous Research with persistent memory, skills and a messaging gateway; it also works in <code>/workspace</code></td></tr></tbody></table></div>
+<p><strong>Hardware:</strong> AMD Ryzen 7 5700G (8 cores, Zen 3, AVX2), 2×32 GB DDR4-3200 dual channel, no swap, no GPU. CPU inference only.</p>
+<p>Reference setup; values measured on the hardware above.</p>
+<h2 id="1-ordnerstruktur"><a class="anchor" href="#1-ordnerstruktur">#</a>1. Folder structure</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>ai-stack/
+├── compose.yaml
+├── opencode.Dockerfile
+├── opencode.json          # OpenCode-Konfiguration (Provider + Modelle)
+├── README.md
+├── workspace/             # project code, shared by OpenCode and Hermes (owner UID 1000)
+├── hermes-data/           # Hermes: config.yaml, .env, sessions, skills, memories
+└── docs/                  # HTML docs, generated from README.md and docs/addme.md
+    ├── addme.md           # guide: stock model → Hermes-optimized model
+    ├── build.py           # generates the HTML pages (Python standard library only)
+    ├── template.html      # layout of the HTML pages
+    ├── index.html         # generated from README.md
+    └── modell-optimieren.html  # generated from docs/addme.md</code></pre></div>
+<p>Don't edit the HTML pages by hand. After every change to <code>README.md</code> or <code>docs/addme.md</code>, regenerate them:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>python3 docs/build.py</code></pre></div>
+<p>There are also two named Docker volumes: <code>ollama</code> (models) and <code>opencode-data</code> (OpenCode sessions).</p>
+<p>Paths inside the containers:</p>
+<div class="table"><table><thead><tr><th>Host</th><th>OpenCode</th><th>Hermes</th></tr></thead><tbody><tr><td><code>./workspace</code></td><td><code>/workspace</code></td><td><code>/workspace</code></td></tr><tr><td><code>./hermes-data</code></td><td>–</td><td><code>/opt/data</code></td></tr><tr><td><code>./opencode.json</code></td><td><code>/home/node/.config/opencode/opencode.json</code> (read-only)</td><td>–</td></tr></tbody></table></div>
+<h2 id="2-modellwahl-warum-moe"><a class="anchor" href="#2-modellwahl-warum-moe">#</a>2. Model choice: why MoE</h2>
+<p>On the CPU, the <strong>memory bandwidth</strong> limits text generation. For every token generated, all <em>active</em> weights have to be read from RAM once. DDR4-3200 dual channel manages about 35–40 GB/s in practice.</p>
+<div class="table"><table><thead><tr><th>Model type</th><th>Example</th><th>Generation</th><th>Prompt processing</th></tr></thead><tbody><tr><td>Dense 27B (Q4, ~16 GB)</td><td>Qwen 27B</td><td>~1,5–2,5 Token/s</td><td>~10–25 Token/s</td></tr><tr><td><strong>MoE 30B, 3B aktiv</strong> (Q4_K_M, ~19 GB)</td><td>Qwen3-Coder-30B-A3B</td><td><strong>~20 Token/s</strong> (kleiner Kontext)</td><td>~40–110 Token/s</td></tr></tbody></table></div>
+<p>A dense 27B model is too slow for agent work. Agents send large system prompts with tool definitions, and processing those can take many minutes. <strong>Mixture-of-Experts</strong> models activate only a small part of their parameters per token and are many times faster on the CPU.</p>
+<h3 id="eingesetztes-modell"><a class="anchor" href="#eingesetztes-modell">#</a>Model in use</h3>
+<div class="table"><table><thead><tr><th>Used for</th><th>Model</th><th>Note</th></tr></thead><tbody><tr><td>Base</td><td><code>qwen3-coder:30b</code></td><td>Official Ollama package with its own renderer and parser for tool calls</td></tr><tr><td>Hermes (and OpenCode)</td><td><code>coder-64k</code></td><td>Derived variant with <code>num_ctx 65536</code> and <code>num_thread 8</code></td></tr><tr><td>OpenCode <code>small_model</code></td><td><code>qwen2.5-coder:1.5b</code></td><td>For side tasks such as title generation</td></tr></tbody></table></div>
+<aside class="note"><p><strong>Important:</strong> use the official Ollama package, not the GGUF from Hugging Face (<code>hf.co/...</code>). Only the official package ships with <code>RENDERER qwen3-coder</code> and <code>PARSER qwen3-coder</code>. With the generic template from the HF GGUF, tool calls are not reliably recognized in long contexts (see <a href="#111-tool-calls-zum-laufen-bringen">case study 11.1</a>).</p></aside>
+<h3 id="alternativen"><a class="anchor" href="#alternativen">#</a>Alternatives</h3>
+<div class="table"><table><thead><tr><th>Model</th><th>Total / active</th><th>RAM (Q4)</th><th>Note</th></tr></thead><tbody><tr><td>Qwen3.5-35B-A3B (also abliterated: <code>huihui_ai/qwen3.5-abliterated:35b</code>)</td><td>35B / 3B</td><td>~21 GB</td><td>Newer generation with thinking. Check the tool parser before use</td></tr><tr><td>Gemma 4 26B-A4B abliterated</td><td>26B / 4B</td><td>~15 GB</td><td>A bit slower; in thinking mode it tends to loop endlessly</td></tr></tbody></table></div>
+<aside class="note"><p><strong>Abliterated (uncensored) models:</strong> abliteration removes the refusal direction from the weights. That can slightly reduce quality and the reliability of tool calls. Before using one with Hermes, always check <code>RENDERER</code>/<code>PARSER</code> with <code>ollama show &lt;model&gt; --modelfile</code> and run the <a href="#42-erster-test">tool call test</a>. If the lines are missing, you can add them with your own Modelfile (<code>FROM &lt;gguf&gt;</code> + <code>RENDERER qwen3-coder</code> + <code>PARSER qwen3-coder</code>) and then test it in Hermes.</p></aside>
+<h2 id="3-dateien"><a class="anchor" href="#3-dateien">#</a>3. Files</h2>
+<h3 id="composeyaml"><a class="anchor" href="#composeyaml">#</a><code>compose.yaml</code></h3>
+<div class="code"><span class="lang">yaml</span><button class="copy" type="button">Copy</button><pre><code>services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - 11434:11434                  # open on the LAN; safer: 127.0.0.1:11434:11434
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      OLLAMA_CONTEXT_LENGTH: &quot;32768&quot; # default for models without their own num_ctx
+      OLLAMA_KEEP_ALIVE: &quot;24h&quot;       # don't unload the model after 5 min
+      OLLAMA_NUM_PARALLEL: &quot;2&quot;       # 2nd slot, so side requests don't evict the prompt cache
+      OLLAMA_MAX_LOADED_MODELS: &quot;2&quot;  # at most two models in RAM at once
+
+  opencode:
+    build:
+      context: .
+      dockerfile: opencode.Dockerfile
+    profiles: [&quot;cli&quot;]                # does not start with &quot;up&quot;, only with &quot;run&quot;
+    depends_on: [ollama]
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./workspace:/workspace
+      - ./opencode.json:/home/node/.config/opencode/opencode.json:ro
+      - opencode-data:/home/node/.local/share/opencode
+
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes
+    command: gateway run
+    depends_on: [ollama]
+    restart: unless-stopped
+    shm_size: 1g                     # for browser tools
+    environment:
+      - HERMES_UID=${HERMES_UID:-1000}
+      - HERMES_GID=${HERMES_GID:-1000}
+      - HERMES_API_TIMEOUT=1800      # CPU inference is slow
+    volumes:
+      - ./hermes-data:/opt/data
+      - ./workspace:/workspace       # same project folder as OpenCode
+
+volumes:
+  ollama:
+  opencode-data:</code></pre></div>
+<p>Notes:</p>
+<ul><li><strong>No <code>network_mode: host</code>.</strong> Hermes and OpenCode reach Ollama via the service name <code>ollama</code> on the bridge network. That name does not exist on the host network, and chat and tool calls would fail. SSH to other machines doesn't need the host network either.</li><li><strong>No mounts to <code>/root</code>.</strong> Hermes runs as UID 1000, and its data lives in <code>/opt/data</code>. OpenCode runs as the user <code>node</code> (also UID 1000).</li><li>Without a <code>container_name</code>, the <code>ollama</code> container is automatically called <code>ai-stack-ollama-1</code>.</li></ul>
+<h3 id="opencodedockerfile"><a class="anchor" href="#opencodedockerfile">#</a><code>opencode.Dockerfile</code></h3>
+<div class="code"><span class="lang">dockerfile</span><button class="copy" type="button">Copy</button><pre><code>FROM node:22-slim
+RUN apt-get update \
+ &amp;&amp; apt-get install -y --no-install-recommends git ripgrep ca-certificates curl \
+    python3 python3-pip python3-venv python-is-python3 shellcheck \
+ &amp;&amp; rm -rf /var/lib/apt/lists/* \
+ &amp;&amp; npm i -g opencode-ai
+USER node
+RUN mkdir -p /home/node/.config/opencode /home/node/.local/share/opencode
+CMD [&quot;opencode&quot;]</code></pre></div>
+<ul><li><code>USER node</code> has UID 1000, like Hermes and the host user. That means all three can write to <code>workspace/</code>.</li><li>Running <code>mkdir</code> as <code>node</code> makes sure the <code>opencode-data</code> volume is created with the right owner on the first start.</li><li><code>npm i -g opencode-ai</code> has no fixed version. Every <code>build</code> fetches the latest.</li><li><strong><code>CMD</code>, not <code>ENTRYPOINT</code>:</strong> arguments to <code>docker compose run</code> replace the whole command. That is why <code>opencode</code> always has to be included, e.g. <code>docker compose run --rm opencode opencode -c</code>. For a shell, use <code>docker compose run --rm opencode bash</code>.</li></ul>
+<h3 id="opencodejson"><a class="anchor" href="#opencodejson">#</a><code>opencode.json</code></h3>
+<p>Current version:</p>
+<div class="code"><span class="lang">json</span><button class="copy" type="button">Copy</button><pre><code>{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;provider&quot;: {
+    &quot;ollama&quot;: {
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;name&quot;: &quot;Ollama (lokal)&quot;,
+      &quot;options&quot;: { &quot;baseURL&quot;: &quot;http://ollama:11434/v1&quot; },
+      &quot;models&quot;: {
+        &quot;coder-64k&quot;: { &quot;name&quot;: &quot;coder-64k&quot; },
+        &quot;qwen3-coder:30b&quot;: { &quot;name&quot;: &quot;Qwen3 Coder 30B&quot; },
+        &quot;hf.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:Q4_K_M&quot;: { &quot;name&quot;: &quot;Qwen3 30B Coder Instruct Q4&quot;},
+        &quot;qwen2.5-coder:1.5b&quot;: { &quot;name&quot;: &quot;Qwen2.5 Coder 1.5B&quot; }
+      }
+    }
+  },
+  &quot;model&quot;: &quot;ollama/qwen3-coder:30b&quot;,
+  &quot;small_model&quot;: &quot;ollama/qwen2.5-coder:1.5b&quot;
+}</code></pre></div>
+<p>Tip: for long agent turns, raise <code>timeout</code>/<code>headerTimeout</code> (default 300000 ms), and set <code>options.temperature</code>/<code>top_p</code> as well as <code>limit.context</code>/<code>limit.output</code> per model.</p>
+<h3 id="hermes-dataconfigyaml-relevante-abschnitte"><a class="anchor" href="#hermes-dataconfigyaml-relevante-abschnitte">#</a><code>hermes-data/config.yaml</code> (relevant sections)</h3>
+<p>The setup wizard creates the file. Then add or adjust these blocks:</p>
+<div class="code"><span class="lang">yaml</span><button class="copy" type="button">Copy</button><pre><code># Named provider: this is the only way to send temperature and top_p along
+providers:
+  ollama-local:
+    api: http://ollama:11434/v1
+    extra_body:
+      temperature: 0.7
+      top_p: 0.8
+
+model:
+  default: coder-64k
+  provider: custom:ollama-local
+
+# Turn off unused toolsets: prompt from ~15–17k down to ~6k tokens
+agent:
+  disabled_toolsets:
+    - skills
+    - delegation
+    - connections
+    - browser-use
+    - memory
+    - web
+    - tts
+    - vision
+
+# All auxiliary tasks use the local main model (otherwise: Nous Portal)
+auxiliary:
+  vision:
+    provider: main
+  compression:
+    provider: main
+    timeout: 1800
+    no_progress_timeout: 600
+  skills_hub:
+    provider: main
+  approval:
+    provider: main
+    timeout: 300
+  review:
+    provider: main
+  mcp:
+    provider: main
+  title_generation:
+    enabled: false
+    provider: main
+  memory_query_rewrite:
+    provider: main
+    timeout: 120
+  tts_audio_tags:
+    provider: main
+  voice_chat:
+    provider: main
+  triage_specifier:
+    provider: main
+  kanban_decomposer:
+    provider: main
+  profile_describer:
+    provider: main
+  goal_judge:
+    provider: main
+  curator:
+    provider: main
+    timeout: 1800
+  monitor:
+    provider: main
+  background_review:
+    enabled: false
+    provider: main
+  moa_reference:
+    provider: main
+  moa_aggregator:
+    provider: main</code></pre></div>
+<p>Reasoning is also turned off with <code>/reasoning none --global</code> (Qwen3-Coder can't think).</p>
+<aside class="note"><p>Inside containers, always use the service name <code>ollama</code>, <strong>not</strong> <code>localhost</code>. <code>localhost</code> points at the container itself.</p></aside>
+<aside class="note"><p>YAML silently overwrites duplicate keys. Before appending a block, check with <code>grep -n &quot;^agent:\|^auxiliary:\|^providers:\|^model:&quot; hermes-data/config.yaml</code> whether it already exists.</p></aside>
+<aside class="note"><p><code>hermes config set</code> at times had no effect on the file. So edit <code>config.yaml</code> directly and check with <code>hermes config get &lt;key&gt;</code>.</p></aside>
+<h2 id="4-ersteinrichtung"><a class="anchor" href="#4-ersteinrichtung">#</a>4. First-time setup</h2>
+<h3 id="41-ollama-starten-und-modell-laden"><a class="anchor" href="#41-ollama-starten-und-modell-laden">#</a>4.1 Start Ollama and load a model</h3>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose up -d ollama
+docker compose exec ollama ollama pull qwen3-coder:30b</code></pre></div>
+<p>Check that tool support <strong>and</strong> the dedicated parser are both present:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose exec ollama ollama show qwen3-coder:30b                 # capabilities: tools
+docker compose exec ollama ollama show qwen3-coder:30b --modelfile \
+  | grep -E &quot;^(RENDERER|PARSER)&quot;                                        # both lines must appear</code></pre></div>
+<p>Create the 64k variant:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose exec ollama sh -c &#x27;
+  printf &quot;FROM qwen3-coder:30b\nPARAMETER num_ctx 65536\nPARAMETER num_thread 8\n&quot; &gt; /tmp/Modelfile &amp;&amp;
+  ollama create coder-64k -f /tmp/Modelfile&#x27;</code></pre></div>
+<p>Why these exact parameters, how to check that the renderer and parser were inherited, and how to do this with other models is described step by step in the <a href="modell-optimieren.html">guide to optimizing a model</a>.</p>
+<p>Small model for OpenCode side tasks:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose exec ollama ollama pull qwen2.5-coder:1.5b</code></pre></div>
+<h3 id="42-erster-test"><a class="anchor" href="#42-erster-test">#</a>4.2 First test</h3>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose exec -it ollama ollama run coder-64k --verbose</code></pre></div>
+<p>After each answer, <code>--verbose</code> shows the <strong>prompt eval rate</strong> (reading the prompt) and the <strong>eval rate</strong> (generation). <code>/bye</code> exits.</p>
+<p>Test tool calling through the OpenAI-compatible API (OpenCode and Hermes use this endpoint too):</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>curl -s http://localhost:11434/v1/chat/completions -H &quot;Content-Type: application/json&quot; -d &#x27;{
+  &quot;model&quot;: &quot;coder-64k&quot;,
+  &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is the weather in Berlin?&quot;}],
+  &quot;tools&quot;: [{&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {&quot;name&quot;: &quot;get_weather&quot;,
+    &quot;description&quot;: &quot;Get current weather for a city&quot;,
+    &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;city&quot;: {&quot;type&quot;: &quot;string&quot;}},
+    &quot;required&quot;: [&quot;city&quot;]}}}]
+}&#x27; | jq &#x27;.choices[0].message&#x27;</code></pre></div>
+<p>Expected: <code>&quot;content&quot;: &quot;&quot;</code> and a filled <code>tool_calls</code> array with <code>&quot;name&quot;: &quot;get_weather&quot;</code>.</p>
+<aside class="note"><p>This test is necessary but not sufficient, because it uses a mini prompt. Whether tool calls are also recognized under a long agent prompt only shows in the practical test in Hermes (4.5).</p></aside>
+<h3 id="43-arbeitsordner-anlegen"><a class="anchor" href="#43-arbeitsordner-anlegen">#</a>4.3 Create the working folder</h3>
+<p>Create the folder yourself <strong>before</strong> the first start. If it is missing, Docker creates it as <code>root</code>, and neither Hermes nor OpenCode (both UID 1000) can write to it.</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>mkdir -p workspace hermes-data
+sudo chown -R 1000:1000 workspace     # only needed if Docker already created it as root</code></pre></div>
+<h3 id="44-opencode"><a class="anchor" href="#44-opencode">#</a>4.4 OpenCode</h3>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose build opencode
+docker compose run --rm opencode</code></pre></div>
+<p>First task for testing: <em>"List the files in this project and summarize what it does."</em></p>
+<h3 id="45-hermes-agent"><a class="anchor" href="#45-hermes-agent">#</a>4.5 Hermes Agent</h3>
+<p><strong>Run the setup wizard:</strong></p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>export HERMES_UID=$(id -u) HERMES_GID=$(id -g)
+docker compose run --rm hermes setup</code></pre></div>
+<p>In the wizard:</p>
+<ol><li>Choose <strong>Full setup</strong>. Quick Setup would set up Nous Portal, i.e. cloud models. For maximum speed, <strong>Blank Slate</strong> is the leaner alternative.</li><li>Provider: <strong>Custom Endpoint</strong></li><li>Base URL: <code>http://ollama:11434/v1</code></li><li>API key: empty or <code>no-key</code></li><li>Model: <code>coder-64k</code></li><li>Skip the tools you don't need (web search, image generation, TTS, messaging).</li></ol>
+<p><strong>Edit the config afterwards:</strong> replace or add to the <code>model:</code> block in <code>hermes-data/config.yaml</code> with the <code>providers:</code>, <code>model:</code>, <code>agent:</code> and <code>auxiliary:</code> blocks from <a href="#hermes-dataconfigyaml-relevante-abschnitte">section 3</a>. Check:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose exec hermes hermes config get auxiliary | grep provider   # &quot;main&quot; everywhere</code></pre></div>
+<p><strong>Start the gateway:</strong></p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose up -d hermes
+docker compose exec hermes curl -s http://ollama:11434/v1/models
+docker compose exec hermes ls -la /workspace                            # project files visible?</code></pre></div>
+<p><strong>Turn reasoning off.</strong> Once, in the Hermes chat:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>/reasoning none --global</code></pre></div>
+<p><strong>Measure the prompt size:</strong></p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose exec hermes hermes prompt-size --json</code></pre></div>
+<p>The target is about 6,000 tokens (see <a href="#112-hermes-prompt-verkleinern">case study 11.2</a>).</p>
+<p><strong>Practical test:</strong> in the chat, enter <code>/new</code>, then <em>"List all files in /workspace."</em> The first turn takes about 1.5 minutes on the CPU (prefill). Success: Hermes runs the command and answers with the file list, not with JSON text.</p>
+<p>Check in the Ollama logs that the sampling values arrive:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose logs ollama --since 2m | grep -E &quot;temp =|top_p&quot;
+# expected: top_p = 0.800 ... temp = 0.700</code></pre></div>
+<h2 id="5-täglicher-betrieb"><a class="anchor" href="#5-täglicher-betrieb">#</a>5. Daily operation</h2>
+<div class="table"><table><thead><tr><th>Task</th><th>Command</th></tr></thead><tbody><tr><td>Start the stack (Ollama + Hermes)</td><td><code>docker compose up -d</code></td></tr><tr><td>Restart only Hermes</td><td><code>docker compose up -d hermes</code> bzw. <code>docker compose restart hermes</code></td></tr><tr><td>OpenCode (new session)</td><td><code>docker compose run --rm opencode</code></td></tr><tr><td>OpenCode (resume the last session)</td><td><code>docker compose run --rm opencode opencode -c</code></td></tr><tr><td>Hermes chat</td><td><code>docker compose exec -it hermes hermes</code></td></tr><tr><td>Hermes logs (warnings)</td><td><code>docker compose exec hermes hermes logs --level WARNING</code></td></tr><tr><td>Ollama logs, live</td><td><code>docker compose logs -f ollama</code></td></tr><tr><td>Show loaded models</td><td><code>docker compose exec ollama ollama ps</code></td></tr><tr><td>Stop the stack</td><td><code>docker compose down</code></td></tr></tbody></table></div>
+<p><code>opencode</code> belongs to the <code>cli</code> profile and does not start with <code>docker compose up</code>. <code>docker exec</code> as root is automatically redirected to the <code>hermes</code> user in the Hermes image, so <code>--user</code> is not needed.</p>
+<aside class="note"><p><strong>Only restart Ollama when necessary.</strong> A restart unloads the model and empties the prompt cache. The next Hermes turn then takes about 1.5 minutes again. <code>docker compose up -d --force-recreate</code> without a service name also recreates Ollama, so always name the service explicitly.</p></aside>
+<p><strong>Useful Hermes commands in the chat:</strong></p>
+<div class="table"><table><thead><tr><th>Command</th><th>Effect</th></tr></thead><tbody><tr><td><code>/new</code></td><td>New session (always needed after a model or config change)</td></tr><tr><td><code>/reasoning none --global</code></td><td>Thinking off permanently</td></tr><tr><td><code>/model custom:ollama-local:&lt;modell&gt;</code></td><td>Switch model <strong>without</strong> losing the temperature setting</td></tr><tr><td><code>/approvals manual</code></td><td>Confirm shell commands manually instead of having a helper model check them</td></tr><tr><td><code>/context</code></td><td>Shows how much context the system prompt, tools etc. take up</td></tr><tr><td><code>/refine</code></td><td>Trigger self-improvement manually (it is turned off automatically)</td></tr></tbody></table></div>
+<h2 id="6-sessions-verwalten"><a class="anchor" href="#6-sessions-verwalten">#</a>6. Managing sessions</h2>
+<h3 id="opencode"><a class="anchor" href="#opencode">#</a>OpenCode</h3>
+<p>Sessions are stored in the <code>opencode-data</code> volume and survive new containers.</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code># list sessions
+docker compose run --rm opencode opencode session list
+
+# resume a specific session
+docker compose run --rm opencode opencode -s &lt;session-id&gt;</code></pre></div>
+<p><strong>Attach to a running OpenCode container</strong>, e.g. from a second terminal:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker ps --filter name=opencode
+docker attach &lt;container-name&gt;</code></pre></div>
+<p>To detach without exiting, press <strong><code>Ctrl+P</code>, then <code>Ctrl+Q</code></strong> (not <code>Ctrl+C</code>). If the screen looks wrong afterwards, resize the terminal window once.</p>
+<h3 id="hermes"><a class="anchor" href="#hermes">#</a>Hermes</h3>
+<p>Sessions, memories and skills live in <code>hermes-data/</code>. <strong>Never run two Hermes gateways on the same data directory</strong>; that corrupts sessions and memories. For chats, always use <code>docker compose exec</code> into the running container, never <code>docker compose run</code> in parallel.</p>
+<h2 id="7-modelle-verwalten"><a class="anchor" href="#7-modelle-verwalten">#</a>7. Managing models</h2>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code># pull a model from the Ollama library (preferred, comes with the parser)
+docker compose exec ollama ollama pull &lt;modell&gt;
+
+# pull a model from Hugging Face (the parser is often missing!)
+docker compose exec ollama ollama pull hf.co/&lt;user&gt;/&lt;repo&gt;:&lt;quant&gt;
+
+# check renderer/parser
+docker compose exec ollama ollama show &lt;modell&gt; --modelfile | grep -E &quot;^(FROM|RENDERER|PARSER|TEMPLATE)&quot;
+
+# assign a short alias
+docker compose exec ollama ollama cp &lt;quelle&gt; &lt;alias&gt;
+
+# list / remove all models
+docker compose exec ollama ollama list
+docker compose exec ollama ollama rm &lt;modellname&gt;</code></pre></div>
+<p>Ollama shares data blobs between names. Disk space is only freed once <strong>all</strong> names (original and aliases) of a model have been removed.</p>
+<p><strong>Models loaded at the same time:</strong> <code>OLLAMA_MAX_LOADED_MODELS=2</code> allows two models in RAM. For Ollama, <code>qwen3-coder:30b</code> and <code>coder-64k</code> are two different models, even though they share the same weights. If Hermes and OpenCode use different models and the <code>small_model</code> comes into play as well, Ollama unloads one of them. It is best if both clients use <code>coder-64k</code>.</p>
+<p>After switching models, adjust <code>opencode.json</code> or <code>hermes-data/config.yaml</code> and start a new session in Hermes (<code>/new</code>). Models with different recommended sampling values get their own named provider in Hermes, with a matching <code>extra_body</code>. The <a href="modell-optimieren.html">guide to optimizing a model</a> describes the full process for a new model.</p>
+<h2 id="8-performance"><a class="anchor" href="#8-performance">#</a>8. Performance</h2>
+<h3 id="gemessene-werte-qwen3-coder-30b-a3b-q4_k_m-5700g"><a class="anchor" href="#gemessene-werte-qwen3-coder-30b-a3b-q4_k_m-5700g">#</a>Measured values (Qwen3-Coder-30B-A3B Q4_K_M, 5700G)</h3>
+<div class="table"><table><thead><tr><th>Situation</th><th>Prompt processing</th><th>Generation</th><th>Response time</th></tr></thead><tbody><tr><td>Small prompt (~250 tokens)</td><td>~55–110 Token/s</td><td>~20 Token/s</td><td>&lt; 3 s</td></tr><tr><td>First Hermes turn, <strong>full toolsets</strong> (~15–17k tokens, cold cache)</td><td>~39 Token/s</td><td>2,4–4,7 Token/s</td><td>~5 Minuten</td></tr><tr><td>First Hermes turn, <strong>reduced toolsets</strong> (6,011 tokens, cold cache)</td><td>~62 Token/s</td><td>8.96 tokens/s (sample of 10 tokens)</td><td><strong>97 s</strong></td></tr><tr><td>Follow-up turn with cache hit (6,020 tokens from the cache)</td><td>–</td><td>–</td><td><strong>0.7 s</strong> until generation starts</td></tr></tbody></table></div>
+<p>Generation drops noticeably with a large context. A smaller fixed prompt therefore means not only a shorter prefill but also faster tokens. Long answers, such as whole code files, still take a while. That is the CPU limit, not a bug.</p>
+<h3 id="ollama--hardware"><a class="anchor" href="#ollama--hardware">#</a>Ollama / hardware</h3>
+<ul><li>Set <code>num_thread 8</code>: physical cores, not the 16 threads.</li><li><code>OLLAMA_NUM_PARALLEL=2</code>: without a second slot, every small side request evicts the large agent prompt from the cache, and the next turn takes long again. The logs show this as <code>saving prompt with length …</code>. Follow-up turns of a Hermes session land in the same slot, so the cache works.</li><li><code>OLLAMA_KEEP_ALIVE=24h</code> prevents unloading between requests.</li><li>Leave out the NVIDIA <code>deploy</code> block as long as there is no GPU. The integrated Vega 8 GPU is practically useless: Ollama doesn't officially support it, and it shares the same RAM.</li><li>Set the RAM to the XMP/DOCP profile in the BIOS. More MT/s directly means more tokens/s.</li><li>If memory is tight, <code>OLLAMA_FLASH_ATTENTION=1</code> and <code>OLLAMA_KV_CACHE_TYPE=q8_0</code> roughly halve the KV cache.</li></ul>
+<h3 id="hermes"><a class="anchor" href="#hermes">#</a>Hermes</h3>
+<p>On every call, Hermes sends a fixed system prompt plus the schemas of all active tools. This is the biggest lever for speed:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose exec hermes hermes prompt-size --json     # Größe messen
+docker compose exec -it hermes hermes tools              # Toolsets verwalten</code></pre></div>
+<p>To do this permanently, use <code>agent.disabled_toolsets</code> in <code>config.yaml</code> (section 3). <code>title_generation</code> and <code>background_review</code> are turned off because they trigger extra requests after every turn.</p>
+<h2 id="9-arbeiten-mit-hermes-prompt-tipps"><a class="anchor" href="#9-arbeiten-mit-hermes-prompt-tipps">#</a>9. Working with Hermes: prompt tips</h2>
+<p>Learned while building an example script in two steps, PLAN and BUILD.</p>
+<ul><li><strong>Set the working directory:</strong> name the target folder in the prompt (e.g. <code>/workspace/&lt;project&gt;</code>), ask for absolute paths, and have <code>pwd</code> run first.</li><li><strong>Prompt in English:</strong> Qwen3-Coder follows English prompts more reliably than German ones.</li><li><strong>Check the plan, don't re-plan:</strong> the first plan was usable, but it left gaps that a small model interprets wrongly during the build. Write the gaps into the BUILD prompt as "Additional constraints (they override the plan where it differs)". Another planning round costs a lot of time on the CPU.</li><li><strong>Specific rather than vague:</strong> replace phrases like "based on severity" or "mock per shell function" with exact rules (which case is FAIL, which is WARN, which variable, which format).</li><li><strong>Ask for a self-check:</strong> <code>bash -n</code>, <code>shellcheck</code>, a test run with a reachable and an unreachable host (<code>192.0.2.1</code>), and have the exit code and <code>ls -la</code> shown at the end. <code>shellcheck</code> is installed in the OpenCode image.</li><li><strong>Temperature:</strong> for build tasks, 0.2–0.4 is considered better. The stack is set to 0.7, which is tested for tool calls. If you want to go lower, add a second named provider and test the tool calls again. Temperature 1.0 breaks tool calls (case study 11.1).</li><li><strong>SSH from Hermes:</strong> Hermes runs as UID 1000, not as root. SSH keys belong in that user's home (<code>docker compose exec hermes sh -c &#x27;echo $HOME&#x27;</code>). A test against <code>localhost</code> only works if the key from the container is in <code>authorized_keys</code> on the host. Otherwise FAIL is the expected result there.</li><li><strong>Run <code>/new</code> after every correction:</strong> the model imitates old sessions that contain faulty calls.</li></ul>
+<h2 id="10-fehlerbehebung"><a class="anchor" href="#10-fehlerbehebung">#</a>10. Troubleshooting</h2>
+<h3 id="allgemein"><a class="anchor" href="#allgemein">#</a>General</h3>
+<div class="table"><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>Hermes sees an empty <code>/workspace</code></td><td>Check the mount: OpenCode and Hermes must both have <code>./workspace:/workspace</code>. <code>docker compose exec hermes ls -la /workspace</code></td></tr><tr><td><code>Permission denied</code> in <code>workspace/</code></td><td>Folder is owned by root: <code>sudo chown -R 1000:1000 workspace</code></td></tr><tr><td>OpenCode: „does not support tools“</td><td>Check <code>ollama show &lt;model&gt;</code>. If <code>tools</code> is missing, use the official Ollama package instead of the HF GGUF</td></tr><tr><td><code>docker compose run --rm opencode -c</code> → <code>executable file not found</code></td><td>The Dockerfile uses <code>CMD</code>: <code>docker compose run --rm opencode opencode -c</code></td></tr><tr><td>Tool calls appear as JSON text</td><td>See <a href="#111-tool-calls-zum-laufen-bringen">case study 11.1</a>: parser, temperature, fresh session</td></tr><tr><td>Prompt gets cut off (tools missing)</td><td><code>docker compose logs ollama | grep -i truncat</code>, then increase the context. The Ollama logs must show <code>truncated = 0</code></td></tr><tr><td>No answer after more than 5 min</td><td>Client timeout too short: OpenCode <code>timeout</code>/<code>headerTimeout</code> (default 300000 ms), Hermes <code>HERMES_API_TIMEOUT=1800</code></td></tr><tr><td>Every turn takes long</td><td>Cache is being evicted → <code>OLLAMA_NUM_PARALLEL=2</code>. In the logs, <code>cached n_tokens = …</code> must be almost as large as <code>task.n_tokens</code>. Check whether a third model is evicting another one (<code>ollama ps</code>)</td></tr><tr><td>Model gets stuck in endless loops</td><td>Known with Gemma 4 26B in thinking mode: turn thinking off or use another model</td></tr><tr><td>Time in the container is off by 1–2 h</td><td>Containers run in UTC: set <code>TZ</code> and mount <code>/etc/localtime</code> and <code>/usr/share/zoneinfo</code> read-only</td></tr></tbody></table></div>
+<h3 id="hermes-spezifisch"><a class="anchor" href="#hermes-spezifisch">#</a>Hermes-specific</h3>
+<div class="table"><table><thead><tr><th>Symptom in <code>hermes logs --level WARNING</code></th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>Auxiliary Nous client unavailable … nous_auth_missing</code></td><td>Auxiliary tasks are set to <code>auto</code> and end up at Nous Portal</td><td>All <code>auxiliary.*.provider</code> set to <code>main</code> (section 3)</td></tr><tr><td><code>400 … does not support thinking</code> + <code>dropping reasoning config</code></td><td>Hermes sends reasoning to a model without thinking</td><td><code>/reasoning none --global</code></td></tr><tr><td>Context error on startup</td><td>Model has &lt; 64k context</td><td>Use a model with <code>num_ctx 65536</code> (<code>coder-64k</code>)</td></tr><tr><td><code>Connection refused</code></td><td>Wrong base URL or <code>network_mode: host</code></td><td><code>http://ollama:11434/v1</code> on the bridge network, not <code>localhost</code></td></tr><tr><td><code>Permission denied</code> in <code>hermes-data/</code></td><td>UID mismatch</td><td>Set <code>HERMES_UID</code>/<code>HERMES_GID</code> to your own <code>id -u</code>/<code>id -g</code></td></tr></tbody></table></div>
+<p>You can match a request in the Ollama logs to its source via the IP:</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker inspect -f &#x27;{{.Name}} {{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}&#x27; $(docker ps -q)</code></pre></div>
+<aside class="note"><p>Don't publish the Hermes dashboard or API unprotected. Since June 2026, the dashboard requires authentication when bound to <code>0.0.0.0</code>, and unprotected instances were actively attacked. The stack deliberately publishes no Hermes ports.</p></aside>
+<h2 id="11-fallstudien"><a class="anchor" href="#11-fallstudien">#</a>11. Case studies</h2>
+<h3 id="111-tool-calls-zum-laufen-bringen"><a class="anchor" href="#111-tool-calls-zum-laufen-bringen">#</a>11.1 Getting tool calls to work</h3>
+<p>The symptom: asked <em>"List all files in /workspace"</em>, Hermes answered with text like</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>{&quot;name&quot;: &quot;terminal&quot;, &quot;arguments&quot;: {&quot;command&quot;: &quot;find . -type f ... | sort&quot;}}</code></pre></div>
+<p>instead of running the command. The model wanted to call the tool, but Ollama did not recognize the output as a tool call and passed it on as normal answer text. The fix consisted of several parts, and <strong>all</strong> of them were needed.</p>
+<p><strong>How I diagnosed it:</strong></p>
+<ol><li><strong>Test model and API in isolation</strong> (curl test from 4.2): both <code>/api/chat</code> and <code>/v1/chat/completions</code> returned clean <code>tool_calls</code>.</li><li><strong>Rule out truncation:</strong> the Ollama logs showed <code>n_ctx_slot = 65536</code>, <code>task.n_tokens = 12144</code>, <code>truncated = 0</code>.</li><li><strong>Identify the requester:</strong> matched the IP to the Hermes container via <code>docker inspect</code>.</li><li><strong>Read the Hermes logs:</strong> they showed the Nous and reasoning errors.</li><li><strong>Check the Modelfile:</strong> the HF GGUF had only a generic template (<code>template source go_template</code>), and no dedicated parser.</li><li><strong>Check the sampling parameters in the Ollama logs:</strong> <code>temp = 1.000, top_p = 1.000</code>, although the model specifies 0.7 / 0.8.</li></ol>
+<div class="table"><table><thead><tr><th>#</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>1</td><td>19 auxiliary tasks (including <code>approval</code>, which checks shell commands before they run) queried Nous Portal</td><td><code>auxiliary.*.provider: main</code></td></tr><tr><td>2</td><td>Reasoning request to a model without thinking (400 error)</td><td><code>/reasoning none --global</code></td></tr><tr><td>3</td><td>HF GGUF without a matching tool parser</td><td>Official <code>qwen3-coder:30b</code> with <code>RENDERER</code>/<code>PARSER qwen3-coder</code></td></tr><tr><td>4</td><td>Ollama's OpenAI API sets temperature and top_p to 1.0 when the client sends no values. The Modelfile values don't apply there. At 1.0 and with a long prompt, the model drifted from its trained XML format into bare JSON</td><td>Named provider with <code>extra_body: {temperature: 0.7, top_p: 0.8}</code></td></tr><tr><td>5</td><td>The old session contained the faulty JSON calls, which the model imitated</td><td>Run <code>/new</code> after every correction</td></tr></tbody></table></div>
+<p>The <strong>decisive last piece was the temperature</strong>: with the new parser but temperature 1.0, JSON text still came out.</p>
+<p><strong>Takeaways:</strong></p>
+<ul><li>A successful curl test with a mini prompt does not prove that tool calls work under a long agent prompt.</li><li>Modelfile parameters (<code>temperature</code>, <code>top_p</code>) do <strong>not</strong> automatically apply to the OpenAI-compatible API. Check <code>sampler params</code> in the Ollama logs to see what actually arrives.</li><li>When switching models in Hermes, always use <code>/model custom:ollama-local:&lt;model&gt;</code>, otherwise <code>extra_body</code> doesn't apply.</li></ul>
+<h3 id="112-hermes-prompt-verkleinern"><a class="anchor" href="#112-hermes-prompt-verkleinern">#</a>11.2 Shrinking the Hermes prompt</h3>
+<p>Generation rose from 2.37 to 8.96 tokens/s, and the cold prefill fell from ~5 minutes to 97 s, after eight unused toolsets were turned off. Before that, Hermes had sent ~58 KB of system prompt and tool definitions with every request. Hardware, model and threads were not the cause.</p>
+<div class="table"><table><thead><tr><th>Measurement</th><th>before</th><th>after</th></tr></thead><tbody><tr><td>System-Prompt</td><td>17,0 KB</td><td>8,9 KB</td></tr><tr><td>Tool-Schemas</td><td>41,1 KB (21 Tools)</td><td>15,5 KB (10 Tools)</td></tr><tr><td>Prompt at the start</td><td>~15–17k tokens</td><td>6,011 tokens</td></tr><tr><td>Cold prefill</td><td>~5 min</td><td>97 s (62 tokens/s)</td></tr><tr><td>Generation</td><td>2.37 tokens/s</td><td>8.96 tokens/s (sample of 10 tokens)</td></tr><tr><td>Follow-up turn with cache</td><td>–</td><td>0.7 s (6,020 tokens from the cache)</td></tr></tbody></table></div>
+<p>Measured with <code>hermes prompt-size --json</code> and in the Ollama logs. Turned off via <code>agent.disabled_toolsets</code> (section 3), then <code>docker compose restart hermes</code>.</p>
+<p>Kept are <code>file</code>, <code>terminal</code>, <code>code_execution</code>, <code>clarify</code> and three more tools. Disabling <code>skills</code> also removes the skill index (5.3 KB).</p>
+<h3 id="113-leerer-workspace"><a class="anchor" href="#113-leerer-workspace">#</a>11.3 Empty workspace</h3>
+<p>Hermes reported <code>/workspace</code> as empty. The cause: OpenCode mounted <code>./work:/work</code>, Hermes <code>./workspace:/workspace</code>. The project files were in <code>./work</code>. Docker had created <code>workspace/</code> as <code>root</code> on the first start, so Hermes couldn't even have written there.</p>
+<p>Fix: stopped Hermes, removed the empty folder, renamed <code>work</code> to <code>workspace</code>, set the owner to UID 1000, and changed OpenCode to <code>./workspace:/workspace</code>. Result: <code>pwd</code> in Hermes shows <code>/workspace</code>, and the project files are visible.</p>
+<div class="code"><span class="lang">bash</span><button class="copy" type="button">Copy</button><pre><code>docker compose stop hermes
+sudo rmdir workspace
+mv work workspace
+sudo chown -R 1000:1000 workspace
+docker compose up -d hermes</code></pre></div>
+<p>An early suggestion with <code>network_mode: host</code> and mounts to <code>/root</code> was discarded. With the host network, the connection to Ollama breaks, and Hermes does not run as root.</p>
+<h2 id="12-quellen"><a class="anchor" href="#12-quellen">#</a>12. Sources</h2>
+<ul><li><a href="https://opencode.ai/docs/config/" target="_blank" rel="noopener">OpenCode: Config (small_model, timeout)</a></li><li><a href="https://opencode.ai/docs/models/" target="_blank" rel="noopener">OpenCode: Models (Modell-Optionen)</a></li><li><a href="https://opencode.ai/docs/agents/" target="_blank" rel="noopener">OpenCode: Agents (temperature, top_p)</a></li><li><a href="https://opencode.ai/docs/providers/" target="_blank" rel="noopener">OpenCode: Providers</a></li><li><a href="https://opencode.ai/docs/cli/" target="_blank" rel="noopener">OpenCode CLI documentation</a></li><li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/docker" target="_blank" rel="noopener">Hermes Agent: Docker Setup</a></li><li><a href="https://hermes-agent.nousresearch.com/docs/guides/local-ollama-setup" target="_blank" rel="noopener">Hermes Agent: local with Ollama</a></li><li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/configuration" target="_blank" rel="noopener">Hermes Agent: Configuration</a></li><li><a href="https://hermes-agent.nousresearch.com/docs/reference/environment-variables" target="_blank" rel="noopener">Hermes Agent: Environment Variables (HERMES_TIMEZONE)</a></li><li><a href="https://hermes-agent.nousresearch.com/docs/integrations/providers" target="_blank" rel="noopener">Hermes Agent: LLM and Model Providers</a></li><li><a href="https://hermes-agent.nousresearch.com/docs/reference/slash-commands" target="_blank" rel="noopener">Hermes Agent: Slash Commands</a></li><li><a href="https://huggingface.co/huihui-ai/collections" target="_blank" rel="noopener">huihui-ai Modell-Collections (Hugging Face)</a></li></ul>
+    <footer>Lokaler KI-Stack · Ollama + OpenCode + Hermes Agent</footer>
+  </main>
+</div>
+<script>
+document.querySelectorAll(".copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var text = btn.parentElement.querySelector("code").innerText;
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      ta.remove();
+    }
+  });
+});
+
+var nav = document.getElementById("sidebar");
+var toggle = nav.querySelector(".menu-toggle");
+toggle.addEventListener("click", function () {
+  var open = nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open);
+});
+nav.querySelectorAll("a").forEach(function (a) {
+  a.addEventListener("click", function () { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); });
+});
+
+var root = document.documentElement;
+try { var saved = localStorage.getItem("theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+document.getElementById("theme").addEventListener("click", function () {
+  var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+
+var links = {};
+nav.querySelectorAll(":scope > ol > li > a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+var observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting && links[e.target.id]) {
+      Object.values(links).forEach(function (a) { a.classList.remove("active"); });
+      links[e.target.id].classList.add("active");
+    }
+  });
+}, { rootMargin: "0px 0px -75% 0px" });
+document.querySelectorAll("main h2[id]").forEach(function (h) { observer.observe(h); });
+</script>
+</body>
+</html>

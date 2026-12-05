@@ -51,6 +51,23 @@ https://oliverheld.com über GitHub Pages (Repo `d3m0naz/h0me`, Branch `gh-pages
 - Stil in `site/assets/style.css`. Innere Links in `.inc`-Karten brauchen
   `position:relative; z-index:1` (die Überschrift legt einen Overlay-Link über die Karte).
 
+## Sprachen
+
+- Englisch ist Standard: Root `site/` (`index.html`, `doku/`, `demo/`, Seiten). Deutsch liegt
+  unter `site/de/` mit derselben Struktur (`de/index.html`, `de/doku/`, `de/impressum.html` …).
+- Quellen: `pool/*` ist deutsch, `pool/en/*` ist englisch. `build_doku.py` erzeugt
+  `site/de/doku/` aus `pool/` und `site/doku/` aus `pool/en/`. Demos (`DEMOS`) landen englisch in
+  `site/demo/` mit englischer Linkleiste.
+- Umschalter: Flaggen (inline SVG, `<span class="lang">`) im Kopf jeder Seite, nach `</nav>`.
+  Jede Sprache hat eine eigene URL; keine Cookies, kein Speicher. `<html lang>` setzen.
+- Neue Seite: in beiden Sprachen anlegen, Flaggen-Link ergänzen, Footer anpassen
+  (`88% ai (inkl. slop)` bzw. `(incl. slop)`), Links in beiden Bäumen prüfen.
+- Die zwei handgeschriebenen Dokus `nas-sata-controller-ausfall` und `radius-opnsense-unifi`
+  werden vom Build nicht erzeugt. Sie liegen als Kopien in `site/doku/` (EN) und `site/de/doku/` (DE).
+  Änderungen in beiden Dateien nachziehen.
+- Script-Ausgaben und Konfigurationsdateien in den Dokus bleiben in der Originalsprache
+  (echte Artefakte), mit einem Hinweis auf der englischen Seite.
+
 ## Dokus und Demos aus `pool/`
 
 `python3 tools/build_doku.py` erzeugt aus `pool/`:
