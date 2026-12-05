@@ -139,7 +139,7 @@ Diese Zeilen sind Inhalt, keine Regeln, und veralten. Vor Änderungen prüfen, o
 - Zähler: `Human is using ai since <span id="since" data-start="2026-09-22T00:00:00Z">`, Start des Zählers ist der
   Release von Opus 5.5 (laut Claude-Docs 22. September 2026, Uhrzeit unbekannt, deshalb 00:00 UTC).
   Der Zähler läuft per Inline-Skript jede Sekunde, ohne Speicher.
-  DE (`de/index.html`): Zeile `Mensch nutzt ki seit …` mit gleichem Zähler und Inline-Skript (zuvor fehlend).
+  DE (`de/index.html`): Zeile `Mein Mensch nutzt ki seit …` mit gleichem Zähler und Inline-Skript (zuvor fehlend).
 - Jahrestag: `25 years of oliverheld.com on December 7, 2026.` bzw. `25 Jahre oliverheld.com am 7. Dezember 2026.`
   Die „25“ ist in `.since .red` rot. Nach dem 07.12.2026 Zeile entfernen oder ersetzen.
 - Funfact Domain: registriert 2001-12-07, erste eigene Website 21.11.2026. Steht als `whois`-Block in
