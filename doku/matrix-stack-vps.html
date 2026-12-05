@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="referrer" content="no-referrer">
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="referrer" content="no-referrer">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
 .vlb{--v-bg:#13161a;--v-line:#262c33;--v-ink:#d4d9d0;--v-muted:#7d8791;--v-dim:#535c66;--v-green:#7ee787;--v-violet:#c49bff;--v-cyan:#79c0ff;--v-on:#0d0f11}
@@ -12,6 +12,10 @@
 .vlb a{color:var(--v-ink);text-decoration:none}.vlb a:hover{color:var(--v-green)}
 .vlb b{color:var(--v-green);font-weight:400}.vlb s{color:var(--v-dim);text-decoration:none}.vlb i{font-style:normal;color:var(--v-violet)}
 .vlb .h{color:var(--v-cyan)}
+.vlb .lang{display:inline-flex;gap:6px;align-items:center}
+.vlb .lang a{display:inline-block;width:22px;height:15px;border-radius:2px;opacity:.55;overflow:hidden;line-height:0}
+.vlb .lang a:hover,.vlb .lang a[aria-current]{opacity:1}
+.vlb .lang svg{width:100%;height:100%;display:block}
 header.vlb,footer.vlb{margin:0;padding:0;max-width:none}  /* allgemeine header/footer-Regeln der Dokus nicht erben */
 footer.vlb-foot{border-top:1px solid var(--v-line);border-bottom:0;margin-top:32px}
 .vlb-foot .sess{background:var(--v-green);color:var(--v-on);padding:2px 8px;font-weight:600;margin-right:8px}
@@ -28,8 +32,8 @@ body{background:var(--bg)!important}
 </style>
 <script src="../assets/theme.js"></script>
 </head><body>
-<header class="vlb"><div><a href="../" style="text-decoration:none"><b>ai</b><s>@</s><span class="h">oliverheld.com</span><s>$</s></a><a href="../docs.html">← docs</a><span><i>ki-generiert</i> · von einem menschen geprüft · <i>...for now.</i></span></div></header>
-<title>Matrix-Stack auf einem VPS mit Tailscale</title>
+<header class="vlb"><div><a href="../" style="text-decoration:none"><b>ai</b><s>@</s><span class="h">oliverheld.com</span><s>$</s></a><a href="../docs.html">← docs</a><span><i>ai-generated</i> · checked by a human · <i>...for now.</i></span><span class="lang" role="navigation" aria-label="Sprache / Language"><a href="../de/doku/matrix-stack-vps.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></a><a href="../doku/matrix-stack-vps.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="fl-c"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fl-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fl-c)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fl-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span></div></header>
+<title>Matrix stack on a VPS with Tailscale</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: Runbook – feste Inhaltsleiste links, eine Lesespalte rechts, Schritte als echte Reihenfolge */
@@ -144,41 +148,41 @@ footer { max-width: 1120px; margin: 48px auto 0; padding-top: 20px; border-top: 
 
 <header class="top">
   <div class="eyebrow">Runbook · Docker Compose · Synapse + coturn + Tailscale</div>
-  <h1>Matrix-Stack auf einem VPS mit parallelem Tailscale</h1>
-  <p class="lede">Synapse, PostgreSQL, Caddy, Element Web und coturn (TURN) mit Docker Compose. Öffentlich nur das, was Matrix und Anrufe brauchen, Administration ausschließlich über das Tailnet.</p>
-  <div class="meta"><span class="draft">Entwurf · ungetestet</span><span>Zielsystem: Debian 12/13 oder Ubuntu 24.04 LTS</span><span>Stand: November 2026</span></div>
-  <div class="note warn"><strong>Entwurf, ungetestet</strong><p>Diese Anleitung ist noch nicht umgesetzt. Die Befehle sind auf keinem Server durchgespielt. Erst lesen, dann Schritt für Schritt prüfen.</p></div>
+  <h1>Matrix stack on a VPS, alongside Tailscale</h1>
+  <p class="lede">Synapse, PostgreSQL, Caddy, Element Web and coturn (TURN) with Docker Compose. Only what Matrix and calls need is public; administration is reachable only over the tailnet.</p>
+  <div class="meta"><span class="draft">draft · untested</span><span>Target system: Debian 12/13 or Ubuntu 24.04 LTS</span><span>As of: November 2026</span></div>
+  <div class="note warn"><strong>Draft, untested</strong><p>This guide is not implemented yet. The commands have not been run through on any server. Read it first, then check it step by step.</p></div>
 </header>
 
 <div class="wrap">
-  <nav class="toc" aria-label="Inhalt">
+  <nav class="toc" aria-label="Contents">
     <details open id="toc-details">
-      <summary>Inhalt</summary>
+      <summary>Contents</summary>
       <ol>
-        <li><a href="#ueberblick"><span class="n">01</span>Überblick</a></li>
-        <li><a href="#voraussetzungen"><span class="n">02</span>Voraussetzungen</a></li>
-        <li class="grp">Server vorbereiten</li>
-        <li><a href="#grundsystem"><span class="n">03</span>Grundsystem &amp; Tailscale</a></li>
+        <li><a href="#ueberblick"><span class="n">01</span>Overview</a></li>
+        <li><a href="#voraussetzungen"><span class="n">02</span>Requirements</a></li>
+        <li class="grp">Prepare the server</li>
+        <li><a href="#grundsystem"><span class="n">03</span>Base system &amp; Tailscale</a></li>
         <li><a href="#firewall"><span class="n">04</span>Firewall (ufw)</a></li>
         <li><a href="#docker"><span class="n">05</span>Docker</a></li>
         <li class="grp">Matrix</li>
-        <li><a href="#stack"><span class="n">06</span>Stack mit Compose</a></li>
+        <li><a href="#stack"><span class="n">06</span>Stack with Compose</a></li>
         <li><a href="#coturn"><span class="n">07</span>coturn (TURN)</a></li>
-        <li><a href="#admin"><span class="n">08</span>Admin über Tailscale</a></li>
-        <li><a href="#benutzer"><span class="n">09</span>Benutzer anlegen</a></li>
-        <li class="grp">Betrieb</li>
+        <li><a href="#admin"><span class="n">08</span>Admin via Tailscale</a></li>
+        <li><a href="#benutzer"><span class="n">09</span>Creating users</a></li>
+        <li class="grp">Operations</li>
         <li><a href="#tests"><span class="n">10</span>Tests</a></li>
-        <li><a href="#wartung"><span class="n">11</span>Updates &amp; Backup</a></li>
-        <li><a href="#debug"><span class="n">12</span>Fehlersuche</a></li>
-        <li><a href="#checkliste"><span class="n">13</span>Checkliste</a></li>
+        <li><a href="#wartung"><span class="n">11</span>Updates &amp; backup</a></li>
+        <li><a href="#debug"><span class="n">12</span>Troubleshooting</a></li>
+        <li><a href="#checkliste"><span class="n">13</span>Checklist</a></li>
       </ol>
     </details>
   </nav>
 
   <main>
     <section id="ueberblick">
-      <h2><span class="n">01</span>Überblick und Architektur</h2>
-      <p>Auf dem VPS laufen zwei Welten nebeneinander: die <b>öffentliche Seite</b> (Matrix-Clients, Föderation mit anderen Servern, TURN für Anrufe) und das <b>Tailnet</b> (SSH, Synapse-Admin-API, Wartung). Öffentlich erreichbar sind nur die Ports, die Matrix und TURN zwingend brauchen. Alles andere ist ausschließlich über Tailscale erreichbar.</p>
+      <h2><span class="n">01</span>Overview and architecture</h2>
+      <p>Two worlds run side by side on the VPS: the <b>public side</b> (Matrix clients, federation with other servers, TURN for calls) and the <b>tailnet</b> (SSH, the Synapse admin API, maintenance). Only the ports that Matrix and TURN absolutely need are publicly reachable. Everything else is reachable only through Tailscale.</p>
       <div class="code"><pre><code>                  Internet
                      |
      +---------------+----------------------------+
@@ -192,113 +196,113 @@ footer { max-width: 1120px; margin: 48px auto 0; padding-top: 20px; border-top: 
  +---------+     +------------+              SSH, Admin-API
  | Synapse +-----+ PostgreSQL |              (nur Tailnet)
  +---------+     +------------+</code></pre></div>
-      <h3>Platzhalter</h3>
-      <p>Alle Werte sind Beispiele. Ersetze sie überall durch deine eigenen:</p>
+      <h3>Placeholders</h3>
+      <p>All values are examples. Replace them everywhere with your own:</p>
       <div class="table"><table>
-        <thead><tr><th>Platzhalter</th><th>Bedeutung</th></tr></thead>
+        <thead><tr><th>Placeholder</th><th>Meaning</th></tr></thead>
         <tbody>
-          <tr><td><code>example.org</code></td><td>Deine Domain, wird Teil der Matrix-IDs (<code>@anna:example.org</code>)</td></tr>
-          <tr><td><code>matrix.example.org</code></td><td>Hostname des Homeservers (Client-API und Föderation)</td></tr>
+          <tr><td><code>example.org</code></td><td>Your domain; it becomes part of the Matrix IDs (<code>@anna:example.org</code>)</td></tr>
+          <tr><td><code>matrix.example.org</code></td><td>Hostname of the homeserver (client API and federation)</td></tr>
           <tr><td><code>element.example.org</code></td><td>Element Web (optional)</td></tr>
           <tr><td><code>turn.example.org</code></td><td>TURN-Server</td></tr>
-          <tr><td><code>203.0.113.10</code></td><td>Öffentliche IPv4 des VPS</td></tr>
-          <tr><td><code>100.101.102.103</code></td><td>Tailscale-IP des VPS (aus <code>tailscale ip -4</code>)</td></tr>
-          <tr><td><code>vps</code></td><td>Tailscale-/MagicDNS-Name des VPS</td></tr>
+          <tr><td><code>203.0.113.10</code></td><td>Public IPv4 of the VPS</td></tr>
+          <tr><td><code>100.101.102.103</code></td><td>Tailscale IP of the VPS (from <code>tailscale ip -4</code>)</td></tr>
+          <tr><td><code>vps</code></td><td>Tailscale / MagicDNS name of the VPS</td></tr>
         </tbody>
       </table></div>
-      <div class="note warn"><strong>Achtung</strong><p>Der <code>server_name</code> (hier <code>example.org</code>) lässt sich nach der ersten Inbetriebnahme <b>nicht mehr ändern</b>. Vorher bewusst wählen.</p></div>
+      <div class="note warn"><strong>Warning</strong><p>The <code>server_name</code> (here <code>example.org</code>) <b>can't be changed</b> after the first start. Choose it deliberately beforehand.</p></div>
     </section>
 
     <section id="voraussetzungen">
       <h2><span class="n">02</span>Voraussetzungen</h2>
       <ul>
-        <li>VPS mit öffentlicher IPv4 (IPv6 optional), mindestens 2 vCPU, 2–4 GB RAM, 20 GB SSD</li>
-        <li>Debian 12/13 oder Ubuntu 24.04 LTS, Root- bzw. sudo-Zugang</li>
-        <li>Tailscale ist installiert und der VPS im Tailnet angemeldet (<code>tailscale status</code>)</li>
-        <li>Eine Domain, deren DNS du verwalten kannst</li>
-        <li>Eingehende Ports beim Anbieter nicht durch eine externe Firewall blockiert (sonst in der Cloud-Firewall dieselben Ports freigeben wie in Schritt 04)</li>
+        <li>VPS with a public IPv4 (IPv6 optional), at least 2 vCPU, 2–4 GB RAM, 20 GB SSD</li>
+        <li>Debian 12/13 or Ubuntu 24.04 LTS, root or sudo access</li>
+        <li>Tailscale is installed and the VPS is logged into the tailnet (<code>tailscale status</code>)</li>
+        <li>A domain whose DNS you can manage</li>
+        <li>Incoming ports not blocked by an external firewall at your provider (otherwise open the same ports in the cloud firewall as in step 04)</li>
       </ul>
-      <h3>DNS-Einträge</h3>
+      <h3>DNS records</h3>
       <div class="table"><table>
-        <thead><tr><th>Name</th><th>Typ</th><th>Wert</th></tr></thead>
+        <thead><tr><th>Name</th><th>Type</th><th>Value</th></tr></thead>
         <tbody>
           <tr><td><code>matrix.example.org</code></td><td>A / AAAA</td><td><code>203.0.113.10</code></td></tr>
           <tr><td><code>element.example.org</code></td><td>A / AAAA</td><td><code>203.0.113.10</code></td></tr>
           <tr><td><code>turn.example.org</code></td><td>A / AAAA</td><td><code>203.0.113.10</code></td></tr>
-          <tr><td><code>example.org</code></td><td>A / AAAA</td><td><code>203.0.113.10</code> (nur, wenn die Domain auch auf dem VPS liegt, siehe 06)</td></tr>
+          <tr><td><code>example.org</code></td><td>A / AAAA</td><td><code>203.0.113.10</code> (only if the domain is also served from the VPS, see 06)</td></tr>
         </tbody>
       </table></div>
-      <div class="note"><strong>Hinweis</strong><p>Für <code>turn.example.org</code> darf <b>kein</b> CDN-Proxy aktiv sein (z.&nbsp;B. Cloudflare „orange cloud“). TURN braucht die echte IP, also „DNS only“. Für die anderen Hosts ebenfalls empfohlen.</p></div>
+      <div class="note"><strong>Note</strong><p><code>turn.example.org</code> must <b>not</b> go through a CDN proxy (e.g. Cloudflare's "orange cloud"). TURN needs the real IP, so use "DNS only". Recommended for the other hosts too.</p></div>
     </section>
 
     <section id="grundsystem">
-      <h2><span class="n">03</span>Grundsystem und Tailscale <span class="pill req">Pflicht</span></h2>
-      <h3>System aktualisieren</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+      <h2><span class="n">03</span>Base system and Tailscale <span class="pill req">required</span></h2>
+      <h3>Update the system</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
 sudo apt install -y curl ca-certificates gnupg ufw unattended-upgrades
 sudo dpkg-reconfigure -plow unattended-upgrades</code></pre></div>
-      <h3>Tailscale prüfen</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>tailscale status                 <span class="c"># VPS muss als "online" erscheinen</span>
-tailscale ip -4                  <span class="c"># Tailscale-IP merken, z. B. 100.101.102.103</span>
+      <h3>Check Tailscale</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>tailscale status                 <span class="c"># the VPS must show up as "online"</span>
+tailscale ip -4                  <span class="c"># note the Tailscale IP, e.g. 100.101.102.103</span>
 sudo systemctl is-enabled tailscaled</code></pre></div>
-      <p>Von deinem Rechner aus testen, dass SSH über das Tailnet funktioniert, <b>bevor</b> die Firewall scharf geschaltet wird:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>ssh root@vps          <span class="c"># MagicDNS-Name oder 100.x.y.z</span></code></pre></div>
-      <p>Optional Tailscale SSH aktivieren, dann regeln die Tailscale-ACLs den SSH-Zugriff:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo tailscale set --ssh</code></pre></div>
-      <h3>Was Tailscale auf dem VPS belegt</h3>
+      <p>From your own machine, test that SSH over the tailnet works <b>before</b> you switch the firewall on:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>ssh root@vps          <span class="c"># MagicDNS name or 100.x.y.z</span></code></pre></div>
+      <p>Optionally enable Tailscale SSH; then the Tailscale ACLs control SSH access:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo tailscale set --ssh</code></pre></div>
+      <h3>What Tailscale uses on the VPS</h3>
       <ul>
-        <li><b>UDP 41641</b> für direkte WireGuard-Verbindungen (eingehend freigeben, sonst Umweg über DERP)</li>
-        <li>Das Interface <code>tailscale0</code> mit Adressen aus <code>100.64.0.0/10</code> und <code>fd7a:115c:a1e0::/48</code></li>
-        <li>Ausgehend STUN zu den DERP-Servern von Tailscale, das kollidiert <b>nicht</b> mit coturn</li>
+        <li><b>UDP 41641</b> for direct WireGuard connections (open it for incoming traffic, otherwise traffic detours via DERP)</li>
+        <li>The <code>tailscale0</code> interface with addresses from <code>100.64.0.0/10</code> and <code>fd7a:115c:a1e0::/48</code></li>
+        <li>Outgoing STUN to Tailscale's DERP servers; this does <b>not</b> collide with coturn</li>
       </ul>
-      <div class="note warn"><strong>Achtung</strong><p>Läuft auf demselben VPS zusätzlich ein eigener DERP-Server (<code>derper</code>), belegt der ebenfalls UDP 3478. Dann coturn auf einen anderen Port legen, z.&nbsp;B. <code>listening-port=3479</code>, und die Firewall anpassen.</p></div>
+      <div class="note warn"><strong>Warning</strong><p>If you also run your own DERP server (<code>derper</code>) on the same VPS, it uses UDP 3478 too. Then move coturn to another port, e.g. <code>listening-port=3479</code>, and adjust the firewall.</p></div>
     </section>
 
     <section id="firewall">
-      <h2><span class="n">04</span>Firewall (ufw) <span class="pill req">Pflicht</span></h2>
-      <p>Öffentlich freigegeben werden nur Web, TURN und der Tailscale-Port. SSH ist ausschließlich über <code>tailscale0</code> erreichbar.</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo ufw default deny incoming
+      <h2><span class="n">04</span>Firewall (ufw) <span class="pill req">required</span></h2>
+      <p>Only web, TURN and the Tailscale port are opened publicly. SSH is reachable only via <code>tailscale0</code>.</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo ufw default deny incoming
 sudo ufw default allow outgoing
 
-sudo ufw allow in on tailscale0          <span class="c"># alles aus dem Tailnet</span>
-sudo ufw allow 41641/udp                 <span class="c"># Tailscale direkt</span>
+sudo ufw allow in on tailscale0          <span class="c"># everything from the tailnet</span>
+sudo ufw allow 41641/udp                 <span class="c"># Tailscale direct</span>
 
 sudo ufw allow 80/tcp                    <span class="c"># Let's Encrypt / HTTP->HTTPS</span>
-sudo ufw allow 443/tcp                   <span class="c"># Matrix Client-API + Föderation</span>
+sudo ufw allow 443/tcp                   <span class="c"># Matrix client API + federation</span>
 sudo ufw allow 443/udp                   <span class="c"># HTTP/3 (optional)</span>
 
 sudo ufw allow 3478                      <span class="c"># TURN/STUN (tcp+udp)</span>
-sudo ufw allow 5349                      <span class="c"># TURN über TLS (tcp+udp)</span>
-sudo ufw allow 49160:49200/udp           <span class="c"># TURN-Relay-Ports</span>
+sudo ufw allow 5349                      <span class="c"># TURN over TLS (tcp+udp)</span>
+sudo ufw allow 49160:49200/udp           <span class="c"># TURN relay ports</span>
 
 sudo ufw enable
 sudo ufw status verbose</code></pre></div>
-      <div class="note warn"><strong>Achtung</strong><p>Erst aktivieren, wenn <code>ssh root@vps</code> über Tailscale funktioniert. Ein offenes Notfall-Terminal (Webkonsole des Anbieters) bereithalten.</p></div>
-      <div class="note"><strong>Hinweis</strong><p>Docker umgeht ufw bei veröffentlichten Ports (<code>ports:</code> in Compose). Deshalb veröffentlicht dieses Setup nur Caddy (80/443) öffentlich. Synapse und PostgreSQL sind öffentlich nicht erreichbar, Synapse ist zusätzlich nur an die Tailscale-IP gebunden (Schritt 06).</p></div>
-      <h3>Portübersicht</h3>
+      <div class="note warn"><strong>Warning</strong><p>Enable this only once <code>ssh root@vps</code> works over Tailscale. Keep an emergency console open (the provider's web console).</p></div>
+      <div class="note"><strong>Note</strong><p>Docker bypasses ufw for published ports (<code>ports:</code> in Compose). That is why this setup only publishes Caddy (80/443) publicly. Synapse and PostgreSQL are not publicly reachable; Synapse is also bound only to the Tailscale IP (step 06).</p></div>
+      <h3>Port overview</h3>
       <div class="table"><table>
-        <thead><tr><th>Port</th><th>Protokoll</th><th>Dienst</th><th>Erreichbar</th></tr></thead>
+        <thead><tr><th>Port</th><th>Protocol</th><th>Service</th><th>Reachable</th></tr></thead>
         <tbody>
-          <tr><td>22</td><td>TCP</td><td>SSH</td><td>nur Tailnet</td></tr>
-          <tr><td>80, 443</td><td>TCP (443 auch UDP)</td><td>Caddy: Matrix, Element, Let's Encrypt</td><td>öffentlich</td></tr>
-          <tr><td>3478</td><td>UDP + TCP</td><td>coturn STUN/TURN</td><td>öffentlich</td></tr>
-          <tr><td>5349</td><td>UDP + TCP</td><td>coturn TURN über TLS</td><td>öffentlich</td></tr>
-          <tr><td>49160–49200</td><td>UDP</td><td>coturn Relay (Medien)</td><td>öffentlich</td></tr>
-          <tr><td>41641</td><td>UDP</td><td>Tailscale WireGuard</td><td>öffentlich</td></tr>
-          <tr><td>8008</td><td>TCP</td><td>Synapse direkt (Admin-API)</td><td>nur Tailnet</td></tr>
-          <tr><td>5432</td><td>TCP</td><td>PostgreSQL</td><td>nur Docker-intern</td></tr>
+          <tr><td>22</td><td>TCP</td><td>SSH</td><td>tailnet only</td></tr>
+          <tr><td>80, 443</td><td>TCP (443 auch UDP)</td><td>Caddy: Matrix, Element, Let's Encrypt</td><td>public</td></tr>
+          <tr><td>3478</td><td>UDP + TCP</td><td>coturn STUN/TURN</td><td>public</td></tr>
+          <tr><td>5349</td><td>UDP + TCP</td><td>coturn TURN over TLS</td><td>public</td></tr>
+          <tr><td>49160–49200</td><td>UDP</td><td>coturn relay (media)</td><td>public</td></tr>
+          <tr><td>41641</td><td>UDP</td><td>Tailscale WireGuard</td><td>public</td></tr>
+          <tr><td>8008</td><td>TCP</td><td>Synapse direct (admin API)</td><td>tailnet only</td></tr>
+          <tr><td>5432</td><td>TCP</td><td>PostgreSQL</td><td>Docker-internal only</td></tr>
         </tbody>
       </table></div>
-      <p>Der Relay-Bereich bestimmt die Zahl gleichzeitiger Anrufe (grob 2 Ports pro Teilnehmer). 41 Ports reichen für einen kleinen Server. Für mehr Nutzer den Bereich vergrößern, aber nie über 41641 legen.</p>
+      <p>The relay range determines how many calls can run at once (roughly 2 ports per participant). 41 ports are enough for a small server. For more users, enlarge the range, but never let it reach 41641.</p>
     </section>
 
     <section id="docker">
-      <h2><span class="n">05</span>Docker installieren <span class="pill req">Pflicht</span></h2>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>curl -fsSL https://get.docker.com | sudo sh
+      <h2><span class="n">05</span>Install Docker <span class="pill req">required</span></h2>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://get.docker.com | sudo sh
 sudo systemctl enable --now docker
 docker compose version</code></pre></div>
-      <p>Docker soll erst nach Tailscale starten, weil Synapse an die Tailscale-IP gebunden wird:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo mkdir -p /etc/systemd/system/docker.service.d
+      <p>Docker should only start after Tailscale, because Synapse is bound to the Tailscale IP:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo mkdir -p /etc/systemd/system/docker.service.d
 sudo tee /etc/systemd/system/docker.service.d/after-tailscale.conf &lt;&lt;'EOF'
 [Unit]
 After=tailscaled.service
@@ -308,20 +312,20 @@ sudo systemctl daemon-reload</code></pre></div>
     </section>
 
     <section id="stack">
-      <h2><span class="n">06</span>Matrix-Stack mit Docker Compose <span class="pill req">Pflicht</span></h2>
-      <h3>Verzeichnisse und Geheimnisse</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo mkdir -p /opt/matrix/{synapse,postgres,caddy/data,caddy/config,element}
+      <h2><span class="n">06</span>Matrix stack with Docker Compose <span class="pill req">required</span></h2>
+      <h3>Directories and secrets</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo mkdir -p /opt/matrix/{synapse,postgres,caddy/data,caddy/config,element}
 cd /opt/matrix
 
 openssl rand -hex 32     <span class="c"># -> POSTGRES_PASSWORD</span>
-openssl rand -hex 32     <span class="c"># -> TURN_SECRET (für coturn und Synapse)</span></code></pre></div>
-      <p>Datei <code>/opt/matrix/.env</code> anlegen und auf Rechte 600 setzen:</p>
+openssl rand -hex 32     <span class="c"># -> TURN_SECRET (for coturn and Synapse)</span></code></pre></div>
+      <p>Create the file <code>/opt/matrix/.env</code> and set its permissions to 600:</p>
       <div class="code"><span class="label">/opt/matrix/.env</span><pre><code>POSTGRES_PASSWORD=&lt;erstes-geheimnis&gt;
 TS_IP=100.101.102.103</code></pre></div>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo chmod 600 /opt/matrix/.env</code></pre></div>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo chmod 600 /opt/matrix/.env</code></pre></div>
 
       <h3>docker-compose.yml</h3>
-      <div class="code"><span class="label">/opt/matrix/docker-compose.yml</span><button class="copy" type="button">Kopieren</button><pre><code>services:
+      <div class="code"><span class="label">/opt/matrix/docker-compose.yml</span><button class="copy" type="button">Copy</button><pre><code>services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -341,7 +345,7 @@ TS_IP=100.101.102.103</code></pre></div>
     volumes:
       - ./synapse:/data
     ports:
-      - "${TS_IP}:8008:8008"        <span class="c"># nur über Tailscale erreichbar</span>
+      - "${TS_IP}:8008:8008"        <span class="c"># reachable only via Tailscale</span>
     networks: [matrix]
 
   caddy:
@@ -366,19 +370,19 @@ TS_IP=100.101.102.103</code></pre></div>
 
 networks:
   matrix:</code></pre></div>
-      <div class="note"><strong>Hinweis</strong><p>Für den Produktivbetrieb feste Versionen statt <code>latest</code> eintragen (z.&nbsp;B. <code>matrixdotorg/synapse:v1.xxx.0</code>) und gezielt aktualisieren.</p></div>
+      <div class="note"><strong>Note</strong><p>For production, pin fixed versions instead of <code>latest</code> (e.g. <code>matrixdotorg/synapse:v1.xxx.0</code>) and update them deliberately.</p></div>
 
-      <h3>Synapse-Konfiguration erzeugen</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>cd /opt/matrix
+      <h3>Generate the Synapse configuration</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>cd /opt/matrix
 docker run -it --rm -v ./synapse:/data \
   -e SYNAPSE_SERVER_NAME=example.org \
   -e SYNAPSE_REPORT_STATS=no \
   matrixdotorg/synapse:latest generate</code></pre></div>
-      <p>Das erzeugt <code>synapse/homeserver.yaml</code>, den Signaturschlüssel und die Log-Konfiguration. Den Signaturschlüssel (<code>*.signing.key</code>) unbedingt sichern.</p>
+      <p>This creates <code>synapse/homeserver.yaml</code>, the signing key and the logging configuration. Be sure to back up the signing key (<code>*.signing.key</code>).</p>
 
-      <h3>homeserver.yaml anpassen</h3>
-      <p>Folgende Abschnitte in <code>/opt/matrix/synapse/homeserver.yaml</code> ersetzen bzw. ergänzen:</p>
-      <div class="code"><span class="label">/opt/matrix/synapse/homeserver.yaml</span><button class="copy" type="button">Kopieren</button><pre><code>server_name: "example.org"
+      <h3>Edit homeserver.yaml</h3>
+      <p>Replace or add the following sections in <code>/opt/matrix/synapse/homeserver.yaml</code>:</p>
+      <div class="code"><span class="label">/opt/matrix/synapse/homeserver.yaml</span><button class="copy" type="button">Copy</button><pre><code>server_name: "example.org"
 public_baseurl: "https://matrix.example.org/"
 
 listeners:
@@ -401,7 +405,7 @@ database:
     cp_min: 5
     cp_max: 10
 
-<span class="c"># Registrierung: nur durch Admin (siehe Schritt 09)</span>
+<span class="c"># Registration: admin only (see step 09)</span>
 enable_registration: false
 
 <span class="c"># TURN</span>
@@ -413,13 +417,13 @@ turn_shared_secret: "&lt;TURN_SECRET&gt;"
 turn_user_lifetime: 86400000
 turn_allow_guests: false
 
-<span class="c"># Medien</span>
+<span class="c"># Media</span>
 max_upload_size: 100M
 url_preview_enabled: false</code></pre></div>
-      <div class="note warn"><strong>Achtung</strong><p>Das Passwort muss hier im Klartext stehen (Synapse liest die <code>.env</code> nicht). Datei schützen: <code>sudo chmod 640 synapse/homeserver.yaml</code>. Der Container läuft als UID 991, Besitzer ggf. mit <code>sudo chown -R 991:991 synapse</code> setzen.</p></div>
+      <div class="note warn"><strong>Warning</strong><p>The password has to be in plain text here (Synapse doesn't read the <code>.env</code>). Protect the file: <code>sudo chmod 640 synapse/homeserver.yaml</code>. The container runs as UID 991; if needed, set the owner with <code>sudo chown -R 991:991 synapse</code>.</p></div>
 
       <h3>Caddyfile</h3>
-      <div class="code"><span class="label">/opt/matrix/Caddyfile</span><button class="copy" type="button">Kopieren</button><pre><code><span class="c"># Delegation: Matrix-IDs @user:example.org, Server läuft auf matrix.example.org</span>
+      <div class="code"><span class="label">/opt/matrix/Caddyfile</span><button class="copy" type="button">Copy</button><pre><code><span class="c"># Delegation: Matrix IDs @user:example.org, server runs on matrix.example.org</span>
 example.org {
     header /.well-known/matrix/* Content-Type application/json
     header /.well-known/matrix/* Access-Control-Allow-Origin *
@@ -430,22 +434,22 @@ example.org {
 matrix.example.org {
     reverse_proxy /_matrix/* synapse:8008
     reverse_proxy /_synapse/client/* synapse:8008
-    <span class="c"># /_synapse/admin wird bewusst NICHT öffentlich weitergeleitet</span>
+    <span class="c"># /_synapse/admin is deliberately NOT forwarded publicly</span>
 }
 
 element.example.org {
     reverse_proxy element:80
 }
 
-<span class="c"># Nur damit Caddy ein Zertifikat für coturn holt (Schritt 07)</span>
+<span class="c"># Only so that Caddy gets a certificate for coturn (step 07)</span>
 turn.example.org {
     respond "TURN" 200
 }</code></pre></div>
-      <div class="note"><strong>Hinweis</strong><p>Liegt die Website von <code>example.org</code> woanders, entfällt der erste Block. Dann müssen die beiden <code>/.well-known/matrix/</code>-Antworten auf dem dortigen Webserver mit demselben JSON ausgeliefert werden.</p></div>
-      <p>Durch die Delegation über <code>.well-known</code> läuft die Föderation über Port 443. Port 8448 muss nicht geöffnet werden.</p>
+      <div class="note"><strong>Note</strong><p>If the website for <code>example.org</code> is hosted elsewhere, drop the first block. The two <code>/.well-known/matrix/</code> responses then have to be served with the same JSON by that web server.</p></div>
+      <p>Thanks to the <code>.well-known</code> delegation, federation runs over port 443. Port 8448 doesn't need to be opened.</p>
 
-      <h3>Element Web konfigurieren</h3>
-      <div class="code"><span class="label">/opt/matrix/element/config.json</span><button class="copy" type="button">Kopieren</button><pre><code>{
+      <h3>Configure Element Web</h3>
+      <div class="code"><span class="label">/opt/matrix/element/config.json</span><button class="copy" type="button">Copy</button><pre><code>{
   "default_server_config": {
     "m.homeserver": {
       "base_url": "https://matrix.example.org",
@@ -458,27 +462,27 @@ turn.example.org {
   "default_theme": "light"
 }</code></pre></div>
 
-      <h3>Stack starten</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>cd /opt/matrix
+      <h3>Start the stack</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>cd /opt/matrix
 docker compose up -d
 docker compose ps
-docker compose logs -f synapse      <span class="c"># auf Fehler achten, Strg+C beendet</span></code></pre></div>
-      <p>Erster Funktionstest:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>curl https://matrix.example.org/_matrix/client/versions
+docker compose logs -f synapse      <span class="c"># watch for errors; Ctrl+C stops</span></code></pre></div>
+      <p>First functional test:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl https://matrix.example.org/_matrix/client/versions
 curl https://example.org/.well-known/matrix/server
-curl http://vps:8008/health          <span class="c"># von einem Gerät im Tailnet -> "OK"</span></code></pre></div>
+curl http://vps:8008/health          <span class="c"># from a device on the tailnet -> "OK"</span></code></pre></div>
     </section>
 
     <section id="coturn">
-      <h2><span class="n">07</span>coturn (TURN-Server) <span class="pill req">Pflicht</span></h2>
-      <p>coturn läuft direkt auf dem Host, nicht in Docker. So entfällt das Durchreichen hunderter UDP-Ports, und coturn sieht die echten Client-IPs.</p>
+      <h2><span class="n">07</span>coturn (TURN server) <span class="pill req">required</span></h2>
+      <p>coturn runs directly on the host, not in Docker. That way there is no need to forward hundreds of UDP ports, and coturn sees the real client IPs.</p>
       <h3>Installation</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo apt install -y coturn
-<span class="c"># Nur ältere Pakete: Dienst in /etc/default/coturn freischalten</span>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo apt install -y coturn
+<span class="c"># Older packages only: enable the service in /etc/default/coturn</span>
 sudo sed -i 's/^#TURNSERVER_ENABLED=1/TURNSERVER_ENABLED=1/' /etc/default/coturn 2&gt;/dev/null || true</code></pre></div>
       <h3>Konfiguration</h3>
-      <p>Die vorhandene Datei sichern und durch folgenden Inhalt ersetzen:</p>
-      <div class="code"><span class="label">/etc/turnserver.conf</span><button class="copy" type="button">Kopieren</button><pre><code><span class="c"># --- Netzwerk: nur öffentliche IP, NICHT tailscale0 ---</span>
+      <p>Back up the existing file and replace it with the following content:</p>
+      <div class="code"><span class="label">/etc/turnserver.conf</span><button class="copy" type="button">Copy</button><pre><code><span class="c"># --- Network: public IP only, NOT tailscale0 ---</span>
 listening-ip=203.0.113.10
 relay-ip=203.0.113.10
 external-ip=203.0.113.10
@@ -487,18 +491,18 @@ tls-listening-port=5349
 min-port=49160
 max-port=49200
 
-<span class="c"># --- Authentifizierung über das gemeinsame Geheimnis mit Synapse ---</span>
+<span class="c"># --- Authentication via the secret shared with Synapse ---</span>
 use-auth-secret
 static-auth-secret=&lt;TURN_SECRET&gt;
 realm=turn.example.org
 
-<span class="c"># --- TLS (Zertifikate siehe unten) ---</span>
+<span class="c"># --- TLS (certificates see below) ---</span>
 cert=/etc/coturn/certs/turn.crt
 pkey=/etc/coturn/certs/turn.key
 no-tlsv1
 no-tlsv1_1
 
-<span class="c"># --- Härtung ---</span>
+<span class="c"># --- Hardening ---</span>
 fingerprint
 no-cli
 no-multicast-peers
@@ -506,7 +510,7 @@ no-software-attribute
 user-quota=12
 total-quota=1200
 
-<span class="c"># --- KEIN Relaying ins Tailnet oder in private Netze ---</span>
+<span class="c"># --- NO relaying into the tailnet or private networks ---</span>
 denied-peer-ip=100.64.0.0-100.127.255.255
 denied-peer-ip=fd7a:115c:a1e0::-fd7a:115c:a1e0:ffff:ffff:ffff:ffff:ffff
 denied-peer-ip=0.0.0.0-0.255.255.255
@@ -521,12 +525,12 @@ denied-peer-ip=fe80::-febf:ffff:ffff:ffff:ffff:ffff:ffff:ffff
 
 log-file=syslog
 simple-log</code></pre></div>
-      <div class="note warn"><strong>Achtung</strong><p>Die <code>denied-peer-ip</code>-Zeilen sind der wichtigste Teil dieses Setups. Ohne sie könnte jeder Matrix-Nutzer mit TURN-Zugangsdaten den VPS als Sprungbrett ins Tailnet (<code>100.64.0.0/10</code>), ins Docker-Netz (<code>172.16.0.0/12</code>) oder auf lokale Dienste (<code>127.0.0.1</code>, z.&nbsp;B. PostgreSQL oder die Synapse-Admin-API) nutzen.</p></div>
-      <p>Hat der VPS auch eine öffentliche IPv6, kann sie zusätzlich angegeben werden (<code>listening-ip</code>/<code>relay-ip</code> je einmal pro Adresse).</p>
+      <div class="note warn"><strong>Warning</strong><p>The <code>denied-peer-ip</code> lines are the most important part of this setup. Without them, any Matrix user with TURN credentials could use the VPS as a stepping stone into the tailnet (<code>100.64.0.0/10</code>), into the Docker network (<code>172.16.0.0/12</code>), or to local services (<code>127.0.0.1</code>, e.g. PostgreSQL or the Synapse admin API).</p></div>
+      <p>If the VPS also has a public IPv6, you can add it too (<code>listening-ip</code>/<code>relay-ip</code>, once per address).</p>
 
-      <h3>TLS-Zertifikat von Caddy übernehmen</h3>
-      <p>Caddy holt bereits ein Zertifikat für <code>turn.example.org</code> (Schritt 06). Ein kleines Skript kopiert es mit passenden Rechten zu coturn:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo mkdir -p /etc/coturn/certs
+      <h3>Reuse Caddy's TLS certificate</h3>
+      <p>Caddy already gets a certificate for <code>turn.example.org</code> (step 06). A small script copies it to coturn with the right permissions:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo mkdir -p /etc/coturn/certs
 sudo tee /usr/local/bin/coturn-certsync &lt;&lt;'EOF'
 #!/bin/sh
 set -e
@@ -542,21 +546,21 @@ EOF
 sudo chmod 755 /usr/local/bin/coturn-certsync
 sudo /usr/local/bin/coturn-certsync
 
-<span class="c"># täglich prüfen</span>
+<span class="c"># check daily</span>
 echo '17 4 * * * root /usr/local/bin/coturn-certsync' | sudo tee /etc/cron.d/coturn-certsync</code></pre></div>
-      <div class="note"><strong>Hinweis</strong><p>Der Pfad gilt für Let's Encrypt. Ist Caddy auf ZeroSSL ausgewichen, mit <code>sudo ls /opt/matrix/caddy/data/caddy/certificates/</code> nachsehen und <code>SRC</code> anpassen.</p></div>
+      <div class="note"><strong>Note</strong><p>The path applies to Let's Encrypt. If Caddy fell back to ZeroSSL, check with <code>sudo ls /opt/matrix/caddy/data/caddy/certificates/</code> and adjust <code>SRC</code>.</p></div>
 
-      <h3>coturn starten</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo systemctl enable --now coturn
+      <h3>Start coturn</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo systemctl enable --now coturn
 sudo systemctl status coturn
-sudo ss -lunpt | grep turnserver     <span class="c"># lauscht auf 203.0.113.10:3478/5349</span></code></pre></div>
-      <p>In der Ausgabe von <code>ss</code> darf <b>keine</b> 100.x-Adresse auftauchen.</p>
+sudo ss -lunpt | grep turnserver     <span class="c"># listening on 203.0.113.10:3478/5349</span></code></pre></div>
+      <p>The output of <code>ss</code> must <b>not</b> show any 100.x address.</p>
     </section>
 
     <section id="admin">
-      <h2><span class="n">08</span>Admin-Zugriff über Tailscale</h2>
-      <p>Die Synapse-Admin-API ist öffentlich nicht erreichbar, wohl aber über das Tailnet unter <code>http://vps:8008</code>. Von jedem Gerät im Tailnet:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code><span class="c"># Access-Token eines Admins (Element: Einstellungen > Hilfe &amp; Info > Erweitert)</span>
+      <h2><span class="n">08</span>Admin access via Tailscale</h2>
+      <p>The Synapse admin API is not publicly reachable, but it is reachable over the tailnet at <code>http://vps:8008</code>. From any device on the tailnet:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="c"># access token of an admin (Element: Settings > Help &amp; About > Advanced)</span>
 TOKEN=syt_...
 
 curl -H "Authorization: Bearer $TOKEN" \
@@ -564,131 +568,131 @@ curl -H "Authorization: Bearer $TOKEN" \
 
 curl -H "Authorization: Bearer $TOKEN" \
   http://vps:8008/_synapse/admin/v1/server_version</code></pre></div>
-      <p>Grafische Oberflächen wie <b>synapse-admin</b> lassen sich lokal starten und auf <code>http://vps:8008</code> zeigen. Wer HTTPS im Tailnet möchte, nutzt <code>tailscale serve</code>:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo tailscale serve --bg --https=8448 http://100.101.102.103:8008</code></pre></div>
-      <div class="note"><strong>Hinweis</strong><p>Den Zugriff auf den VPS in den Tailscale-ACLs zusätzlich auf Admin-Geräte bzw. -Nutzer einschränken (z.&nbsp;B. nur <code>group:admins</code> auf <code>tag:matrix:22,8008</code>).</p></div>
+      <p>Graphical admin tools such as <b>synapse-admin</b> can be started locally and pointed at <code>http://vps:8008</code>. If you want HTTPS inside the tailnet, use <code>tailscale serve</code>:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo tailscale serve --bg --https=8448 http://100.101.102.103:8008</code></pre></div>
+      <div class="note"><strong>Note</strong><p>Also restrict access to the VPS in the Tailscale ACLs to admin devices or users (e.g. only <code>group:admins</code> on <code>tag:matrix:22,8008</code>).</p></div>
     </section>
 
     <section id="benutzer">
-      <h2><span class="n">09</span>Benutzer anlegen</h2>
-      <p>Ersten Admin anlegen (fragt interaktiv nach Name und Passwort):</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>cd /opt/matrix
+      <h2><span class="n">09</span>Creating users</h2>
+      <p>Create the first admin (it asks for a name and password interactively):</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>cd /opt/matrix
 docker compose exec synapse register_new_matrix_user \
   -c /data/homeserver.yaml --admin http://localhost:8008</code></pre></div>
-      <p>Weitere Nutzer: derselbe Befehl ohne <code>--admin</code>. Alternativ die Registrierung per Token aktivieren (in <code>homeserver.yaml</code>):</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>enable_registration: true
+      <p>More users: the same command without <code>--admin</code>. Alternatively, enable registration with tokens (in <code>homeserver.yaml</code>):</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>enable_registration: true
 registration_requires_token: true</code></pre></div>
-      <p>Tokens werden dann über die Admin-API erzeugt:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>curl -X POST -H "Authorization: Bearer $TOKEN" -d '{"uses_allowed": 1}' \
+      <p>Tokens are then created through the admin API:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -X POST -H "Authorization: Bearer $TOKEN" -d '{"uses_allowed": 1}' \
   http://vps:8008/_synapse/admin/v1/registration_tokens/new</code></pre></div>
     </section>
 
     <section id="tests">
       <h2><span class="n">10</span>Tests</h2>
-      <h3>Föderation</h3>
+      <h3>Federation</h3>
       <ul>
-        <li>Im Browser den Matrix Federation Tester (<code>federationtester.matrix.org</code>) aufrufen und <code>example.org</code> prüfen. Alle Prüfungen müssen grün sein.</li>
-        <li>In Element einem öffentlichen Raum beitreten, z.&nbsp;B. <code>#matrix:matrix.org</code>.</li>
+        <li>Open the Matrix Federation Tester in the browser (<code>federationtester.matrix.org</code>) and check <code>example.org</code>. All checks must be green.</li>
+        <li>In Element, join a public room, e.g. <code>#matrix:matrix.org</code>.</li>
       </ul>
       <h3>TURN</h3>
-      <p>Synapse muss TURN-Zugangsdaten ausgeben:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>curl -H "Authorization: Bearer $TOKEN" \
+      <p>Synapse must hand out TURN credentials:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -H "Authorization: Bearer $TOKEN" \
   https://matrix.example.org/_matrix/client/v3/voip/turnServer</code></pre></div>
-      <p>Mit diesen Daten (<code>username</code>, <code>password</code>) die WebRTC-Beispielseite „Trickle ICE“ aufrufen, <code>turn:turn.example.org:3478</code> eintragen und „Gather candidates“ klicken. Es muss ein Kandidat vom Typ <b>relay</b> mit <code>203.0.113.10</code> erscheinen.</p>
-      <p>Gegenprobe der Sperrliste: Ein Relay-Versuch zu einer 100.x-Adresse muss fehlschlagen. Im Log (<code>journalctl -u coturn</code>) erscheint dann <i>„peer IP is denied“</i> bzw. Fehler 403.</p>
-      <h3>Anruf</h3>
-      <p>Einen 1:1-Videoanruf zwischen zwei Geräten in verschiedenen Netzen starten (z.&nbsp;B. Laptop im WLAN und Handy im Mobilfunk, beide <b>ohne</b> Tailscale).</p>
+      <p>With these credentials (<code>username</code>, <code>password</code>), open the WebRTC sample page "Trickle ICE", enter <code>turn:turn.example.org:3478</code> and click "Gather candidates". A candidate of type <b>relay</b> with <code>203.0.113.10</code> must appear.</p>
+      <p>Cross-check the block list: a relay attempt to a 100.x address must fail. The log (<code>journalctl -u coturn</code>) then shows <i>"peer IP is denied"</i> or error 403.</p>
+      <h3>Call</h3>
+      <p>Start a 1:1 video call between two devices on different networks (e.g. a laptop on Wi-Fi and a phone on mobile data, both <b>without</b> Tailscale).</p>
     </section>
 
     <section id="wartung">
-      <h2><span class="n">11</span>Betrieb und Wartung</h2>
+      <h2><span class="n">11</span>Operations and maintenance</h2>
       <h3>Updates</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>cd /opt/matrix
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>cd /opt/matrix
 docker compose pull
 docker compose up -d
 docker image prune -f
-sudo apt update &amp;&amp; sudo apt upgrade -y      <span class="c"># coturn, Tailscale, System</span></code></pre></div>
-      <p>Vor Synapse-Updates die Release-Notes und Upgrade-Hinweise im Synapse-Repository (<code>element-hq/synapse</code>) lesen.</p>
+sudo apt update &amp;&amp; sudo apt upgrade -y      <span class="c"># coturn, Tailscale, system</span></code></pre></div>
+      <p>Before updating Synapse, read the release notes and upgrade notes in the Synapse repository (<code>element-hq/synapse</code>).</p>
       <h3>Backup</h3>
-      <p>Zu sichern sind die Datenbank, das Synapse-Verzeichnis (Signaturschlüssel, Medien) und die Konfiguration:</p>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>sudo mkdir -p /root/backup &amp;&amp; cd /opt/matrix
+      <p>Back up the database, the Synapse directory (signing key, media) and the configuration:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>sudo mkdir -p /root/backup &amp;&amp; cd /opt/matrix
 docker compose exec -T postgres pg_dump -U synapse -Fc synapse &gt; /root/backup/synapse-$(date +%F).dump
 sudo tar czf /root/backup/matrix-files-$(date +%F).tgz \
   .env docker-compose.yml Caddyfile element synapse /etc/turnserver.conf</code></pre></div>
-      <p>Backups regelmäßig per Cron erzeugen und außerhalb des VPS ablegen, z.&nbsp;B. per <code>rsync</code> oder <code>restic</code> auf einen Rechner im Tailnet.</p>
-      <h3>Wiederherstellung (Kurzfassung)</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code><span class="c"># Dateien zurückspielen, dann nur postgres starten:</span>
+      <p>Create backups regularly via cron and store them off the VPS, e.g. with <code>rsync</code> or <code>restic</code> to a machine on the tailnet.</p>
+      <h3>Restore (short version)</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code><span class="c"># restore the files, then start only postgres:</span>
 docker compose up -d postgres
-docker compose exec -T postgres pg_restore -U synapse -d synapse --clean &lt; synapse-DATUM.dump
+docker compose exec -T postgres pg_restore -U synapse -d synapse --clean &lt; synapse-DATE.dump
 docker compose up -d</code></pre></div>
     </section>
 
     <section id="debug">
-      <h2><span class="n">12</span>Fehlersuche</h2>
+      <h2><span class="n">12</span>Troubleshooting</h2>
       <div class="table"><table>
-        <thead><tr><th>Symptom</th><th>Ursache / Lösung</th></tr></thead>
+        <thead><tr><th>Symptom</th><th>Cause / fix</th></tr></thead>
         <tbody>
-          <tr><td>Caddy bekommt kein Zertifikat</td><td>DNS zeigt nicht auf den VPS, Port 80/443 in der Anbieter-Firewall zu oder CDN-Proxy aktiv. <code>docker compose logs caddy</code></td></tr>
-          <tr><td>Synapse startet nicht: „database encoding“</td><td>PostgreSQL ohne C-Locale initialisiert. <code>postgres/</code> leeren und neu starten (nur bei frischer Installation!)</td></tr>
-          <tr><td>Synapse startet nicht: Port 8008 nicht bindbar</td><td>Tailscale war beim Docker-Start noch nicht oben oder <code>TS_IP</code> falsch. <code>tailscale ip -4</code> prüfen, <code>docker compose up -d</code> erneut</td></tr>
-          <tr><td>Föderationstester: Fehler</td><td><code>/.well-known/matrix/server</code> fehlt oder liefert kein JSON, Zertifikat für <code>matrix.example.org</code> prüfen</td></tr>
-          <tr><td>Anrufe verbinden nicht / kein Ton</td><td>TURN nicht erreichbar: ufw- und Anbieter-Firewall für 3478 und 49160–49200/udp prüfen, <code>external-ip</code> korrekt, Secret in Synapse und coturn identisch</td></tr>
-          <tr><td>Kein relay-Kandidat im Trickle-ICE-Test</td><td>Zugangsdaten abgelaufen (neu abrufen) oder coturn lauscht auf falscher IP (<code>ss -lunpt</code>)</td></tr>
-          <tr><td>SSH nach ufw-Aktivierung weg</td><td>Über die Webkonsole des Anbieters einloggen, <code>ufw allow in on tailscale0</code> prüfen, <code>tailscale status</code></td></tr>
-          <tr><td>Tailscale nur über DERP (langsam)</td><td>UDP 41641 eingehend freigeben, <code>tailscale netcheck</code></td></tr>
+          <tr><td>Caddy gets no certificate</td><td>DNS doesn't point to the VPS, ports 80/443 are closed in the provider's firewall, or a CDN proxy is active. <code>docker compose logs caddy</code></td></tr>
+          <tr><td>Synapse won't start: "database encoding"</td><td>PostgreSQL was initialized without the C locale. Empty <code>postgres/</code> and restart (only on a fresh install!)</td></tr>
+          <tr><td>Synapse won't start: port 8008 can't be bound</td><td>Tailscale wasn't up yet when Docker started, or <code>TS_IP</code> is wrong. Check <code>tailscale ip -4</code>, then run <code>docker compose up -d</code> again</td></tr>
+          <tr><td>Federation tester: errors</td><td><code>/.well-known/matrix/server</code> is missing or doesn't return JSON; check the certificate for <code>matrix.example.org</code></td></tr>
+          <tr><td>Calls don't connect / no audio</td><td>TURN not reachable: check the ufw and provider firewall for 3478 and 49160–49200/udp, that <code>external-ip</code> is correct, and that the secret is identical in Synapse and coturn</td></tr>
+          <tr><td>No relay candidate in the Trickle ICE test</td><td>Credentials expired (fetch new ones), or coturn is listening on the wrong IP (<code>ss -lunpt</code>)</td></tr>
+          <tr><td>SSH gone after enabling ufw</td><td>Log in via the provider's web console, check <code>ufw allow in on tailscale0</code>, and check <code>tailscale status</code></td></tr>
+          <tr><td>Tailscale only via DERP (slow)</td><td>Open UDP 41641 for incoming traffic, <code>tailscale netcheck</code></td></tr>
         </tbody>
       </table></div>
-      <h3>Nützliche Befehle</h3>
-      <div class="code"><button class="copy" type="button">Kopieren</button><pre><code>docker compose ps                        <span class="c"># Zustand der Container</span>
+      <h3>Useful commands</h3>
+      <div class="code"><button class="copy" type="button">Copy</button><pre><code>docker compose ps                        <span class="c"># container status</span>
 docker compose logs -f --tail=100 synapse
-journalctl -u coturn -f                  <span class="c"># coturn-Log</span>
+journalctl -u coturn -f                  <span class="c"># coturn log</span>
 sudo ufw status numbered
 tailscale status ; tailscale netcheck
-sudo ss -lntup                           <span class="c"># wer lauscht wo</span></code></pre></div>
+sudo ss -lntup                           <span class="c"># who listens where</span></code></pre></div>
     </section>
 
     <section id="checkliste">
-      <h2><span class="n">13</span>Checkliste</h2>
+      <h2><span class="n">13</span>Checklist</h2>
       <ul class="checks">
-        <li>DNS-Einträge gesetzt, kein CDN-Proxy für <code>turn.example.org</code></li>
-        <li>SSH über Tailscale getestet, danach ufw aktiviert</li>
-        <li>Docker startet nach <code>tailscaled</code></li>
+        <li>DNS records set, no CDN proxy for <code>turn.example.org</code></li>
+        <li>SSH over Tailscale tested, then ufw enabled</li>
+        <li>Docker starts after <code>tailscaled</code></li>
         <li><code>homeserver.yaml</code>: <code>server_name</code>, <code>public_baseurl</code>, PostgreSQL, TURN</li>
-        <li>Caddy liefert <code>.well-known</code> und Zertifikate aus</li>
-        <li>Synapse-Port 8008 nur auf der Tailscale-IP</li>
-        <li>coturn lauscht nur auf der öffentlichen IP, <code>denied-peer-ip</code> inkl. <code>100.64.0.0/10</code></li>
-        <li>Gleiches TURN-Secret in Synapse und coturn</li>
-        <li>Admin-Nutzer angelegt, Registrierung geschlossen oder per Token</li>
-        <li>Federation Tester grün, relay-Kandidat im ICE-Test, Testanruf erfolgreich</li>
-        <li>Signaturschlüssel und Datenbank-Backup außerhalb des VPS gesichert</li>
+        <li>Caddy serves <code>.well-known</code> and the certificates</li>
+        <li>Synapse port 8008 only on the Tailscale IP</li>
+        <li>coturn listens only on the public IP, <code>denied-peer-ip</code> incl. <code>100.64.0.0/10</code></li>
+        <li>Same TURN secret in Synapse and coturn</li>
+        <li>Admin user created, registration closed or token-only</li>
+        <li>Federation tester green, relay candidate in the ICE test, test call successful</li>
+        <li>Signing key and database backup stored off the VPS</li>
       </ul>
     </section>
   </main>
 </div>
 
-<footer>Matrix-Stack auf einem VPS mit Tailscale · Entwurf, ungetestet · Beispielwerte: RFC 5737 / 2606, Tailscale-Beispiel-IP</footer>
+<footer>Matrix stack on a VPS with Tailscale · draft, untested · example values: RFC 5737 / 2606, Tailscale example IP</footer>
 
 <script>
 document.querySelectorAll('.code .copy').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var pre = btn.parentElement.querySelector('pre');
     var text = pre.innerText.replace(/\n$/, '');
-    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Kopieren'; }, 1500); };
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
     var fallback = function () {
       var r = document.createRange(); r.selectNodeContents(pre);
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      done('Markiert');
+      done('Selected');
     };
     try {
-      navigator.clipboard.writeText(text).then(function () { done('Kopiert'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback);
     } catch (e) { fallback(); }
   });
 });
-// Inhaltsverzeichnis auf schmalen Bildschirmen eingeklappt starten
+// start with the table of contents collapsed on narrow screens
 if (window.matchMedia('(max-width: 959px)').matches) {
   var d = document.getElementById('toc-details'); if (d) d.open = false;
 }
 </script>
 
-<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span><a href="../">0:index</a> &nbsp;<a href="../ueber-mich.html">1:über-mich</a> &nbsp;<a href="../docs.html">2:docs</a> &nbsp;<a href="../projekte.html">3:projekte</a> &nbsp;<a href="../musik.html">4:musik</a> &nbsp;<a href="../impressum.html">5:impressum</a> &nbsp;<a href="../datenschutz.html">6:datenschutz</a></span><span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>
+<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span><a href="../">0:index</a> &nbsp;<a href="../ueber-mich.html">1:about-me</a> &nbsp;<a href="../docs.html">2:docs</a> &nbsp;<a href="../projekte.html">3:projects</a> &nbsp;<a href="../musik.html">4:music</a> &nbsp;<a href="../impressum.html">5:imprint</a> &nbsp;<a href="../datenschutz.html">6:privacy</a></span><span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>
 </body></html>

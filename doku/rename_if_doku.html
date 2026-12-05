@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rename_if.sh – Interface-Namen in der OPNsense-Konfiguration umbenennen</title>
+<title>rename_if.sh – renaming interfaces in the OPNsense configuration</title>
 <style>
   :root {
     --fg: #1d1f23; --muted: #5b616b; --bg: #ffffff; --soft: #f4f5f7;
@@ -58,6 +58,10 @@
 .vlb a{color:var(--v-ink);text-decoration:none}.vlb a:hover{color:var(--v-green)}
 .vlb b{color:var(--v-green);font-weight:400}.vlb s{color:var(--v-dim);text-decoration:none}.vlb i{font-style:normal;color:var(--v-violet)}
 .vlb .h{color:var(--v-cyan)}
+.vlb .lang{display:inline-flex;gap:6px;align-items:center}
+.vlb .lang a{display:inline-block;width:22px;height:15px;border-radius:2px;opacity:.55;overflow:hidden;line-height:0}
+.vlb .lang a:hover,.vlb .lang a[aria-current]{opacity:1}
+.vlb .lang svg{width:100%;height:100%;display:block}
 header.vlb,footer.vlb{margin:0;padding:0;max-width:none}  /* allgemeine header/footer-Regeln der Dokus nicht erben */
 footer.vlb-foot{border-top:1px solid var(--v-line);border-bottom:0;margin-top:32px}
 .vlb-foot .sess{background:var(--v-green);color:var(--v-on);padding:2px 8px;font-weight:600;margin-right:8px}
@@ -75,93 +79,93 @@ body{background:var(--bg)!important}
 <script src="../assets/theme.js"></script>
 </head>
 <body>
-<header class="vlb"><div><a href="../" style="text-decoration:none"><b>ai</b><s>@</s><span class="h">oliverheld.com</span><s>$</s></a><a href="../docs.html">← docs</a><span><i>ki-generiert</i> · von einem menschen geprüft · <i>...for now.</i></span></div></header>
+<header class="vlb"><div><a href="../" style="text-decoration:none"><b>ai</b><s>@</s><span class="h">oliverheld.com</span><s>$</s></a><a href="../docs.html">← docs</a><span><i>ai-generated</i> · checked by a human · <i>...for now.</i></span><span class="lang" role="navigation" aria-label="Sprache / Language"><a href="../de/doku/rename_if_doku.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></a><a href="../doku/rename_if_doku.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="fl-c"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fl-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fl-c)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fl-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span></div></header>
 <main>
 
 <h1>rename_if.sh</h1>
-<p class="lead">Shell-Script, das in einer OPNsense-Konfigurationsdatei (<code>config.xml</code>) die Interface-Namen von <code>emX</code> nach <code>igbX</code> umbenennt – z.&nbsp;B. nach einem Wechsel von virtuellen bzw. älteren Intel-NICs (Treiber <code>em</code>) auf Intel-Gigabit-NICs (Treiber <code>igb</code>).</p>
+<p class="lead">A shell script that renames interfaces from <code>emX</code> to <code>igbX</code> in an OPNsense configuration file (<code>config.xml</code>), for example after swapping virtual or older Intel NICs (driver <code>em</code>) for Intel gigabit NICs (driver <code>igb</code>).</p>
 
 <nav>
 <ol>
-  <li><a href="#zweck">Zweck</a></li>
-  <li><a href="#voraussetzungen">Voraussetzungen</a></li>
-  <li><a href="#aufruf">Aufruf und Optionen</a></li>
-  <li><a href="#ablauf">Ablauf</a></li>
-  <li><a href="#ersetzung">Was ersetzt wird – und was nicht</a></li>
-  <li><a href="#beispiel">Beispiel</a></li>
-  <li><a href="#produktiv">Vorgehen auf der Firewall</a></li>
-  <li><a href="#rollback">Zurücksetzen</a></li>
-  <li><a href="#fehler">Fehlermeldungen</a></li>
-  <li><a href="#grenzen">Grenzen und Hinweise</a></li>
-  <li><a href="#quelltext">Quelltext</a></li>
+  <li><a href="#zweck">Purpose</a></li>
+  <li><a href="#voraussetzungen">Requirements</a></li>
+  <li><a href="#aufruf">Usage and options</a></li>
+  <li><a href="#ablauf">How it works</a></li>
+  <li><a href="#ersetzung">What gets replaced – and what doesn't</a></li>
+  <li><a href="#beispiel">Example</a></li>
+  <li><a href="#produktiv">Steps on the firewall</a></li>
+  <li><a href="#rollback">Rolling back</a></li>
+  <li><a href="#fehler">Error messages</a></li>
+  <li><a href="#grenzen">Limits and notes</a></li>
+  <li><a href="#quelltext">Source code</a></li>
 </ol>
 </nav>
 
-<h2 id="zweck">1. Zweck</h2>
-<p>OPNsense ordnet logische Interfaces (WAN, LAN, OPT1 …) über den physischen Gerätenamen zu, etwa <code>&lt;if&gt;em0&lt;/if&gt;</code>. Ändert sich der Netzwerktreiber, heißen die Geräte anders und die Zuordnung greift nicht mehr. Das Script passt alle Vorkommen in der Konfiguration an, sodass sie nach einem Neustart wieder zu den Geräten passt. Die Nummer bleibt dabei erhalten: <code>em0</code> → <code>igb0</code>, <code>em1</code> → <code>igb1</code> usw.</p>
+<h2 id="zweck">1. Purpose</h2>
+<p>OPNsense maps logical interfaces (WAN, LAN, OPT1 …) to physical device names, for example <code>&lt;if&gt;em0&lt;/if&gt;</code>. If the network driver changes, the devices get different names and the mapping stops working. The script updates every occurrence in the configuration so that it matches the devices again after a reboot. The number stays the same: <code>em0</code> → <code>igb0</code>, <code>em1</code> → <code>igb1</code>, and so on.</p>
 
-<h2 id="voraussetzungen">2. Voraussetzungen</h2>
+<h2 id="voraussetzungen">2. Requirements</h2>
 <ul>
-  <li>POSIX-Shell (<code>/bin/sh</code>). Bash wird <em>nicht</em> benötigt – auf OPNsense ist sie standardmäßig nicht installiert.</li>
-  <li>Standardwerkzeuge <code>sed</code>, <code>cmp</code>, <code>diff</code>, <code>cp</code> (auf OPNsense/FreeBSD vorhanden).</li>
-  <li>Optional <code>xmllint</code>: Ist es vorhanden, wird das Ergebnis vor dem Schreiben auf gültiges XML geprüft.</li>
-  <li>Schreibrechte auf die Zieldatei (für <code>/conf/config.xml</code>: root).</li>
+  <li>A POSIX shell (<code>/bin/sh</code>). Bash is <em>not</em> needed; OPNsense doesn't install it by default.</li>
+  <li>Standard tools <code>sed</code>, <code>cmp</code>, <code>diff</code>, <code>cp</code> (available on OPNsense/FreeBSD).</li>
+  <li>Optional <code>xmllint</code>: if it is present, the result is checked for valid XML before it is written.</li>
+  <li>Write access to the target file (for <code>/conf/config.xml</code>: root).</li>
 </ul>
 
-<h2 id="aufruf">3. Aufruf und Optionen</h2>
+<h2 id="aufruf">3. Usage and options</h2>
 <pre>sh rename_if.sh [-f DATEI] [ALT] [NEU]</pre>
 <table>
-  <tr><th>Parameter</th><th>Bedeutung</th><th>Standard</th></tr>
-  <tr><td><code>-f DATEI</code></td><td>Zu bearbeitende Konfigurationsdatei</td><td><code>./config.xml</code> (aktuelles Verzeichnis)</td></tr>
-  <tr><td><code>ALT</code></td><td>Bisheriges Treiber-Präfix</td><td><code>em</code></td></tr>
-  <tr><td><code>NEU</code></td><td>Neues Treiber-Präfix</td><td><code>igb</code></td></tr>
-  <tr><td><code>-h</code></td><td>Kurzhilfe anzeigen</td><td>–</td></tr>
+  <tr><th>Parameter</th><th>Meaning</th><th>Default</th></tr>
+  <tr><td><code>-f DATEI</code></td><td>Configuration file to edit</td><td><code>./config.xml</code> (current directory)</td></tr>
+  <tr><td><code>ALT</code></td><td>Old driver prefix</td><td><code>em</code></td></tr>
+  <tr><td><code>NEU</code></td><td>New driver prefix</td><td><code>igb</code></td></tr>
+  <tr><td><code>-h</code></td><td>Show short help</td><td>–</td></tr>
 </table>
-<p><code>ALT</code> und <code>NEU</code> dürfen nur Kleinbuchstaben enthalten.</p>
+<p><code>ALT</code> (old prefix) and <code>NEU</code> (new prefix) may only contain lowercase letters.</p>
 
-<h3>Beispiele</h3>
-<pre># config.xml im aktuellen Verzeichnis, em -&gt; igb
+<h3>Examples</h3>
+<pre># config.xml in the current directory, em -&gt; igb
 sh rename_if.sh
 
-# Live-Konfiguration der Firewall
+# live configuration of the firewall
 sh rename_if.sh -f /conf/config.xml
 
-# Exportierte Sicherung, anderes Präfixpaar
+# exported backup, different prefix pair
 sh rename_if.sh -f config-export.xml em ix
 
 # Hilfe
 sh rename_if.sh -h</pre>
 
-<h2 id="ablauf">4. Ablauf</h2>
+<h2 id="ablauf">4. How it works</h2>
 <ol>
-  <li>Prüft, ob die Datei existiert und beschreibbar ist.</li>
-  <li>Erzeugt eine geänderte Kopie in einer temporären Datei; das Original bleibt bis zur Bestätigung unverändert.</li>
-  <li>Bricht ohne Änderung ab, wenn keine passenden Interface-Namen gefunden wurden.</li>
-  <li>Prüft das Ergebnis mit <code>xmllint</code> (falls vorhanden).</li>
-  <li>Zeigt alle Änderungen als <code>diff</code> und fragt nach Bestätigung (<code>j</code>/<code>y</code>). Jede andere Eingabe bricht ab.</li>
-  <li>Legt ein Backup <code>DATEI.bak-JJJJMMTT-HHMMSS</code> neben der Originaldatei an.</li>
-  <li>Schreibt das Ergebnis in die Originaldatei (Dateirechte und Besitzer bleiben erhalten) und gibt den Befehl zum Zurücksetzen aus.</li>
+  <li>Checks that the file exists and is writable.</li>
+  <li>Creates a changed copy in a temporary file; the original stays unchanged until you confirm.</li>
+  <li>Stops without changes if no matching interface names are found.</li>
+  <li>Checks the result with <code>xmllint</code> (if available).</li>
+  <li>Shows all changes as a <code>diff</code> and asks for confirmation (<code>j</code>/<code>y</code>). Any other input cancels.</li>
+  <li>Creates a backup <code>DATEI.bak-JJJJMMTT-HHMMSS</code> next to the original file.</li>
+  <li>Writes the result to the original file (file permissions and owner are kept) and prints the command to roll back.</li>
 </ol>
 
-<h2 id="ersetzung">5. Was ersetzt wird – und was nicht</h2>
-<p>Ersetzt wird ein Name nur, wenn er als eigenständiger Wert steht:</p>
+<h2 id="ersetzung">5. What gets replaced – and what doesn't</h2>
+<p>A name is only replaced when it stands on its own as a value:</p>
 <table>
-  <tr><th></th><th>Erlaubte Zeichen</th></tr>
-  <tr><td>davor</td><td><code>&gt;</code> &nbsp; <code>,</code> &nbsp; Leerzeichen &nbsp; Zeilenanfang</td></tr>
-  <tr><td>danach</td><td><code>&lt;</code> &nbsp; <code>,</code> &nbsp; <code>_</code> &nbsp; <code>.</code> &nbsp; Leerzeichen &nbsp; Zeilenende</td></tr>
+  <tr><th></th><th>Allowed characters</th></tr>
+  <tr><td>before</td><td><code>&gt;</code> &nbsp; <code>,</code> &nbsp; Leerzeichen &nbsp; Zeilenanfang</td></tr>
+  <tr><td>after</td><td><code>&lt;</code> &nbsp; <code>,</code> &nbsp; <code>_</code> &nbsp; <code>.</code> &nbsp; Leerzeichen &nbsp; Zeilenende</td></tr>
 </table>
 <table>
-  <tr><th>Vorher</th><th>Nachher</th><th>Fall</th></tr>
-  <tr><td><code>&lt;if&gt;em0&lt;/if&gt;</code></td><td><code>&lt;if&gt;igb0&lt;/if&gt;</code></td><td>Interface-Zuordnung</td></tr>
-  <tr><td><code>em0_vlan10</code></td><td><code>igb0_vlan10</code></td><td>VLAN-Gerät</td></tr>
-  <tr><td><code>em2,em3,em4</code></td><td><code>igb2,igb3,igb4</code></td><td>LAGG-/Bridge-Mitglieder</td></tr>
-  <tr><td><code>em10.20 em11</code></td><td><code>igb10.20 igb11</code></td><td>mehrstellige Nummern, Punkt-Notation, Listen</td></tr>
-  <tr><td><code>AAA/em5Bem1+em7x</code></td><td><em>unverändert</em></td><td>Base64 (Zertifikate, Schlüssel)</td></tr>
-  <tr><td><code>system1</code>, <code>item2</code></td><td><em>unverändert</em></td><td>Wörter, die auf „em“ + Ziffer enden</td></tr>
+  <tr><th>Before</th><th>After</th><th>Case</th></tr>
+  <tr><td><code>&lt;if&gt;em0&lt;/if&gt;</code></td><td><code>&lt;if&gt;igb0&lt;/if&gt;</code></td><td>interface mapping</td></tr>
+  <tr><td><code>em0_vlan10</code></td><td><code>igb0_vlan10</code></td><td>VLAN device</td></tr>
+  <tr><td><code>em2,em3,em4</code></td><td><code>igb2,igb3,igb4</code></td><td>LAGG / bridge members</td></tr>
+  <tr><td><code>em10.20 em11</code></td><td><code>igb10.20 igb11</code></td><td>multi-digit numbers, dot notation, lists</td></tr>
+  <tr><td><code>AAA/em5Bem1+em7x</code></td><td><em>unchanged</em></td><td>Base64 (certificates, keys)</td></tr>
+  <tr><td><code>system1</code>, <code>item2</code></td><td><em>unchanged</em></td><td>words that end in "em" + digit</td></tr>
 </table>
 
-<h2 id="beispiel">6. Beispiel</h2>
-<p>Eingabe <code>config.xml</code> (gekürzt):</p>
+<h2 id="beispiel">6. Example</h2>
+<p>Input <code>config.xml</code> (shortened):</p>
 <pre>&lt;opnsense&gt;
   &lt;interfaces&gt;
     &lt;wan&gt;&lt;if&gt;em0&lt;/if&gt;&lt;/wan&gt;
@@ -171,7 +175,7 @@ sh rename_if.sh -h</pre>
     &lt;vlan&gt;&lt;if&gt;em1&lt;/if&gt;&lt;tag&gt;10&lt;/tag&gt;&lt;vlanif&gt;em1_vlan10&lt;/vlanif&gt;&lt;/vlan&gt;
   &lt;/vlans&gt;
 &lt;/opnsense&gt;</pre>
-<p>Ausgabe des Scripts:</p>
+<p>Output of the script (its messages are in German, as in the file):</p>
 <pre>$ sh rename_if.sh
 Folgende Aenderungen werden vorgenommen:
 ----------------------------------------
@@ -191,48 +195,49 @@ Fertig. Backup: ./config.xml.bak-20260101-120000
 Zuruecksetzen: cp ./config.xml.bak-20260101-120000 ./config.xml
 Hinweis: Liegt die Datei unter /conf, werden die neuen Namen erst nach einem reboot aktiv.</pre>
 
-<h2 id="produktiv">7. Vorgehen auf der Firewall</h2>
+<h2 id="produktiv">7. Steps on the firewall</h2>
 <ol>
-  <li>Vorab eine Sicherung über die Weboberfläche ziehen: <em>System → Konfiguration → Sicherungen → Herunterladen</em>.</li>
-  <li>Script per SCP auf die Firewall kopieren, z.&nbsp;B. nach <code>/root/</code>.</li>
-  <li>Per SSH oder Konsole als root anmelden (Menüpunkt <em>8) Shell</em>).</li>
-  <li>Script ausführen:
+  <li>First download a backup via the web interface: <em>System → Configuration → Backups → Download</em>.</li>
+  <li>Copy the script to the firewall with SCP, e.g. to <code>/root/</code>.</li>
+  <li>Log in as root via SSH or the console (menu item <em>8) Shell</em>).</li>
+  <li>Run the script:
     <pre>sh /root/rename_if.sh -f /conf/config.xml</pre></li>
-  <li>Diff prüfen und mit <code>j</code> bestätigen.</li>
-  <li>Neu starten: <code>reboot</code></li>
-  <li>Nach dem Start Zuordnung unter <em>Schnittstellen → Zuweisungen</em> kontrollieren.</li>
+  <li>Check the diff and confirm with <code>j</code>.</li>
+  <li>Restart: <code>reboot</code></li>
+  <li>After the restart, check the mapping under <em>Interfaces → Assignments</em>.</li>
 </ol>
-<div class="note"><p><strong>Konsolenzugang bereithalten.</strong> Stimmt die neue Zuordnung nicht, ist die Firewall unter Umständen nicht mehr über das Netzwerk erreichbar.</p></div>
+<div class="note"><p><strong>Keep console access ready.</strong> If the new mapping is wrong, the firewall may no longer be reachable over the network.</p></div>
 
-<p>Alternativ lässt sich eine exportierte <code>config.xml</code> auf einem anderen Rechner umschreiben und anschließend über <em>Sicherungen → Wiederherstellen</em> einspielen.</p>
+<p>Alternatively, you can rewrite an exported <code>config.xml</code> on another computer and then restore it via <em>Backups → Restore</em>.</p>
 
-<h2 id="rollback">8. Zurücksetzen</h2>
-<p>Das Script gibt den passenden Befehl am Ende aus. Allgemein:</p>
+<h2 id="rollback">8. Rolling back</h2>
+<p>The script prints the matching command at the end. In general:</p>
 <pre>cp /conf/config.xml.bak-JJJJMMTT-HHMMSS /conf/config.xml
 reboot</pre>
-<p>Zusätzlich kann jederzeit die vorab heruntergeladene Sicherung über die Weboberfläche oder die Konsole (Menüpunkt <em>13) Restore a backup</em>) eingespielt werden.</p>
+<p>You can also restore the backup you downloaded beforehand at any time, via the web interface or the console (menu item <em>13) Restore a backup</em>).</p>
 
-<h2 id="fehler">9. Fehlermeldungen</h2>
+<h2 id="fehler">9. Error messages</h2>
 <table>
-  <tr><th>Meldung</th><th>Ursache / Abhilfe</th></tr>
-  <tr><td><code>Konfiguration nicht gefunden</code></td><td>Pfad bei <code>-f</code> prüfen bzw. ins richtige Verzeichnis wechseln.</td></tr>
-  <tr><td><code>Keine Schreibrechte</code></td><td>Als root ausführen oder Dateirechte prüfen.</td></tr>
-  <tr><td><code>ALT/NEU duerfen nur Kleinbuchstaben enthalten</code></td><td>Präfixe ohne Ziffern oder Sonderzeichen angeben, z.&nbsp;B. <code>em igb</code>.</td></tr>
-  <tr><td><code>Ergebnis ist kein gueltiges XML</code></td><td>Die Datei wurde nicht verändert. Ausgangsdatei auf Fehler prüfen.</td></tr>
-  <tr><td><code>Keine emX-Interfaces … gefunden</code></td><td>Kein Fehler – es gibt nichts umzubenennen.</td></tr>
-  <tr><td><code>Illegal option</code></td><td>Unbekannte Option; erlaubt sind nur <code>-f</code> und <code>-h</code>.</td></tr>
+  <tr><th>Message</th><th>Cause / fix</th></tr>
+  <tr><td><code>Konfiguration nicht gefunden</code></td><td>Check the path given to <code>-f</code>, or change to the right directory.</td></tr>
+  <tr><td><code>Keine Schreibrechte</code></td><td>Run as root or check the file permissions.</td></tr>
+  <tr><td><code>ALT/NEU duerfen nur Kleinbuchstaben enthalten</code></td><td>Give prefixes without digits or special characters, e.g. <code>em igb</code>.</td></tr>
+  <tr><td><code>Ergebnis ist kein gueltiges XML</code></td><td>The file was not changed. Check the original file for errors.</td></tr>
+  <tr><td><code>Keine emX-Interfaces … gefunden</code></td><td>Not an error – there is nothing to rename.</td></tr>
+  <tr><td><code>Illegal option</code></td><td>Unknown option; only <code>-f</code> and <code>-h</code> are allowed.</td></tr>
 </table>
 
-<h2 id="grenzen">10. Grenzen und Hinweise</h2>
+<h2 id="grenzen">10. Limits and notes</h2>
 <ul>
-  <li><strong>Reihenfolge der Ports:</strong> Das Script übernimmt die Nummer 1:1. Ob <code>igb0</code> physisch derselbe Port ist wie vorher <code>em0</code>, hängt von der Hardware ab. Vor dem Umbau mit <code>ifconfig</code> bzw. anhand der MAC-Adressen prüfen.</li>
-  <li><strong>Anzahl der Ports:</strong> Hat die neue Hardware weniger Ports, verweisen überzählige Einträge auf nicht vorhandene Geräte und müssen manuell angepasst werden.</li>
-  <li><strong>Ungewöhnliche Schreibweisen:</strong> Namen in anderer Umgebung als oben beschrieben (z.&nbsp;B. <code>em0:</code> oder innerhalb von Anführungszeichen) werden nicht erfasst. Der Diff zeigt, was tatsächlich geändert wird.</li>
-  <li><strong>Interaktiv:</strong> Das Script erwartet eine Bestätigung über die Tastatur. Für unbeaufsichtigte Läufe <code>echo j | sh rename_if.sh …</code> verwenden.</li>
-  <li><strong>Neustart nötig:</strong> Änderungen an <code>/conf/config.xml</code> werden erst nach einem Neustart wirksam.</li>
+  <li><strong>Port order:</strong> the script keeps the number 1:1. Whether <code>igb0</code> is physically the same port as the old <code>em0</code> depends on the hardware. Check with <code>ifconfig</code> or by the MAC addresses before you swap anything.</li>
+  <li><strong>Number of ports:</strong> if the new hardware has fewer ports, extra entries point to devices that don't exist and have to be fixed by hand.</li>
+  <li><strong>Unusual spellings:</strong> names written differently from the cases above (e.g. <code>em0:</code> or inside quotation marks) are not caught. The diff shows what is actually changed.</li>
+  <li><strong>Interactive:</strong> the script waits for confirmation on the keyboard. For unattended runs, use <code>echo j | sh rename_if.sh …</code>.</li>
+  <li><strong>Reboot needed:</strong> changes to <code>/conf/config.xml</code> only take effect after a reboot.</li>
 </ul>
 
-<h2 id="quelltext">11. Quelltext</h2>
+<h2 id="quelltext">11. Source code</h2>
+<p>The script's messages and comments are in German. The source is kept exactly as in the file you download, so the output above matches.</p>
 <details open>
 <summary>rename_if.sh</summary>
 <pre>#!/bin/sh
@@ -319,9 +324,9 @@ echo "Hinweis: Liegt die Datei unter /conf, werden die neuen Namen erst nach ein
 </pre>
 </details>
 
-<footer>Dokumentation zu rename_if.sh · getestet unter POSIX-<code>sh</code> mit einer Beispielkonfiguration</footer>
+<footer>Documentation for rename_if.sh · tested with POSIX <code>sh</code> on a sample configuration</footer>
 
 </main>
-<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span><a href="../">0:index</a> &nbsp;<a href="../ueber-mich.html">1:über-mich</a> &nbsp;<a href="../docs.html">2:docs</a> &nbsp;<a href="../projekte.html">3:projekte</a> &nbsp;<a href="../musik.html">4:musik</a> &nbsp;<a href="../impressum.html">5:impressum</a> &nbsp;<a href="../datenschutz.html">6:datenschutz</a></span><span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>
+<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span><a href="../">0:index</a> &nbsp;<a href="../ueber-mich.html">1:about-me</a> &nbsp;<a href="../docs.html">2:docs</a> &nbsp;<a href="../projekte.html">3:projects</a> &nbsp;<a href="../musik.html">4:music</a> &nbsp;<a href="../impressum.html">5:imprint</a> &nbsp;<a href="../datenschutz.html">6:privacy</a></span><span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>
 </body>
 </html>
