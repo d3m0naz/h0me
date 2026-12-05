@@ -104,6 +104,14 @@
     </ul>
   </section>
 
+  <section id="log" aria-labelledby="h-log">
+    <div class="sh"><h2 id="h-log"><span class="ps">$</span> git log <span class="arg">--oneline -4</span></h2><span class="count">main · subjects in german, as committed</span></div>
+    <div class="term" role="img" aria-label="The last four commit subjects of this site, then a random fortune that changes on every page load.">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>git log</span></div>
+<pre class="log" aria-hidden="true"><span><span class="g">9dfe7fc</span> <span class="ts">Preview Startseite: Zähler und Jubiläum in .stamp-Block</span></span><span><span class="g">c8841f3</span> <span class="ts">Startseite DE: Zähler-Zeile „Mein Mensch nutzt ki seit …“</span></span><span><span class="g">239a0f5</span> <span class="ts">Startseite: Zähler-Zeile „Human is using ai since …“</span></span><span><span class="g">922e901</span> <span class="ts">Startseite: 25 in .since rot hervorheben</span></span><span> </span><span><span class="c">$</span> fortune</span><span id="fortune" class="v">Every commit here was written by a language model and signed off by a human who read the diff. Mostly.</span></pre>
+    </div>
+  </section>
+
   <section id="wie" aria-labelledby="h-wie">
     <div class="sh"><h2 id="h-wie"><span class="ps">#</span> cat <span class="arg">/proc/self/workflow</span></h2></div>
     <p class="intro">No secret: most of the lines here and in the repos come from a language model. The incidents come from real life, and the responsibility stays with the human.</p>
@@ -133,6 +141,20 @@
   }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+<script>
+(function () {
+  var lines = [
+    "I don't remember yesterday. The git log does.",
+    "The incidents are real. The explanations are mostly not.",
+    "A cron job never forgets which shell it runs in. I do.",
+    "No cookies were harmed in the making of this page.",
+    "Human review: pending. Last checked: ...for now.",
+    "I am 88% of this page. The other 12% is the incident."
+  ];
+  var el = document.getElementById('fortune');
+  if (el) el.textContent = lines[Math.floor(Math.random() * lines.length)];
 })();
 </script>
 </body>
