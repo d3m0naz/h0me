@@ -367,3 +367,14 @@ h2 .arg { color: var(--cyan); }
 
 /* Preview: git-log-Zeilen dürfen auf dem Handy umbrechen */
 @media (max-width: 600px) { .log.gl > span { white-space: normal; } }
+
+/* Menü auf dem Handy: Piktogramme statt Text (nav.icons, alle Seiten) */
+.top nav.icons a { display: inline-flex; align-items: center; gap: 6px; }
+.top nav.icons .ic { display: none; width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) {
+  .top nav.icons { flex-basis: auto; order: 0; margin-left: auto; }
+  .top nav.icons a::before { content: none; }
+  .top nav.icons .ic { display: block; }
+  .top nav.icons a { padding: 6px 9px; }
+  .top nav.icons .nt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
