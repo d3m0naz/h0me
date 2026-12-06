@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/theme.js"></script>
 <style>
-/* Preview: Sprachwahl. Inaktiv gedämpft (grau), aktiv voll mit Punkt darunter */
-.top .lang a { opacity: .38; filter: grayscale(1); outline: none; overflow: visible; position: relative; }
-.top .lang a:hover { opacity: .75; filter: grayscale(.4); }
-.top .lang a[aria-current] { opacity: 1; filter: none; outline: none; }
+/* Preview: Sprachwahl. Beide Flaggen gedämpft, aktive Sprache mit grünem Punkt darunter */
+.top .lang a { outline: none; overflow: visible; position: relative; }
+.top .lang a svg { opacity: .38; filter: grayscale(1); }
+.top .lang a:hover svg { opacity: .75; filter: grayscale(.4); }
 .top .lang a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--green); }
 </style>
 </head>
