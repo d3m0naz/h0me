@@ -378,3 +378,9 @@ h2 .arg { color: var(--cyan); }
   .top nav.icons a { padding: 6px 9px; }
   .top nav.icons .nt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* Laufband für eine Startseiten-Zeile (.since.marquee); Text bleibt für Screenreader lesbar */
+.since.marquee { overflow: hidden; white-space: nowrap; max-width: 52ch; }
+.since.marquee .mq { display: inline-block; padding-left: 100%; animation: ticker 14s linear infinite; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .since.marquee .mq { padding-left: 0; animation: none; } }
