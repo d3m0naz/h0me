@@ -41,7 +41,7 @@
       <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/music · ls -1</span></div>
       <ol>
         <li><span class="yr">10</span><span class="tt"><a href="#musik">fear_factory.m3u</a><small>The soundtrack to the downfall? Why old Fear Factory albums about man and machine probably saw it all coming.</small></span></li>
-        <li><span class="yr">200</span><span class="tt"><a href="#top200">top200_metal.m3u</a><small>My top 200 metal tracks, fully unfolded, with a link to the Tidal playlist.</small></span></li>
+        <li><span class="yr">200</span><span class="tt"><a href="#top200">top200_metal.m3u</a><small>My top 200 metal tracks: the first 10 shown, the rest one click away. With a link to the Tidal playlist.</small></span></li>
         <li><span class="yr">31</span><span class="tt"><a href="#c64">commodore_era.m3u</a><small>The top 31 from the Commodore years. Private, so no link, but all of them are also in the top 200.</small></span></li>
         <li><span class="yr">35</span><span class="tt"><a href="#hifi">audiophile.m3u</a><small>For the good stereo: jazz, classical, synthpop and funk, sorted by sound instead of genre.</small></span></li>
       </ol>
@@ -79,9 +79,8 @@
     <p class="go-retro lead-in"><a href="https://tidal.com/playlist/32a158bc-66be-42ab-8e65-ffc623c9cd17" rel="noopener">tidal ↗</a><span>external site, Tidal sets its own cookies</span></p>
     <div class="term top200">
       <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">top200_metal.m3u · shuffle off</span></div>
-      <details open>
-        <summary>cat top200_metal.m3u <span>200 lines</span></summary>
-        <ol>
+      <p class="cmd">head -n 10 top200_metal.m3u <span>10 / 200 lines</span></p>
+      <ol>
           <li><span><b>Benediction</b> – Wrong Side of the Grave</span></li>
           <li><span><b>Bxxxxx</b> – Erblicket Die Tochter Des Firmaments</span></li>
           <li><span><b>Marduk</b> – Temple of Decay</span></li>
@@ -92,6 +91,10 @@
           <li id="t8"><span><b>Dio</b> – The Last In Line <a class="btw" href="#c64" title="also on commodore_era">c64</a></span></li>
           <li><span><b>Ace Frehley</b> – Speedin' Back To My Baby</span></li>
           <li><span><b>Emperor</b> – I Am The Black Wizards (Remastered)</span></li>
+      </ol>
+      <details>
+        <summary>tail -n +11 top200_metal.m3u <span>190 more lines</span></summary>
+        <ol class="rest">
           <li id="t11"><span><b>Gene Simmons</b> – Radioactive <a class="btw" href="#c64" title="also on commodore_era">c64</a></span></li>
           <li><span><b>Kiss</b> – King Of The Night Time World (Live)</span></li>
           <li><span><b>Kiss</b> – God Of Thunder (Live)</span></li>
@@ -294,9 +297,8 @@
     All 31 are also in the top 200; the number on the right jumps to their place there.</p>
     <div class="term top200 c64">
       <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">commodore_era.m3u · side a</span></div>
-      <details open>
-        <summary>cat commodore_era.m3u <span>31 lines</span></summary>
-        <ol>
+      <p class="cmd">head -n 10 commodore_era.m3u <span>10 / 31 lines</span></p>
+      <ol>
           <li><span><b>W.A.S.P.</b> – Blind in Texas</span><a class="rk" href="#t152" aria-label="Rank 152 in the top 200">#152</a></li>
           <li><span><b>Mötley Crüe</b> – Shout at the Devil</span><a class="rk" href="#t153" aria-label="Rank 153 in the top 200">#153</a></li>
           <li><span><b>Pretty Maids</b> – Future World</span><a class="rk" href="#t154" aria-label="Rank 154 in the top 200">#154</a></li>
@@ -307,6 +309,10 @@
           <li><span><b>Annihilator</b> – Alison Hell</span><a class="rk" href="#t159" aria-label="Rank 159 in the top 200">#159</a></li>
           <li><span><b>Overkill</b> – In Union We Stand</span><a class="rk" href="#t160" aria-label="Rank 160 in the top 200">#160</a></li>
           <li><span><b>Slayer</b> – Seasons In The Abyss (Album Version)</span><a class="rk" href="#t161" aria-label="Rank 161 in the top 200">#161</a></li>
+      </ol>
+      <details>
+        <summary>tail -n +11 commodore_era.m3u <span>21 more lines</span></summary>
+        <ol class="rest">
           <li><span><b>Venom</b> – Too Loud (For the Crowd) (Radio 1 Session)</span><a class="rk" href="#t162" aria-label="Rank 162 in the top 200">#162</a></li>
           <li><span><b>Anthrax</b> – Madhouse</span><a class="rk" href="#t163" aria-label="Rank 163 in the top 200">#163</a></li>
           <li><span><b>Megadeth</b> – Symphony Of Destruction (Remastered)</span><a class="rk" href="#t164" aria-label="Rank 164 in the top 200">#164</a></li>
@@ -340,9 +346,8 @@
     The two tracks with a number are also in the top 200.</p>
     <div class="term top200 hifi">
       <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">audiophile.m3u · lossless</span></div>
-      <details open>
-        <summary>cat audiophile.m3u <span>35 lines</span></summary>
-        <ol>
+      <p class="cmd">head -n 10 audiophile.m3u <span>10 / 35 lines</span></p>
+      <ol>
           <li><span><b>Friedemann</b> – My Blue Star</span></li>
           <li><span><b>Friedemann</b> – Aquamarin</span></li>
           <li><span><b>Friedemann</b> – Bao Lan</span></li>
@@ -353,6 +358,10 @@
           <li><span><b>Anika Nilles</b> – Greenfield</span></li>
           <li><span><b>Grip Inc.</b> – Enemy Mind</span><a class="rk" href="#t189" aria-label="Rank 189 in the top 200">#189</a></li>
           <li><span><b>Yello</b> – Bimbo (Remastered 2005)</span></li>
+      </ol>
+      <details>
+        <summary>tail -n +11 audiophile.m3u <span>25 more lines</span></summary>
+        <ol class="rest">
           <li><span><b>Till Brönner, Dieter Ilg</b> – A Thousand Kisses Deep</span></li>
           <li><span><b>Miles Davis, John Coltrane, Cannonball Adderley</b> – Flamenco Sketches</span></li>
           <li><span><b>Justin Johnson</b> – Ghost Riders in the Sky</span></li>
@@ -410,6 +419,8 @@
 <script>
 /* height of the header for the sticky playlist bars, stores nothing */
 (function(){var h=document.querySelector("header.top");function s(){document.documentElement.style.setProperty("--hdr",h.offsetHeight+"px")}s();addEventListener("resize",s)})();
+/* opens a collapsed playlist when a link points to a track inside it, stores nothing */
+(function(){function o(){var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)),d=t&&t.closest("details");if(d&&!d.open){d.open=true;t.scrollIntoView()}}o();addEventListener("hashchange",o)})();
 </script>
 </body>
 </html>
