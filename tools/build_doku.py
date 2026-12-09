@@ -108,12 +108,12 @@ HEAD = {
 FOOT = {
     "de": ('<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span>'
            '<a href="{B}">0:index</a> &nbsp;<a href="{B}ueber-mich.html">1:über-mich</a> &nbsp;<a href="{B}docs.html">2:docs</a> &nbsp;<a href="{B}projekte.html">3:projekte</a> &nbsp;<a href="{B}musik.html">4:musik</a> &nbsp;'
-           '<a href="{B}impressum.html">5:impressum</a> &nbsp;<a href="{B}datenschutz.html">6:datenschutz</a></span>'
-           '<span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>'),
+           '<a href="{B}visuell.html">5:visuell</a> &nbsp;<a href="{B}impressum.html">6:impressum</a> &nbsp;<a href="{B}datenschutz.html">7:datenschutz</a></span>'
+           '<span>cookies:<b>0</b> tracker:<b>0</b> · 88% ai (inkl. slop)</span></div></footer>'),
     "en": ('<footer class="vlb vlb-foot"><div><span><span class="sess">[oliverheld.com]</span>'
            '<a href="{B}">0:index</a> &nbsp;<a href="{B}ueber-mich.html">1:about-me</a> &nbsp;<a href="{B}docs.html">2:docs</a> &nbsp;<a href="{B}projekte.html">3:projects</a> &nbsp;<a href="{B}musik.html">4:music</a> &nbsp;'
-           '<a href="{B}impressum.html">5:imprint</a> &nbsp;<a href="{B}datenschutz.html">6:privacy</a></span>'
-           '<span>cookies:<b>0</b> tracker:<b>0</b></span></div></footer>'),
+           '<a href="{B}visuell.html">5:visuals</a> &nbsp;<a href="{B}impressum.html">6:imprint</a> &nbsp;<a href="{B}datenschutz.html">7:privacy</a></span>'
+           '<span>cookies:<b>0</b> tracker:<b>0</b> · 88% ai (incl. slop)</span></div></footer>'),
 }
 
 

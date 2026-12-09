@@ -21,9 +21,17 @@ Der Datenfluss, der aus mehreren Dateien besteht:
   `theme_vars()`/`PAL`, Textkorrekturen über `REPLACE`, `STORAGE`/`FONTS` entfernen localStorage und
   Google-Fonts, `NAMES` und `SKIP` steuern Dateinamen und Auslassungen, `DEMOS` werden ohne Doku-Kopf gebaut.
 - `site/` ist die einzige veröffentlichte Ausgabe. Was nicht committet ist, geht nicht live.
-- `preview.html` ist eine Kopie von `index.html`, keine Ableitung. Beide müssen gleich sein.
-- Jede Seite hat Kopf, Flaggen-Umschalter, Theme-Knopf (`theme.js`) und Footer. Änderungen am Kopf
-  oder Fuß betreffen deshalb jede Seite in beiden Sprachen.
+- `preview.html` ist eine Kopie von `index.html`, keine Ableitung. Inhalt gleich, nur mit `noindex` und
+  ohne `canonical`/`hreflang`.
+- Jede Seite hat denselben Aufbau (seit dem Rework 2026-12): `<head>` mit `color-scheme`, `canonical` und
+  `hreflang` (en, de, x-default) auf `https://oliverheld.com/…`, `theme.js` und `site.js` (defer). Kopf mit
+  Marke, Icon-Menü (`nav` mit SVG + `<span class="nt">`), Flaggen, Theme-Knopf. Fuß `footer.tmux` mit
+  `0:index … 7:datenschutz`, aktive Seite mit `*` und `aria-current`. Änderungen am Kopf oder Fuß betreffen
+  jede Seite in beiden Sprachen und die Doku-Fußzeile `FOOT` in `build_doku.py`.
+- `assets/site.js`: gemeinsames Skript ohne Speicher (Kopfhöhe `--hdr`, Zähler `#since`, öffnet eingeklappte
+  Playlists bei Sprung auf `#tNN`). Keine Inline-Skripte in den Seiten.
+- `404.html` (nur Wurzel, absolute Pfade, `noindex`). `oldsite/` (Repo-Wurzel, nicht veröffentlicht) ist die
+  Sicherung der Seite vor dem Rework.
 
 ## Harte Regeln
 
@@ -60,20 +68,30 @@ Der Datenfluss, der aus mehreren Dateien besteht:
 - `docs.html`: `.inc`-Karten auf `doku/*`. In der Meta-Zeile nach `ki-generiert` steht
   `<span class="ok">✓ umgesetzt</span>`, wenn die Doku in echt umgesetzt wurde, sonst `<span class="draft">○ ungetestet</span>` (amber, z. B. Matrix-Stack). Neue Doku → Karte hier und Peek/Zähler
   der Docs-Karte in `index.html` anpassen.
-- Startseite (Hero, `index.html` / `de/index.html`): Kicker `// mostly ai-generated …`, dann der Slogan
+- Startseite (Hero, `index.html` / `de/index.html`): keine Kicker-Zeile mehr, zuerst der Slogan
   in Großschreibung wie im Text (EN „We built what will replace us.“, DE „Die Schöpfung überlebt ihren Schöpfer.“).
   Nicht in Kleinbuchstaben umwandeln. Zeitgebundene Zeilen darunter stehen in „Startseiten-Inhalte“.
 - `preview.html` ist eine `noindex`-Kopie von `index.html` (zum Prüfen vor dem Veröffentlichen).
   Bei jeder Änderung an `index.html` auch `preview.html` angleichen.
+- `#themen`: 2×2-Karten (`.topic`, Text in `p.desc`) plus breite Karte `.topic.wide` für visuell
+  (Vorschaubild `assets/thumbs/cathedral.jpg`). Zähler „5 directories“ / „5 verzeichnisse“.
 - Mobil (≤ 600 px): `.pipe .nw` darf umbrechen (Pipeline-Zeile unter der Hero), sonst scrollt die Seite seitlich.
 - Wording: „Incidents“ statt „Probleme“ (Startseite, Docs).
 - `projekte.html`: Repo-Karten, Thumbnails lokal in `assets/thumbs/`.
-- `musik.html`, `impressum.html`, `datenschutz.html` (geht von Hosting auf GitHub Pages aus).
+- `musik.html`: Playlists mit mehr als 10 Titeln zeigen nur die ersten 10 (`p.cmd` „head -n 10“ + `<ol>`),
+  der Rest steckt in `<details>` („tail -n +11“, `ol.rest` zählt ab 11). Top-200-Titel mit Anker `id="tNN"`
+  (NN = Platz), auf die `a.rk`-Links aus Commodore/Audiophil zeigen: beim Umsortieren Anker, Link, Text
+  `#NN` und `aria-label` mitziehen, EN und DE in gleicher Reihenfolge. Bxxxxx nicht in den Top 10.
+- `visuell.html`: Bild als `figure.term.pic` (großes Bild ohne `decoding="async"`, Beschreibung, Download).
+- `impressum.html`, `datenschutz.html` (geht von Hosting auf GitHub Pages aus, beide `noindex`).
+- Fotos des Nutzers (z. B. aus GitHub-Repos) vor dem Einbau mit `magick … -auto-orient -strip` von EXIF/GPS befreien.
 - Hell/Dunkel: `site/assets/theme.js` (in jedem `<head>`, auch Dokus über `build_doku.py`) setzt
   einen Knopf ins Menü (auto → Sonne → Mond) und `data-theme` auf `<html>`. Ohne Speicher: die Wahl
-  steht als `?theme=` in der Adresse und wird an interne Links gehängt (datenschutz §4).
+  steht als `?theme=` in der Adresse und wird an interne Links gehängt (datenschutz §4), außer an `download`-Links.
+  Der Tooltip folgt `<html lang>` (DE/EN).
   Neue Farbregeln für Light immer für `@media light :root:not([data-theme=dark])` und `[data-theme=light]`.
-- Stil in `site/assets/style.css`. Innere Links in `.inc`-Karten brauchen
+- Stil in `site/assets/style.css` (in nummerierte Abschnitte gegliedert, am Ende `prefers-reduced-motion`).
+  Mobil (≤ 600 px) ist der Kopf zweizeilig: oben Marke, Flaggen, Theme, darunter die Icon-Leiste. Innere Links in `.inc`-Karten brauchen
   `position:relative; z-index:1` (die Überschrift legt einen Overlay-Link über die Karte).
 
 ## Sprachen
@@ -138,10 +156,10 @@ Diese Zeilen sind Inhalt, keine Regeln, und veralten. Vor Änderungen prüfen, o
 
 - Zähler: `Human is using ai since <span id="since" data-start="2026-09-22T00:00:00Z">`, Start des Zählers ist der
   Release von Opus 5.5 (laut Claude-Docs 22. September 2026, Uhrzeit unbekannt, deshalb 00:00 UTC).
-  Der Zähler läuft per Inline-Skript jede Sekunde, ohne Speicher.
-  DE (`de/index.html`): Zeile `Mein Mensch nutzt ki seit …` mit gleichem Zähler und Inline-Skript (zuvor fehlend).
-- Jahrestag: `25 years of oliverheld.com on December 7, 2026.` bzw. `25 Jahre oliverheld.com am 7. Dezember 2026.`
-  Die „25“ ist in `.since .red` rot. Nach dem 07.12.2026 Zeile entfernen oder ersetzen.
+  Der Zähler läuft über `assets/site.js` jede Sekunde, ohne Speicher.
+  DE (`de/index.html`): Zeile `Mensch nutzt ki seit …` mit gleichem Zähler.
+- Jahrestag: Zeile „25 years of oliverheld.com on December 7, 2026.“ am 2026-12-09 entfernt. Die Fader-Klasse
+  `p.since.fade > span` steht weiter in `style.css` für künftige Zeilen.
 - Funfact Domain: registriert 2001-12-07, erste eigene Website 21.11.2026. Steht als `whois`-Block in
   `#damals` (`ueber-mich.html`) und als neofetch-Zeile `domain`. Feste Daten statt „gestern“ o. Ä.
 - neofetch-Box: `nas` (Debian, OMV, IronWolf 12tb), `disks` (toshiba n300 18tb · toshiba n300 6tb),
