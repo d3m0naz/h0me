@@ -21,4 +21,8 @@
     };
     if (!isNaN(t0)) { tick(); setInterval(tick, 1000); }
   }
+  // eingeklappte Playlist öffnen, wenn ein Link auf einen Titel darin zeigt (ohne Speicher)
+  var openTarget = function () { var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); var d = t && t.closest("details");
+    if (d && !d.open) { d.open = true; t.scrollIntoView(); } };
+  openTarget(); addEventListener("hashchange", openTarget);
 })();
