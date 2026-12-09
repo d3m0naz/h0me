@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Projects · ai@oliverheld.com</title>
+<meta name="description" content="Projects from oliverheld.com: a case for a music Pi, a server terminal UI, a house from 1950 as a 3D model, and a bank export tool.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Home"><span class="u">ai</span><span class="c">@</span><span class="h">oliverheld.com</span><span class="c">$</span></a>
+    <nav aria-label="Main navigation">
+      <a href="ueber-mich.html" title="about-me"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="nt">about-me</span></a>
+      <a href="docs.html" title="docs"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="nt">docs</span></a>
+      <a href="projekte.html" aria-current="page" title="projects"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nt">projects</span></a>
+      <a href="musik.html" title="music"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="nt">music</span></a>
+      <a href="visuell.html" title="visuals"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 9"/></svg><span class="nt">visuals</span></a>
+    </nav>
+    <span class="lang" role="navigation" aria-label="Sprache / Language"><a href="de/projekte.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></a><a href="projekte.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="fl-c"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fl-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fl-c)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fl-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <section class="pagehead">
+    <p class="kicker">$ cd ~/projects</p>
+    <h1>My own projects.<br><span class="syn">My own repos.</span></h1>
+    <p class="lead">Things that started as a problem and grew into a real project, each with source code and usually its own website.</p>
+  </section>
+
+  <section id="projekte" aria-labelledby="h-proj">
+    <div class="sh"><h2 id="h-proj"><span class="ps">#</span> git remote -v <span class="arg">projects/</span></h2><span class="count">4 repos</span></div>
+    <p class="intro">Bigger things with their own repository. Here too, the AI did most of the typing.</p>
+
+    <ul class="repos">
+      <li class="repo">
+        <a class="shot" href="https://github.com/d3m0naz/Raspi-moOde-Case" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/thumbs/moode-case.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> blender -P build_case.py</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://github.com/d3m0naz/Raspi-moOde-Case" rel="noopener">Raspi-moOde-Case</a></h3>
+          <p class="tagline">A case for the music Pi.</p>
+          <p>A Raspberry Pi 3B with a DigiPi+ plugged on top as the SPDIF output for moOde. Built parametrically in Blender with a Python script, in two parts, all ports free, lettering on the side.</p>
+          <div class="foot"><span><i class="dot" style="background:#3572a5"></i>Python</span><span>CC BY-SA</span><span class="ai">ai-assisted</span></div>
+          <div class="go"><a href="https://github.com/d3m0naz/Raspi-moOde-Case" rel="noopener">github ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://d3m0naz.github.io/scat/" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/thumbs/scat.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> scat</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://d3m0naz.github.io/scat/" rel="noopener">scat</a></h3>
+          <p class="tagline">Your servers in a terminal window.</p>
+          <p>A terminal UI that watches servers over SSH: CPU, memory, disks, temperatures, containers. No agents, no passwords, just Bash.</p>
+          <div class="foot"><span><i class="dot" style="background:#89e051"></i>Shell</span><span>MIT</span><span class="ai">ai-generated</span></div>
+          <div class="go"><a href="https://d3m0naz.github.io/scat/" rel="noopener">website ↗</a><a href="https://github.com/d3m0naz/scat" rel="noopener">github ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://d3m0naz.github.io/danzhouse/" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/thumbs/danzhouse.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> blender haus.blend</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://d3m0naz.github.io/danzhouse/" rel="noopener">danzhouse</a></h3>
+          <p class="tagline">A house from 1950, with a lift-off roof.</p>
+          <p>Rebuilt room by room in Blender and offered as a three-part 3D-printable model: the roof and the upper floor come off. 1:60 or 1:90.</p>
+          <div class="foot"><span><i class="dot" style="background:#3572a5"></i>Python</span><span>CC BY-NC</span><span class="ai">ai-assisted</span></div>
+          <div class="go"><a href="https://d3m0naz.github.io/danzhouse/" rel="noopener">website ↗</a><a href="https://github.com/d3m0naz/danzhouse" rel="noopener">github ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://lutherschule30167.github.io/csv2pdf-gui/" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/thumbs/csv2pdf.jpg" alt="" width="800" height="500" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> csv2pdf-gui</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://lutherschule30167.github.io/csv2pdf-gui/" rel="noopener">csv2pdf-gui</a></h3>
+          <p class="tagline">Account statements from StarMoney CSV exports.</p>
+          <p>Turns exports into readable PDF statements with a logo, account name and date. For school class funds: download, double-click, done.</p>
+          <div class="foot"><span><i class="dot" style="background:#3572a5"></i>Python</span><span class="ai">100&nbsp;% ai</span></div>
+          <div class="go"><a href="https://lutherschule30167.github.io/csv2pdf-gui/" rel="noopener">website ↗</a><a href="https://github.com/Lutherschule30167/csv2pdf-gui" rel="noopener">github ↗</a></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="tmux">
+  <div class="wrap">
+    <nav class="l" aria-label="Pages"><span class="sess">[oliverheld.com]</span><a href="./">0:index</a><a href="ueber-mich.html">1:about-me</a><a href="docs.html">2:docs</a><a href="projekte.html" aria-current="page">3:projects*</a><a href="musik.html">4:music</a><a href="visuell.html">5:visuals</a><a href="impressum.html">6:imprint</a><a href="datenschutz.html">7:privacy</a></nav>
+    <div class="r"><span>cookies:<b>0</b></span><span>tracker:<b>0</b></span><span>3rd-party:<b>0</b></span><span class="ai"><b>88%</b> ai (incl. slop)</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
