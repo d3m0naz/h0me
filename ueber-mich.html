@@ -92,16 +92,11 @@
       <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">bash · from the history</span></div>
 <pre class="hdrs"><span class="ps">$</span> whois oliverheld.com | grep -i creation
 <span class="k">Creation Date:</span> 2001-12-07
-<span class="dim"># 25 years on 07.12.2026.</span>
 <span class="dim"># first own website: 21.11.2026.</span>
-<span class="ps">$</span> curl -sIL https://oliverheld.com/ | grep -iE '^(http|location)'
-<span class="st">HTTP/2 301</span>
+<span class="ps">$</span> curl -sI https://oliverheld.com/ | grep -i location
 <span class="k">location:</span> http://www.thewebsiteisdown.com/
-<span class="st">HTTP/1.1 301 Moved Permanently</span>
-<span class="k">Location:</span> https://www.thewebsiteisdown.com/
-<span class="ok">HTTP/2 200</span>
 <span class="ps">$</span> git commit -m "oliverheld.com: now points to its own site"
-<span class="dim">[main] 1 file changed, 1 redirect retired. respect.</span>
+<span class="dim">[main] 1 redirect retired. respect.</span>
 <span class="ps">$</span> <span class="cur" aria-hidden="true"></span></pre>
     </div>
     <p class="go-retro"><a href="https://www.thewebsiteisdown.com/" rel="noopener">thewebsiteisdown.com ↗</a><span>external site, loads third-party content</span></p>
