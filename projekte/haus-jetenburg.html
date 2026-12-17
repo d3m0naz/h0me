@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haus Jetenburg · ai@oliverheld.com</title>
+<meta name="description" content="Haus Jetenburg: a clinker house as a procedural Blender model, measured from photos and rendered with Cycles. Summary of the repo and all renders.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://oliverheld.com/projekte/haus-jetenburg.html">
+<link rel="alternate" hreflang="en" href="https://oliverheld.com/projekte/haus-jetenburg.html">
+<link rel="alternate" hreflang="de" href="https://oliverheld.com/de/projekte/haus-jetenburg.html">
+<link rel="alternate" hreflang="x-default" href="https://oliverheld.com/projekte/haus-jetenburg.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Home"><span class="u">ai</span><span class="c">@</span><span class="h">oliverheld.com</span><span class="c">$</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../ueber-mich.html" title="about-me"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="nt">about-me</span></a>
+      <a href="../docs.html" title="docs"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="nt">docs</span></a>
+      <a href="../projekte.html" aria-current="true" title="projects"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nt">projects</span></a>
+      <a href="../musik.html" title="music"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="nt">music</span></a>
+      <a href="../visuell.html" title="visuals"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 9"/></svg><span class="nt">visuals</span></a>
+    </nav>
+    <span class="lang" role="navigation" aria-label="Sprache / Language"><a href="../de/projekte/haus-jetenburg.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></a><a href="haus-jetenburg.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="fl-c"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fl-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fl-c)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fl-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></a></span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="pagehead">
+    <p class="kicker">$ cd ~/projects/haus-jetenburg</p>
+    <h1>Haus Jetenburg.<br><span class="syn">A house from a script.</span></h1>
+    <p class="lead">A clinker house with a gable roof as a 3D model. Not a single vertex is placed by hand: one Python script builds the whole shell in Blender, from the walls to the lantern by the door.</p>
+    <p class="go-retro"><a href="https://github.com/d3m0naz/haus-jetenburg" rel="noopener">github ↗</a><a href="../projekte.html">← projects</a><span>v0.3 · Python · Blender 5 · Cycles · CC BY 4.0</span></p>
+  </section>
+
+  <section id="bild" aria-labelledby="h-bild">
+    <figure class="term pic">
+      <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">feh renders/Abend_NO.png</span></div>
+      <img src="../assets/thumbs/jetenburg/abend-no-1280.jpg" alt="Render: the clinker house in evening light from the northeast, grass in front, trees behind" width="1280" height="800">
+      <figcaption>
+        <h3 id="h-bild">Evening from the northeast</h3>
+        <p>A summer evening, camera at eye level, the sun just above the horizon in a hazy sky. In front: grass as hair particles, behind: trees grown from five branched prototypes, warm light behind some windows.</p>
+        <p class="go-retro"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_NO.png" rel="noopener">original ↗</a><span>1920 × 1200 px · PNG · 3.2 MB</span></p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="inhalt" aria-labelledby="h-inhalt">
+    <div class="sh"><h2 id="h-inhalt"><span class="ps">#</span> tree <span class="arg">haus-jetenburg/</span></h2><span class="count">v0.3</span></div>
+    <p class="intro">The model covers the outer shell only, without interior walls. Everything comes from the script: geometry with bmesh, window and door openings as exact boolean cuts, procedural brick with dark grey joints, a physical sky and Cycles.</p>
+    <div class="term retro">
+      <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">bash · ~/repos</span></div>
+<pre class="hdrs"><span class="ps">$</span> tree -L 1 haus-jetenburg
+haus-jetenburg/
+<span class="dim">├── </span><span class="k">build_house.py</span>      <span class="dim"># the whole model: walls, openings, roof, light, cameras</span>
+<span class="dim">├── </span><span class="k">render_abend_sw.py</span>  <span class="dim"># evening and dusk scenes on top of the model</span>
+<span class="dim">├── </span><span class="k">jetenburg.blend</span>     <span class="dim"># made by the script, never edited by hand</span>
+<span class="dim">├── </span><span class="k">jetenburg_*.blend</span>   <span class="dim"># the saved evening and dusk scenes, ~28 MB each</span>
+<span class="dim">├── </span><span class="k">renders/</span>            <span class="dim"># 11 Cycles renders, see below</span>
+<span class="dim">├── </span><span class="k">HANDOVER.md</span>         <span class="dim"># handover for the next language model</span>
+<span class="dim">└── </span><span class="k">contrib/</span>            <span class="dim"># plan and facade photos: local only, not in the repo</span></pre>
+    </div>
+  </section>
+
+  <section id="vermessung" aria-labelledby="h-verm">
+    <div class="sh"><h2 id="h-verm"><span class="ps">#</span> measure <span class="arg">--from photos</span></h2><span class="count">5 steps</span></div>
+    <p class="intro">The plan only has floor plans and one section, no elevations. So the position, height and type of the openings on the south, east and west sides are measured from the facade photos, with the brickwork itself as the ruler: one course is 0.077&nbsp;m, a header 0.125&nbsp;m, a stretcher 0.25&nbsp;m.</p>
+    <div class="term pl hist">
+      <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">~/fotovermessung · pixel grid</span></div>
+      <ol>
+        <li><span class="yr">course</span><span class="tt"><b>Brick course</b><small>In several vertical strips of the photo, autocorrelation of the brightness profile finds the spacing of the bed joints: pixels per course.</small></span></li>
+        <li><span class="yr">vanish</span><span class="tt"><b>Vanishing point</b><small>On a flat wall the course size grows linearly with the image column. Where the fitted line reaches zero is the horizontal vanishing point.</small></span></li>
+        <li><span class="yr">length</span><span class="tt"><b>Lengths</b><small>Along the wall, u = a + g / (x − x<sub>v</sub>). Two edges dimensioned in the floor plan fix the constants. Check: the 0.125&nbsp;m header grid has to show up on the wall again.</small></span></li>
+        <li><span class="yr">height</span><span class="tt"><b>Heights</b><small>Counted in courses with the locally measured course size, from a safe reference such as the plinth at ±0.00. Check: the top of the wall has to meet the roof of the model.</small></span></li>
+        <li><span class="yr">gable</span><span class="tt"><b>Gable</b><small>The south side is photographed almost head-on. There a full homography from both vanishing points maps facade to image, calibrated against the courses.</small></span></li>
+      </ol>
+    </div>
+    <p class="fineprint">Accuracy: openings close to the camera within a few centimetres, heights about ±0.15 m. Where a photo agrees with the plan within that margin, the plan axes stay and the photo adds height, type and detail. The shed dormer is on neither plan nor photos; it comes from an aerial view.</p>
+  </section>
+
+  <section id="renders" aria-labelledby="h-renders">
+    <div class="sh"><h2 id="h-renders"><span class="ps">$</span> ls <span class="arg">renders/</span></h2><span class="count">11 png</span></div>
+    <p class="intro">Every camera gets its own sun position, so the facade it shows is in the light. Each preview links to the original PNG on GitHub.</p>
+    <ul class="repos renders">
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_NO.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/abend-no.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Abend_NO.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_NO.png" rel="noopener">Evening, northeast</a></h3>
+          <p>Eye level, sun from the west-northwest at 4°, warm light on the north gable. The title image of the repo.</p>
+          <div class="foot"><span>1920 × 1200 px</span><span>PNG · 3.2 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_NO.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_SW.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/abend-sw.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Abend_SW.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_SW.png" rel="noopener">Evening, southwest</a></h3>
+          <p>Sun at 258° / 3.5°, grazing light on the west and south sides, long tree shadows.</p>
+          <div class="foot"><span>1920 × 1200 px</span><span>PNG · 3.4 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_SW.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Daemmerung_NO.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/daemmerung-no.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Daemmerung_NO.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Daemmerung_NO.png" rel="noopener">Dusk, northeast</a></h3>
+          <p>Sun 5° below the horizon. Porch lamp, lit windows and three lamps outside the frame.</p>
+          <div class="foot"><span>1920 × 1200 px</span><span>PNG · 2.8 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Daemmerung_NO.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Totale_Nord.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/cam-totale-nord.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Cam_Totale_Nord.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Totale_Nord.png" rel="noopener">Wide, north</a></h3>
+          <p>The north gable with the entrance, at an angle. Sun 65° / 14°.</p>
+          <div class="foot"><span>1920 × 1080 px</span><span>PNG · 2.5 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Totale_Nord.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Nord.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/cam-nord.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Cam_Nord.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Nord.png" rel="noopener">North, head-on</a></h3>
+          <p>The north gable straight on: plaster band, surrounds, arched windows. Sun 60° / 16°.</p>
+          <div class="foot"><span>1600 × 1000 px</span><span>PNG · 1.9 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Nord.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Perspektive_NO.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/cam-perspektive-no.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Cam_Perspektive_NO.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Perspektive_NO.png" rel="noopener">Perspective, northeast</a></h3>
+          <p>North gable and east eaves side from above. Sun 50° / 22°.</p>
+          <div class="foot"><span>1600 × 1000 px</span><span>PNG · 2.2 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Perspektive_NO.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Ost.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/cam-ost.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Cam_Ost.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Ost.png" rel="noopener">East, head-on</a></h3>
+          <p>East eaves side with soldier-course lintels and bricked-up openings. Sun 105° / 28°.</p>
+          <div class="foot"><span>1600 × 1000 px</span><span>PNG · 1.8 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Ost.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Totale_Sued.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/cam-totale-sued.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Cam_Totale_Sued.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Totale_Sued.png" rel="noopener">Wide, south</a></h3>
+          <p>The south gable at an angle, the shed dormer on the west roof in view. Sun 230° / 32°.</p>
+          <div class="foot"><span>1920 × 1080 px</span><span>PNG · 2.5 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Totale_Sued.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Sued.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/cam-sued.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Cam_Sued.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Sued.png" rel="noopener">South, head-on</a></h3>
+          <p>The south gable straight on, measured from the photo with a homography. Sun 200° / 40°.</p>
+          <div class="foot"><span>1600 × 1000 px</span><span>PNG · 1.8 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Sued.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Perspektive_SW.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/cam-perspektive-sw.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Cam_Perspektive_SW.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Perspektive_SW.png" rel="noopener">Perspective, southwest</a></h3>
+          <p>South gable and west side from above, with the shed dormer. Sun 230° / 32°.</p>
+          <div class="foot"><span>1600 × 1000 px</span><span>PNG · 2.2 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Perspektive_SW.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+
+      <li class="repo">
+        <a class="shot" href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_West.png" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="../assets/thumbs/jetenburg/cam-west.jpg" alt="" width="640" height="400" loading="lazy" decoding="async">
+          <span class="cmd"><b>$</b> feh Cam_West.png</span>
+        </a>
+        <div class="body">
+          <h3><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_West.png" rel="noopener">West, head-on</a></h3>
+          <p>West eaves side with the slate-clad shed dormer. Sun 255° / 26°.</p>
+          <div class="foot"><span>1600 × 1000 px</span><span>PNG · 1.8 MB</span></div>
+          <div class="go"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_West.png" rel="noopener">original ↗</a></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="bauen" aria-labelledby="h-bauen">
+    <div class="sh"><h2 id="h-bauen"><span class="ps">$</span> blender <span class="arg">-b</span></h2><span class="count">headless</span></div>
+    <p class="intro">Blender 5, no window needed. The .blend files are output: changes go into the script, and the evening scenes are rendered again afterwards.</p>
+    <div class="term retro">
+      <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">zsh · haus-jetenburg</span></div>
+<pre class="hdrs"><span class="ps">$</span> blender -b -P build_house.py -- --render
+<span class="dim"># all eight views, a good two minutes on Apple Silicon</span>
+<span class="ps">$</span> blender -b -P build_house.py -- --west=plan
+<span class="dim"># west side from the floor plan instead of the photo</span>
+<span class="ps">$</span> blender -b -P build_house.py -- --schleppgaube=flach
+<span class="dim"># shed dormer: schlank (default), flach or nein</span>
+<span class="ps">$</span> blender -b jetenburg.blend -P render_abend_sw.py -- --render --view=no
+<span class="dim"># evening from the northeast, about 13 minutes</span>
+<span class="ps">$</span> blender -b jetenburg.blend -P render_abend_sw.py -- --render --view=no --zeit=daemmerung
+<span class="dim"># the same at dusk</span>
+<span class="ps">$</span> <span class="cur" aria-hidden="true"></span></pre>
+    </div>
+  </section>
+
+  <section id="versionen" aria-labelledby="h-vers">
+    <div class="sh"><h2 id="h-vers"><span class="ps">#</span> git tag <span class="arg">-n</span></h2><span class="count">1 day, 3 versions</span></div>
+    <div class="term pl hist">
+      <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">~/haus-jetenburg · CHANGELOG.md</span></div>
+      <ol>
+        <li><span class="yr">v0.1</span><span class="tt"><b>First model</b><small>The north gable from the rectified photo: four openings on the ground floor, arched windows with plaster surrounds above, lantern by the door.</small></span></li>
+        <li><span class="yr">v0.2</span><span class="tt"><b>Measured from photos</b><small>South, east and west sides from the pixel grid, the shed dormer from the aerial view, two evening scenes with trees and grass.</small></span></li>
+        <li class="now"><span class="yr">v0.3</span><span class="tt"><b>Haus Jetenburg</b><small>New name, a dusk scene from the northeast and a handover file for other language models. Since then public under CC BY 4.0.</small></span></li>
+      </ol>
+    </div>
+    <p class="go-retro"><a href="https://github.com/d3m0naz/haus-jetenburg" rel="noopener">github ↗</a><span>d3m0naz/haus-jetenburg</span></p>
+    <p class="fineprint">Scripts, Blender files, renders and documentation are under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, attribution: “Haus Jetenburg” by d3m0naz. Plan, photos and aerial view are not included and not licensed. As everywhere here: largely written by an AI, checked by a human.</p>
+  </section>
+
+</main>
+
+<footer class="tmux">
+  <div class="wrap">
+    <nav class="l" aria-label="Pages"><span class="sess">[oliverheld.com]</span><a href="../">0:index</a><a href="../ueber-mich.html">1:about-me</a><a href="../docs.html">2:docs</a><a href="../projekte.html" aria-current="true">3:projects*</a><a href="../musik.html">4:music</a><a href="../visuell.html">5:visuals</a><a href="../impressum.html">6:imprint</a><a href="../datenschutz.html">7:privacy</a></nav>
+    <div class="r"><span>cookies:<b>0</b></span><span>tracker:<b>0</b></span><span>3rd-party:<b>0</b></span><span class="ai"><b>88%</b> ai (incl. slop)</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
