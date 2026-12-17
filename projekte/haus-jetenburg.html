@@ -53,6 +53,23 @@
     </figure>
   </section>
 
+  <section id="modell" aria-labelledby="h-modell">
+    <div class="sh"><h2 id="h-modell"><span class="ps">$</span> view <span class="arg">jetenburg.glb</span></h2><span class="count">3d · webgl</span></div>
+    <p class="intro">The model itself, exported from Blender as glTF: the same shell as in the renders, with textures for brick, roof tiles and slate. It only loads after a click, and the viewer (three.js) and the model both come from this server.</p>
+    <figure class="term pic m3d">
+      <div class="term-bar"><a class="up" href="#" title="back to top" aria-label="Back to top"></a><i aria-hidden="true"></i><i aria-hidden="true"></i><span aria-hidden="true">three.js · jetenburg.glb</span></div>
+      <div class="stage" data-model="../assets/models/jetenburg.glb" data-label="3D model of Haus Jetenburg, rotatable" data-loading="loading model …" data-error="could not load the model. try again?" data-nogl="your browser has no WebGL, sorry.">
+        <img src="../assets/thumbs/jetenburg/cam-perspektive-no.jpg" alt="" width="640" height="400" loading="lazy">
+        <button type="button" class="m3d-go">▶ load 3d model<span>1.3 MB model + 0.6 MB viewer</span></button>
+        <p class="m3d-msg" role="status" aria-live="polite"></p>
+      </div>
+      <figcaption>
+        <p class="hint">drag: rotate · wheel/pinch: zoom · right-drag/two fingers: pan</p>
+        <p class="go-retro"><a href="../assets/models/jetenburg.glb" download>jetenburg.glb ↓</a><a href="https://github.com/d3m0naz/haus-jetenburg/blob/main/web/jetenburg.glb" rel="noopener">github ↗</a><span>glTF 2.0 · 1.3 MB · CC BY 4.0</span></p>
+      </figcaption>
+    </figure>
+  </section>
+
   <section id="inhalt" aria-labelledby="h-inhalt">
     <div class="sh"><h2 id="h-inhalt"><span class="ps">#</span> tree <span class="arg">haus-jetenburg/</span></h2><span class="count">v0.3</span></div>
     <p class="intro">The model covers the outer shell only, without interior walls. Everything comes from the script: geometry with bmesh, window and door openings as exact boolean cuts, procedural brick with dark grey joints, a physical sky and Cycles.</p>
