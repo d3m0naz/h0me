@@ -1,0 +1,14 @@
+{
+  "name": "oh-viewer3d",
+  "private": true,
+  "description": "3D-Viewer für Projekt-Unterseiten, gebündelt nach site/assets/vendor/",
+  "scripts": {
+    "build": "esbuild viewer.js --bundle --minify --format=iife --target=es2020 --legal-comments=inline --outfile=../../site/assets/vendor/three-viewer.min.js && cp node_modules/three/LICENSE ../../site/assets/vendor/three.LICENSE.txt"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -82,6 +82,11 @@ Der Datenfluss, der aus mehreren Dateien besteht:
   Menü/Fuß „projects“ mit `aria-current="true"`). Die Karte verlinkt dann auf die Unterseite („details →“), der
   GitHub-Link steht nur dort. Renderings als `ul.repos.renders` mit Vorschau in `assets/thumbs/<projekt>/`
   (640 px, EXIF weg), Link aufs Original-PNG im Repo (`raw.githubusercontent.com`).
+- 3D-Modelle: `.glb` als Kopie in `site/assets/models/` (nie vom Repo laden), Block `figure.term.pic.m3d` mit
+  `.stage[data-model]`, Standbild und Knopf. `site.js` lädt erst beim Klick `assets/vendor/three-viewer.min.js`
+  (three.js, MIT, Lizenz daneben). Quelle `tools/viewer3d/viewer.js`, bauen mit `cd tools/viewer3d && npm install && npm run build`
+  (`node_modules/` ist ignoriert). Neue `.glb` vorher prüfen: keine externen `uri`, keine Metadaten. Lokal testen
+  nur über `python3 -m http.server` in `site/` (fetch geht nicht über `file://`).
 - `musik.html`: Playlists mit mehr als 10 Titeln zeigen nur die ersten 10 (`p.cmd` „head -n 10“ + `<ol>`),
   der Rest steckt in `<details>` („tail -n +11“, `ol.rest` zählt ab 11). Top-200-Titel mit Anker `id="tNN"`
   (NN = Platz), auf die `a.rk`-Links aus Commodore/Audiophil zeigen: beim Umsortieren Anker, Link, Text
