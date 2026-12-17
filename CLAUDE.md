@@ -78,6 +78,10 @@ Der Datenfluss, der aus mehreren Dateien besteht:
 - Mobil (≤ 600 px): `.pipe .nw` darf umbrechen (Pipeline-Zeile unter der Hero), sonst scrollt die Seite seitlich.
 - Wording: „Incidents“ statt „Probleme“ (Startseite, Docs).
 - `projekte.html`: Repo-Karten, Thumbnails lokal in `assets/thumbs/`.
+  Projekt-Unterseiten liegen in `projekte/` bzw. `de/projekte/` (z. B. `haus-jetenburg.html`, Pfade `../` bzw. `../../`,
+  Menü/Fuß „projects“ mit `aria-current="true"`). Die Karte verlinkt dann auf die Unterseite („details →“), der
+  GitHub-Link steht nur dort. Renderings als `ul.repos.renders` mit Vorschau in `assets/thumbs/<projekt>/`
+  (640 px, EXIF weg), Link aufs Original-PNG im Repo (`raw.githubusercontent.com`).
 - `musik.html`: Playlists mit mehr als 10 Titeln zeigen nur die ersten 10 (`p.cmd` „head -n 10“ + `<ol>`),
   der Rest steckt in `<details>` („tail -n +11“, `ol.rest` zählt ab 11). Top-200-Titel mit Anker `id="tNN"`
   (NN = Platz), auf die `a.rk`-Links aus Commodore/Audiophil zeigen: beim Umsortieren Anker, Link, Text
