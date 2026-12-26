@@ -9,6 +9,7 @@
 :root {
   color-scheme: dark;
   --bg: #121315;
+  --bg-2: #191b1d;
   --bg-raised: #202225;
   --text: #f3f3f1;
   --text-2: #bec0c3;
@@ -16,6 +17,7 @@
   --line: #343638;
   --line-strong: #737577;
   --active: #fff;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --margin: clamp(22px, 6vw, 112px);
   --gap: clamp(24px, 3.2vw, 48px);
   --section: clamp(48px, 7.5vw, 112px);
@@ -32,8 +34,8 @@ body {
   font: 400 clamp(1.0625rem, 1rem + .2vw, 1.1875rem)/1.6 Inter, "Helvetica Neue", "IBM Plex Sans", Arial, system-ui, sans-serif;
 }
 
-h1, h2, h3, p, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
-ul { list-style: none; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 
 h1, h2, h3 { text-wrap: balance; }
@@ -41,6 +43,8 @@ h1 { font-size: clamp(2.375rem, 1.2rem + 3.7vw, 4rem); font-weight: 400; line-he
 h2 { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); font-weight: 400; line-height: 1.2; letter-spacing: -.02em; }
 h3 { font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
 p { max-width: 62ch; text-wrap: pretty; }
+
+code, pre { font-family: var(--mono); font-size: .875em; }
 
 img { display: block; width: 100%; height: auto; }
 

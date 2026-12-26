@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haus Jetenburg · oliverheld.com</title>
+<meta name="description" content="Ein 3D-Modell eines Klinkerhauses mit Satteldach. Die Außenhülle erzeugt vollständig ein Python-Skript in Blender. Kein Punkt ist von Hand gesetzt.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<script src="../../assets/js/model.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html" aria-label="oliverheld.com, Startseite">oliverheld<span>.com</span></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="../projekte.html" aria-current="true">Projekte</a></li>
+        <li><a href="../docs.html">Anleitungen</a></li>
+        <li><a href="../musik.html">Musik</a></li>
+        <li><a href="../visuell.html">Bilder</a></li>
+        <li><a href="../ueber-mich.html">Über mich</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Sprache">
+      <a href="../../de/projekte/haus-jetenburg.html" lang="de" hreflang="de" aria-label="DE, Deutsch" aria-current="true">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../projekte/haus-jetenburg.html" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="project-head">
+    <p class="meta">3D-Modellierung / Architektur</p>
+    <h1>Haus Jetenburg</h1>
+    <p class="lead">Ein 3D-Modell eines Klinkerhauses mit Satteldach. Die Außenhülle erzeugt vollständig ein Python-Skript in Blender. Kein Punkt ist von Hand gesetzt.</p>
+    <p><a class="link" href="https://github.com/d3m0naz/haus-jetenburg" rel="noopener">Quellcode auf GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></p>
+    <p class="meta">Version 0.3 · Python, Blender 5 · CC BY 4.0</p>
+  </div>
+
+  <figure class="wide-figure">
+    <img src="../../../assets/thumbs/jetenburg/abend-no-1280.jpg" alt="Computergrafik eines Klinkerhauses im Abendlicht, vorne Gras, dahinter Bäume." width="1280" height="800" fetchpriority="high">
+    <figcaption>Rendering. Abend von Nordosten, die Sonne knapp über dem Horizont.</figcaption>
+  </figure>
+
+  <section class="block" aria-labelledby="vermessung">
+    <h2 id="vermessung">Vermessung aus Fotos</h2>
+    <div class="block-body">
+      <p>Der Plan zeigt nur Grundrisse und einen Schnitt, keine Ansichten. Lage, Höhe und Art der Öffnungen auf Süd-, Ost- und Westseite sind deshalb aus den Fassadenfotos vermessen, mit dem Mauerwerk selbst als Zollstock: eine Schicht ist 0,077&nbsp;m, ein Kopf 0,125&nbsp;m, ein Läufer 0,25&nbsp;m.</p>
+      <ol class="steps">
+        <li>
+          <h3>Schichtmaß</h3>
+          <p>In mehreren senkrechten Bildstreifen findet die Autokorrelation des Helligkeitsprofils den Abstand der Lagerfugen: Pixel pro Schicht.</p>
+        </li>
+        <li>
+          <h3>Fluchtpunkt</h3>
+          <p>Bei einer ebenen Wand wächst das Schichtmaß linear mit der Bildspalte. Die Nullstelle der Ausgleichsgeraden ist der waagerechte Fluchtpunkt.</p>
+        </li>
+        <li>
+          <h3>Längen</h3>
+          <p>Entlang der Wand gilt u = a + g / (x − x<sub>v</sub>). Zwei im Grundriss bemaßte Kanten legen die Konstanten fest. Kontrolle: Das Kopfraster von 0,125&nbsp;m muss sich an der Wand wiederfinden.</p>
+        </li>
+        <li>
+          <h3>Höhen</h3>
+          <p>In Schichten gezählt, mit dem örtlich gemessenen Schichtmaß, ab einer sicheren Kante wie der Sockeloberkante ±0,00. Kontrolle: Der Wandkopf muss an der Dachunterseite des Modells herauskommen.</p>
+        </li>
+        <li>
+          <h3>Giebel</h3>
+          <p>Die Südseite ist fast frontal fotografiert. Dort bildet eine volle Homographie aus beiden Fluchtpunkten die Fassade aufs Bild ab, geeicht über das Schichtmaß.</p>
+        </li>
+      </ol>
+      <p>Genauigkeit: nahe Öffnungen auf wenige Zentimeter, Höhen etwa ±0,15 m. Liegt ein Foto innerhalb dieser Grenze auf dem Plan, bleiben die Plan-Achsen, und das Foto liefert Höhe, Art und Detail. Die Schleppgaube steht weder im Plan noch auf den Fotos; sie stammt aus einem Luftbild.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="modell">
+    <h2 id="modell">3D-Modell</h2>
+    <div class="block-body">
+      <p>Das Modell ist eine glTF-Datei mit Texturen für Klinker, Dachziegel und Schiefer. Es wird erst nach einem Klick geladen. Anzeigeprogramm und Modell liegen auf diesem Server.</p>
+      <figure>
+        <div class="stage" data-model="../../../assets/models/jetenburg.glb" data-lib="../../../assets/vendor/three-viewer.min.js" data-label="3D-Modell von Haus Jetenburg, drehbar" data-loading="Modell wird geladen …" data-error="Das Modell konnte nicht geladen werden. Bitte erneut versuchen." data-nogl="Dieser Browser unterstützt kein WebGL.">
+          <img src="../../../assets/thumbs/jetenburg/cam-perspektive-no.jpg" alt="" width="640" height="400" loading="lazy">
+          <button type="button" hidden>3D-Modell laden<span>1,3 MB Modell, 0,6 MB Anzeigeprogramm</span></button>
+          <p role="status"></p>
+        </div>
+        <figcaption>Ziehen dreht das Modell, Mausrad oder zwei Finger ändern die Größe. Mit der rechten Maustaste oder zwei Fingern lässt es sich verschieben.</figcaption>
+      </figure>
+      <p><a class="link" href="../../../assets/models/jetenburg.glb" download>Modell herunterladen (glTF, 1,3 MB) <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="block-wide" aria-labelledby="renders">
+    <h2 id="renders">Renderings</h2>
+    <p>Jede Kamera hat einen eigenen Sonnenstand, damit die gezeigte Fassade im Licht liegt. Die Links führen zu den Originaldateien auf GitHub.</p>
+    <ul class="gallery">
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/abend-no.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>Abend, Nordost</h3>
+        <p>Augenhöhe, Sonne aus WNW bei 4°, warmes Licht auf dem Nordgiebel. Das Titelbild im Repo.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_NO.png" rel="noopener" aria-label="Original: Abend, Nordost">Original</a>, 1920 × 1200 px, PNG, 3,2 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/abend-sw.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>Abend, Südwest</h3>
+        <p>Sonne 258° / 3,5°, Streiflicht auf West- und Südseite, lange Baumschatten.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Abend_SW.png" rel="noopener" aria-label="Original: Abend, Südwest">Original</a>, 1920 × 1200 px, PNG, 3,4 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/daemmerung-no.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>Dämmerung, Nordost</h3>
+        <p>Sonne 5° unter dem Horizont. Wandlaterne, erleuchtete Fenster und drei Leuchten außerhalb des Bildes.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Daemmerung_NO.png" rel="noopener" aria-label="Original: Dämmerung, Nordost">Original</a>, 1920 × 1200 px, PNG, 2,8 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/cam-totale-nord.jpg" alt="" width="640" height="360" loading="lazy">
+        <h3>Totale Nord</h3>
+        <p>Nordgiebel mit Hauseingang, schräg. Sonne 65° / 14°.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Totale_Nord.png" rel="noopener" aria-label="Original: Totale Nord">Original</a>, 1920 × 1080 px, PNG, 2,5 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/cam-nord.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>Nord frontal</h3>
+        <p>Der Nordgiebel frontal: Putzband, Faschen, Bogenfenster. Sonne 60° / 16°.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Nord.png" rel="noopener" aria-label="Original: Nord frontal">Original</a>, 1600 × 1000 px, PNG, 1,9 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/cam-perspektive-no.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>Perspektive Nordost</h3>
+        <p>Nordgiebel und Traufseite Ost von oben. Sonne 50° / 22°.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Perspektive_NO.png" rel="noopener" aria-label="Original: Perspektive Nordost">Original</a>, 1600 × 1000 px, PNG, 2,2 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/cam-ost.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>Ost frontal</h3>
+        <p>Traufseite Ost mit Grenadierstürzen und zugemauerten Öffnungen. Sonne 105° / 28°.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Ost.png" rel="noopener" aria-label="Original: Ost frontal">Original</a>, 1600 × 1000 px, PNG, 1,8 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/cam-totale-sued.jpg" alt="" width="640" height="360" loading="lazy">
+        <h3>Totale Süd</h3>
+        <p>Südgiebel schräg, die Schleppgaube auf dem Westdach im Blick. Sonne 230° / 32°.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Totale_Sued.png" rel="noopener" aria-label="Original: Totale Süd">Original</a>, 1920 × 1080 px, PNG, 2,5 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/cam-sued.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>Süd frontal</h3>
+        <p>Der Südgiebel frontal, per Homographie aus dem Foto vermessen. Sonne 200° / 40°.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Sued.png" rel="noopener" aria-label="Original: Süd frontal">Original</a>, 1600 × 1000 px, PNG, 1,8 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/cam-perspektive-sw.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>Perspektive Südwest</h3>
+        <p>Südgiebel und Westseite von oben, mit Schleppgaube. Sonne 230° / 32°.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_Perspektive_SW.png" rel="noopener" aria-label="Original: Perspektive Südwest">Original</a>, 1600 × 1000 px, PNG, 2,2 MB</p>
+      </li>
+      <li>
+        <img src="../../../assets/thumbs/jetenburg/cam-west.jpg" alt="" width="640" height="400" loading="lazy">
+        <h3>West frontal</h3>
+        <p>Traufseite West mit der schieferbekleideten Schleppgaube. Sonne 255° / 26°.</p>
+        <p class="meta"><a href="https://raw.githubusercontent.com/d3m0naz/haus-jetenburg/main/renders/Cam_West.png" rel="noopener" aria-label="Original: West frontal">Original</a>, 1600 × 1000 px, PNG, 1,8 MB</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="inhalt">
+    <h2 id="inhalt">Aufbau</h2>
+    <div class="block-body">
+      <p>Modelliert ist nur die Außenhülle, ohne Innenwände. Alles kommt aus dem Skript: Geometrie mit bmesh, Fenster- und Türöffnungen als exakte Boolesche Schnitte, prozeduraler Klinker mit dunkelgrauen Fugen, physikalischer Himmel und Cycles.</p>
+<pre tabindex="0">haus-jetenburg/
+├── build_house.py      <i># das ganze Modell: Wände, Öffnungen, Dach, Licht, Kameras</i>
+├── render_abend_sw.py  <i># Abend- und Dämmerungsszenen auf dem Modell</i>
+├── jetenburg.blend     <i># vom Skript erzeugt, nie von Hand bearbeitet</i>
+├── jetenburg_*.blend   <i># die gespeicherten Abend- und Dämmerungsszenen, je ~28 MB</i>
+├── renders/            <i># 11 Cycles-Renderings, siehe unten</i>
+├── HANDOVER.md         <i># Übergabe an das nächste Sprachmodell</i>
+└── contrib/            <i># Plan und Fassadenfotos: nur lokal, nicht im Repo</i></pre>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="bauen">
+    <h2 id="bauen">Modell erzeugen</h2>
+    <div class="block-body">
+      <p>Blender 5, ohne Fenster. Die .blend-Dateien sind Ausgabe: Änderungen gehören ins Skript, danach werden die Abendszenen neu gerendert.</p>
+<pre tabindex="0">blender -b -P build_house.py -- --render
+<i># alle acht Ansichten, gut zwei Minuten auf Apple Silicon</i>
+blender -b -P build_house.py -- --west=plan
+<i># Westseite aus dem Grundriss statt aus dem Foto</i>
+blender -b -P build_house.py -- --schleppgaube=flach
+<i># Schleppgaube: schlank (Standard), flach oder nein</i>
+blender -b jetenburg.blend -P render_abend_sw.py -- --render --view=no
+<i># Abend von Nordosten, etwa 13 Minuten</i>
+blender -b jetenburg.blend -P render_abend_sw.py -- --render --view=no --zeit=daemmerung
+<i># dasselbe in der Dämmerung</i></pre>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="versionen">
+    <h2 id="versionen">Versionen</h2>
+    <div class="block-body">
+      <dl>
+        <div><dt>v0.1</dt><dd>Erstes Modell. Der Nordgiebel aus dem entzerrten Foto: vier Öffnungen im Erdgeschoss, darüber Bogenfenster mit Putzfaschen, Laterne an der Tür.</dd></div>
+        <div><dt>v0.2</dt><dd>Aus Fotos vermessen. Süd-, Ost- und Westseite aus dem Pixelraster, die Schleppgaube aus dem Luftbild, zwei Abendszenen mit Bäumen und Gras.</dd></div>
+        <div><dt>v0.3</dt><dd>Haus Jetenburg. Neuer Name, eine Dämmerungsszene von Nordosten und eine Übergabedatei für andere Sprachmodelle. Seitdem öffentlich unter CC BY 4.0.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="lizenz">
+    <h2 id="lizenz">Lizenz</h2>
+    <div class="block-body">
+      <p>Skripte, Blender-Dateien, Renderings und Doku stehen unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>, Namensnennung: „Haus Jetenburg“ von d3m0naz. Plan, Fotos und Luftbild sind nicht enthalten und nicht lizenziert. Größtenteils von einer KI geschrieben und von einem Menschen geprüft.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="mark">oliverheld.com</p>
+    <p class="ai">Texte und Software entstehen mit KI-Unterstützung und werden von einem Menschen geprüft.</p>
+    <nav aria-label="Rechtliches">
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
