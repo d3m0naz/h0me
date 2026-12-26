@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAS: SATA-Controller-Ausfall · oliverheld.com</title>
+<meta name="description" content="NAS: SATA-Controller-Ausfall">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/doku.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html" aria-label="oliverheld.com, Startseite">oliverheld<span>.com</span></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="../projekte.html">Projekte</a></li>
+        <li><a href="../docs.html" aria-current="true">Anleitungen</a></li>
+        <li><a href="../musik.html">Musik</a></li>
+        <li><a href="../visuell.html">Bilder</a></li>
+        <li><a href="../ueber-mich.html">Über mich</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Sprache">
+      <a href="../../de/doku/nas-sata-controller-ausfall.html" lang="de" hreflang="de" aria-label="DE, Deutsch" aria-current="true">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../doku/nas-sata-controller-ausfall.html" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doku">
+<main id="main">
+
+<header>
+  <p class="kicker">Fallbeschreibung · Homelab</p>
+  <h1>Zwei Laufwerke weg, ein Container verschwunden: der SATA-Controller war schuld</h1>
+  <p class="lead">Auf einem selbstgebauten NAS mit openmediavault fielen nachts zwei Laufwerke gleichzeitig aus. Der Auslöser war weder eine Festplatte noch Docker, sondern der zusätzliche SATA-Controller auf dem Mainboard.</p>
+</header>
+
+<h2>Ausgangslage</h2>
+<p>Das NAS basiert auf einem Mini-ITX-Board mit Intel Pentium Silver J5005 und läuft mit openmediavault (Debian). Das Board hat vier SATA-Ports: zwei kommen direkt vom Intel-SoC, zwei von einem zusätzlich verlöteten ASMedia-Chip <strong>ASM1061</strong>.</p>
+
+<div class="table" tabindex="0"><table>
+  <thead><tr><th>Port</th><th>Controller</th><th>Laufwerk</th><th>Dateisystem</th><th>Aufgabe</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Intel</td><td>HDD 12 TB</td><td>Btrfs</td><td>NFS-Freigaben, Medien</td></tr>
+    <tr><td>2</td><td>Intel</td><td>SSD 250 GB</td><td>ext4</td><td>System</td></tr>
+    <tr><td>3</td><td>ASMedia</td><td>HDD 20 TB</td><td>Btrfs</td><td>Backups</td></tr>
+    <tr><td>4</td><td>ASMedia</td><td>SSD 250 GB</td><td>ext4</td><td>Docker, Compose-Dateien</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Symptome</h2>
+<ul>
+  <li>Die Backup-HDD war in der Oberfläche nicht mehr eingehängt.</li>
+  <li>Ein Docker-Container (Medienserver, Beta-Version) war verschwunden.</li>
+  <li>Der Wechsel in das Compose-Verzeichnis scheiterte mit „Verzeichnis nicht gefunden“.</li>
+</ul>
+<p>Ein Neustart und ein Update des Containers brachten alles wieder zum Laufen. Der erste Eindruck war deshalb: Die Backup-Platte hat gesponnen, und der Container hatte ein unabhängiges Problem.</p>
+
+<h2>Analyse</h2>
+<p>Erst das Kernel-Log vom vorherigen Boot zeigte das ganze Bild:</p>
+<pre tabindex="0"><code>journalctl -k -b -1 | grep -iE "ata[0-9]|reset|offline|I/O error|EXT4-fs|XFS|BTRFS"</code></pre>
+
+<h3>Zeitlicher Ablauf (gekürzt)</h3>
+<pre tabindex="0"><code>03:32:23  ata3: SError: { PHYRdyChg CommWake }
+03:32:23  ata3: hard resetting link
+03:32:45  ata4: SError: { RecovComm PHYRdyChg CommWake }
+03:32:45  ata4: hard resetting link
+03:33:34  ata3: limiting SATA link speed to 3.0 Gbps
+03:33:45  ata4: SATA link up 1.5 Gbps
+03:34:49  ata3: reset failed, giving up
+03:34:49  ata3.00: disable device
+03:34:49  BTRFS info (device sdc state EA): forced readonly
+03:34:50  ata4: reset failed, giving up
+03:34:50  ata4.00: disable device
+03:34:50  EXT4-fs error (device sdd1): Detected aborted journal
+03:34:50  EXT4-fs (sdd1): This should not happen!! Data will be lost</code></pre>
+
+<p>Daraus ergaben sich drei Erkenntnisse:</p>
+<ol>
+  <li><strong>Es waren zwei Laufwerke betroffen, nicht eines.</strong> Die Docker-SSD fiel 22 Sekunden nach der Backup-HDD ebenfalls aus. Sie war nur nicht aufgefallen, weil OMV sie weiter anzeigte.</li>
+  <li><strong>Beide hängen am selben Controller.</strong> Beim Boot meldet der Kernel für <code>ata1</code>/<code>ata2</code> eine andere Adresse und einen anderen IRQ als für <code>ata3</code>/<code>ata4</code>. <code>lspci</code> bestätigt: Der zweite Controller ist ein ASMedia ASM1061.</li>
+  <li><strong>Ein Festplattendefekt ist sehr unwahrscheinlich.</strong> Eine HDD und eine SSD fallen fast gleichzeitig aus, während die Laufwerke am Intel-Controller weiterlaufen. Das spricht klar gegen die Laufwerke.</li>
+</ol>
+
+<div class="callout">
+  <p>Der Container war nur ein Folgeschaden. Compose-Dateien und Docker-Daten lagen auf der SSD an Port 4. Als sie wegfiel, fand Docker den Container nicht mehr. Das Update war für die Lösung nicht nötig.</p>
+</div>
+
+<h2>Auswirkungen auf die Dateisysteme</h2>
+<div class="table" tabindex="0"><table>
+  <thead><tr><th>Laufwerk</th><th>Verhalten beim Ausfall</th><th>Zustand danach</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Backup-HDD (Btrfs)</td>
+      <td>Transaktion abgebrochen, Dateisystem auf „nur lesen“ gesetzt</td>
+      <td class="good">Scrub: keine Fehler</td>
+    </tr>
+    <tr>
+      <td>Docker-SSD (ext4)</td>
+      <td>Journal abgebrochen, Schreibfehler bei Postgres, Valkey und einer VM</td>
+      <td>Journal beim Boot wiederhergestellt, 10 verwaiste Inodes entfernt (fast alle 0 Byte), Status <code>clean</code></td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Btrfs hat den Ausfall dank Copy-on-Write sauber überstanden. ext4 hat ebenfalls überlebt, meldete aber ausdrücklich möglichen Datenverlust. Ein Dateisystem-Check findet nur Strukturfehler. Ob Datenbanken oder VM-Images inhaltlich beschädigt sind, muss man getrennt prüfen.</p>
+
+<h3>Stolperfalle: zurückgesetzte Fehlerzähler</h3>
+<p><code>btrfs device stats</code> zeigte nach dem Vorfall nur Nullen, obwohl das Log zehn Schreibfehler enthielt. Der Grund: Ein Monitoring-Job setzt die Zähler täglich zurück. Aussagekräftig war nur der Scrub. Er prüft übrigens nur belegte Daten. Bei 65 GiB Belegung dauerte er keine fünf Minuten, obwohl die Platte 20 TB groß ist.</p>
+
+<h2>Ursachensuche: Energiesparen?</h2>
+<p>Beim ASM1061 gelten zwei Energiesparfunktionen als typische Auslöser: SATA Link Power Management und PCIe ASPM. Die Prüfung ergab:</p>
+<pre tabindex="0"><code>lspci -vv -s 03:00.0 | grep -i aspm
+    LnkCap: Port #1, Speed 5GT/s, Width x1, ASPM not supported
+    LnkCtl: ASPM Disabled</code></pre>
+<p>Der Chip unterstützt ASPM gar nicht. Diese Ursache scheidet also aus, und der Kernel-Parameter <code>pcie_aspm=off</code> bringt hier nichts. Übrig bleibt das SATA-Energiesparen. Es lässt sich dauerhaft abschalten:</p>
+<pre tabindex="0"><code># /etc/default/grub
+GRUB_CMDLINE_LINUX_DEFAULT="quiet ahci.mobile_lpm_policy=1"
+
+update-grub &amp;&amp; reboot
+
+# Kontrolle: alle Ports sollten max_performance zeigen
+cat /sys/class/scsi_host/host*/link_power_management_policy</code></pre>
+<p>Hilft das nicht, liegt es am Controller selbst oder an der Stromversorgung.</p>
+
+<h2>Maßnahmen</h2>
+<ol>
+  <li><strong>SATA-Energiesparen abschalten</strong> (siehe oben).</li>
+  <li><strong>Laufwerke nach Wichtigkeit verteilen.</strong> Die Docker-SSD tauscht mit der Medien-HDD den Platz. Damit hängen System und Docker am stabilen Intel-Controller. Am ASMedia-Controller bleiben nur die beiden Btrfs-HDDs, die einen Ausfall ohne Schaden überstehen.
+    <div class="table" tabindex="0"><table>
+      <thead><tr><th>Controller</th><th>vorher</th><th>nachher</th></tr></thead>
+      <tbody>
+        <tr><td>Intel</td><td>Medien-HDD, System-SSD</td><td>System-SSD, <span class="good">Docker-SSD</span></td></tr>
+        <tr><td>ASMedia</td><td>Backup-HDD, <span class="bad">Docker-SSD</span></td><td>Backup-HDD, Medien-HDD</td></tr>
+      </tbody>
+    </table></div>
+    Weil OMV alle Laufwerke über die UUID einhängt, ist nach dem Umstecken keine Anpassung nötig.
+  </li>
+  <li><strong>Langfristig: Controller ersetzen.</strong> Eine PCIe-Karte mit ASM1166 im freien x1-Slot ersetzt die Onboard-Ports 3 und 4. Der Slot ist nur PCIe 2.0 x1 (ca. 400 MB/s für alle Laufwerke zusammen). Für HDDs im normalen Betrieb reicht das.</li>
+  <li><strong>Optional:</strong> <code>tune2fs -e remount-ro</code> auf der Docker-SSD. Dann schaltet ext4 bei Fehlern auf „nur lesen“, statt weiterzuschreiben.</li>
+</ol>
+
+<h3>Worauf man bei der Ersatzkarte achten sollte</h3>
+<ul>
+  <li><strong>Den Chip prüfen, nicht nur den Titel.</strong> Gesponserte Suchergebnisse für „ASM1166“ zeigen oft Karten mit anderen Chips. Finger weg von ASM1061 mit 4 Ports und von Karten mit Port-Multiplier (JMB575). Fällt dort ein Laufwerk aus, sind alle weg.</li>
+  <li><strong>Steckerform und Slot vergleichen.</strong> Viele ASM1166-Karten haben einen x4-Stecker. Der passt in einen Slot, der physisch x16 und elektrisch x1 ist, wie hier. Bei einem geschlossenen x1-Slot passt er nicht. Nach dem Einbau zeigt <code>lspci -vv</code> bei <code>LnkSta</code> dann <code>Speed 5GT/s, Width x1</code>. Das ist in diesem Slot das Maximum.</li>
+  <li><strong>Slotblech:</strong> In Mini-ITX-Gehäusen braucht man meist ein Low-Profile-Blech.</li>
+</ul>
+
+<h3>Firmware-Update der ASM1166: nur wenn nötig</h3>
+<p>Für ASM1166-Karten wird oft ein Firmware-Update empfohlen. Es betrifft aber vor allem zwei Punkte:</p>
+<ul>
+  <li><strong>Stromsparen:</strong> Mit alter Firmware kann die Karte verhindern, dass die CPU tiefe Package-C-States (C6/C7) erreicht.</li>
+  <li><strong>Kompatibilität</strong> mit bestimmten Chipsätzen, etwa Intel 600er.</li>
+</ul>
+<p>Für die Stabilität ist das Update in der Regel nicht nötig. Ein fehlgeschlagenes Flashen kann die Karte dagegen unbrauchbar machen. Deshalb gilt hier: erst einbauen und beobachten.</p>
+<pre tabindex="0"><code>apt install powertop
+powertop    # Reiter "Idle stats": werden C6/C7 erreicht?</code></pre>
+<p>Werden die tiefen C-States erreicht und erscheinen keine SATA-Fehler im Log, bleibt die Firmware, wie sie ist.</p>
+<p>Falls doch geflasht werden muss:</p>
+<ol>
+  <li><strong>Unter Linux gibt es kein verlässliches Flash-Tool.</strong> Nicht einmal die Firmware-Version lässt sich zuverlässig auslesen. Der übliche Weg ist ein bootfähiger Stick mit FreeDOS oder Windows.</li>
+  <li>Firmware und Tool sammelt die Community im <a href="https://winraid.level1techs.com/t/latest-firmware-for-asm1064-1166-sata-controllers/98543">WinRAID-Thread zu ASM1064/1166</a>. Häufig genannt wird die Version <code>221118-0000-00</code>. Für manche Unterversionen (<code>-003E-00</code>, <code>-0048-00</code>) gibt es Berichte über Probleme beim Stromsparen auf einigen Boards (<a href="https://forums.unraid.net/topic/148173-asm1166-brakes-aspm/">Unraid-Forum</a>).</li>
+  <li>Das Tool von SilverStone für deren ECS06-Karte erkennt Karten anderer Hersteller laut Forenberichten teilweise nicht.</li>
+  <li>Während des Updates keine Laufwerke an die Karte hängen und den Vorgang nicht unterbrechen. Maßgeblich ist die Readme des Downloads.</li>
+  <li>Inoffizielle Firmware-Patches aus dem Netz sind meist nur auf einzelnen Karten getestet. Man sollte sie meiden.</li>
+</ol>
+
+<h2>Was ich daraus mitnehme</h2>
+<ul>
+  <li><strong>Erst das Kernel-Log lesen, dann Schlüsse ziehen.</strong> Der offensichtliche Fehler war nur ein Teil des Problems.</li>
+  <li><strong>Wenn mehrere Laufwerke gleichzeitig ausfallen,</strong> liegt die Ursache fast immer bei dem, was sie gemeinsam haben: Controller, Stromkabel oder Netzteil.</li>
+  <li><strong>Zusatz-Controller auf günstigen Boards sind die Schwachstelle.</strong> Kritische Daten gehören an den Chipsatz-Controller.</li>
+  <li><strong>Copy-on-Write-Dateisysteme</strong> wie Btrfs überstehen harte Ausfälle deutlich gelassener als ext4.</li>
+  <li><strong>Fehlerzähler können lügen,</strong> wenn sie automatisch zurückgesetzt werden. Ein Scrub ist der verlässlichere Test.</li>
+</ul>
+
+<footer>
+  Hostnamen, Benutzernamen, Laufwerks-Labels, UUIDs und Seriennummern sind in dieser Beschreibung entfernt oder verallgemeinert.
+</footer>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="mark">oliverheld.com</p>
+    <p class="ai">Texte und Software entstehen mit KI-Unterstützung und werden von einem Menschen geprüft.</p>
+    <nav aria-label="Rechtliches">
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

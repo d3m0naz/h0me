@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitungen · oliverheld.com</title>
+<meta name="description" content="Fallberichte und Anleitungen aus einem privaten Heimnetz. Die Fälle sind echt. Die Texte hat größtenteils eine KI geschrieben und ein Mensch geprüft.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="oliverheld.com, Startseite">oliverheld<span>.com</span></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="docs.html" aria-current="page">Anleitungen</a></li>
+        <li><a href="musik.html">Musik</a></li>
+        <li><a href="visuell.html">Bilder</a></li>
+        <li><a href="ueber-mich.html">Über mich</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Sprache">
+      <a href="../de/docs.html" lang="de" hreflang="de" aria-label="DE, Deutsch" aria-current="true">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="../docs.html" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <h1 class="page-title">Anleitungen</h1>
+  <p class="page-lead">Fallberichte und Anleitungen aus einem privaten Heimnetz. Die Fälle sind echt. Die Texte hat größtenteils eine KI geschrieben und ein Mensch geprüft.</p>
+
+  <section class="more" aria-labelledby="g0">
+    <div class="section-head"><h2 id="g0">Fallberichte</h2></div>
+    <ul class="rows">
+      <li><a href="doku/nas-sata-controller-ausfall.html">
+        <div>
+          <h3>Zwei Laufwerke fallen binnen 22 Sekunden aus</h3>
+          <p class="meta">Netzwerkspeicher · <time datetime="2026-11-26">26. November 2026</time> · Umgesetzt</p>
+        </div>
+        <p>Eine Backup-Festplatte war nicht mehr eingebunden, die Docker-Container waren verschwunden. Das Systemprotokoll führte zur Ursache: Beide Laufwerke hingen am selben Zusatz-Controller der Hauptplatine.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/nas-hdd-ueberhitzung-fallbericht.html">
+        <div>
+          <h3>Festplatte bei 68 °C</h3>
+          <p class="meta">Netzwerkspeicher · <time datetime="2026-11-21">21. November 2026</time> · Umgesetzt</p>
+        </div>
+        <p>Ein stehender Gehäuselüfter hielt eine Festplatte 44 Stunden lang bei 62 bis 68 °C. Der Lesefehler danach war kein Schaden an der Platte, sondern ein kurzer Verbindungsabbruch.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="more" aria-labelledby="g1">
+    <div class="section-head"><h2 id="g1">Anleitungen</h2></div>
+    <ul class="rows">
+      <li><a href="doku/luefter-ueberwachung.html">
+        <div>
+          <h3>Gehäuselüfter überwachen</h3>
+          <p class="meta">Netzwerkspeicher · <time datetime="2026-11-21">21. November 2026</time> · Umgesetzt</p>
+        </div>
+        <p>Ein Skript prüft jede Minute die Drehzahl. Es schickt eine Mail, wenn der Lüfter steht, und eine, wenn er wieder läuft.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/radius-opnsense-unifi.html">
+        <div>
+          <h3>WLAN mit eigenen Zugangsdaten</h3>
+          <p class="meta">Netzwerk · <time datetime="2026-11-22">22. November 2026</time> · Umgesetzt</p>
+        </div>
+        <p>Jede Person bekommt einen eigenen Zugang statt eines gemeinsamen WLAN-Passworts. Die Firewall OPNsense prüft die Anmeldung für die UniFi-Zugangspunkte.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/rename_if_doku.html">
+        <div>
+          <h3>Netzwerkschnittstellen in OPNsense umbenennen</h3>
+          <p class="meta">Netzwerk · <time datetime="2026-11-21">21. November 2026</time> · Umgesetzt</p>
+        </div>
+        <p>Nach einem Hardwarewechsel passen die Schnittstellennamen in der Firewall-Konfiguration nicht mehr. Das Skript schreibt sie um, zeigt vorher die Unterschiede und legt ein Backup an.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/headscale-vps.html">
+        <div>
+          <h3>Privates Netz mit Headscale</h3>
+          <p class="meta">Server · <time datetime="2026-11-22">22. November 2026</time> · Umgesetzt</p>
+        </div>
+        <p>Ein gemieteter Server verbindet eigene Geräte zu einem verschlüsselten Netz. Headscale ersetzt den Vermittlungsdienst des Anbieters Tailscale.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/matrix-stack-vps.html">
+        <div>
+          <h3>Chat-Server mit Matrix</h3>
+          <p class="meta">Server · <time datetime="2026-11-22">22. November 2026</time> · <strong>Entwurf, ungetestet</strong></p>
+        </div>
+        <p>Ein Nachrichtendienst auf einem gemieteten Server, einschließlich Anrufen. Die Verwaltung ist nur über das private Netz erreichbar.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/ollama-docker/index.html">
+        <div>
+          <h3>Lokale KI ohne Grafikkarte</h3>
+          <p class="meta">Künstliche Intelligenz · <time datetime="2026-11-21">21. November 2026</time> · Umgesetzt</p>
+        </div>
+        <p>Ein Sprachmodell und zwei Assistenten laufen vollständig auf eigener Hardware. Die Anleitung erklärt, welche Modellart auf einem gewöhnlichen Prozessor funktioniert.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/ollama-docker/modell-optimieren.html">
+        <div>
+          <h3>Ein Sprachmodell anpassen</h3>
+          <p class="meta">Künstliche Intelligenz · <time datetime="2026-11-21">21. November 2026</time> · Umgesetzt</p>
+        </div>
+        <p>Wie aus einem Standardmodell eine Variante mit größerem Kontext und passenden Einstellungen wird und wie sich das Ergebnis prüfen lässt.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="mark">oliverheld.com</p>
+    <p class="ai">Texte und Software entstehen mit KI-Unterstützung und werden von einem Menschen geprüft.</p>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

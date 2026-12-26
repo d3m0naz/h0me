@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPA-Enterprise with OPNsense and UniFi · oliverheld.com</title>
+<meta name="description" content="WPA-Enterprise with OPNsense and UniFi">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/doku.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html" aria-label="oliverheld.com, home page">oliverheld<span>.com</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="../projekte.html">Projects</a></li>
+        <li><a href="../docs.html" aria-current="true">Documentation</a></li>
+        <li><a href="../musik.html">Music</a></li>
+        <li><a href="../visuell.html">Visuals</a></li>
+        <li><a href="../ueber-mich.html">About</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="../de/doku/radius-opnsense-unifi.html" lang="de" hreflang="de" aria-label="DE, Deutsch">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="../doku/radius-opnsense-unifi.html" lang="en" hreflang="en" aria-label="EN, English" aria-current="true">EN</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doku">
+<header class="top">
+  <div class="eyebrow">Runbook · OPNsense + FreeRADIUS · UniFi</div>
+  <h1>WPA-Enterprise with OPNsense and UniFi</h1>
+  <p class="lede">FreeRADIUS runs on the OPNsense, and the UniFi APs query it directly. In the end, every user logs in to the Wi-Fi with their own name and password and lands in a fixed or RADIUS-assigned VLAN.</p>
+  <div class="meta"><span>Runs on: OPNsense · UniFi U6 Lite, U6+, U6-LR</span><span>Example values: RFC 1918 / 2606</span><span>Status: November 2026</span></div>
+</header>
+
+<div class="doku-grid">
+  <nav class="toc" aria-label="Contents">
+    <details open id="toc-details">
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#ueberblick"><span class="n">01</span>Overview</a></li>
+        <li><a href="#platzhalter"><span class="n">02</span>Placeholders</a></li>
+        <li class="grp">OPNsense</li>
+        <li><a href="#plugin"><span class="n">03</span>Plugin &amp; certificates</a></li>
+        <li><a href="#eap"><span class="n">04</span>EAP</a></li>
+        <li><a href="#clients"><span class="n">05</span>APs as clients</a></li>
+        <li><a href="#users"><span class="n">06</span>Users</a></li>
+        <li><a href="#firewall"><span class="n">07</span>Enable &amp; firewall</a></li>
+        <li class="grp">UniFi</li>
+        <li><a href="#profil"><span class="n">08</span>RADIUS profile</a></li>
+        <li><a href="#ssid"><span class="n">09</span>SSID</a></li>
+        <li class="grp">Optional</li>
+        <li><a href="#vlan"><span class="n">10</span>VLAN per user</a></li>
+        <li class="grp">Operation</li>
+        <li><a href="#geraete"><span class="n">11</span>Devices &amp; certificates</a></li>
+        <li><a href="#debug"><span class="n">12</span>Troubleshooting</a></li>
+        <li><a href="#mehr"><span class="n">13</span>Further steps</a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main id="main">
+    <section id="ueberblick">
+      <h2><span class="n">01</span>Overview</h2>
+      <p>The controller is not involved in the login. It only distributes the configuration to the APs. Each AP sends the actual RADIUS request to the OPNsense itself.</p>
+      <div class="code"><pre tabindex="0"><code>Client ──WPA2/3-Enterprise──▶ UniFi AP ──RADIUS, UDP 1812/1813──▶ OPNsense (FreeRADIUS)
+                                 │
+                                 └─▶ Client lands in VLAN 30
+                                     (fixed per SSID or per user via RADIUS)</code></pre></div>
+    </section>
+
+    <section id="platzhalter">
+      <h2><span class="n">02</span>Placeholders</h2>
+      <p>All values are examples. Replace them with your own.</p>
+      <div class="table" tabindex="0"><table>
+        <thead><tr><th>Placeholder</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>10.0.10.0/24</code></td><td>management network the APs come from</td></tr>
+          <tr><td><code>10.0.10.1</code></td><td>IP of the OPNsense in this network</td></tr>
+          <tr><td><code>30</code>, <code>40</code></td><td>VLAN IDs for the Wi-Fi clients</td></tr>
+          <tr><td><code>radius.example.com</code></td><td>name in the server certificate, entered as the domain on Android</td></tr>
+          <tr><td><code>Beispiel-WLAN</code></td><td>name of the Enterprise SSID</td></tr>
+          <tr><td><code>alice</code>, <code>bob</code></td><td>RADIUS users</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="plugin">
+      <h2><span class="n">03</span>Plugin and certificates <span class="pill req">required</span></h2>
+      <ol>
+        <li>Under <code>System → Firmware → Plugins</code>, install the plugin <code>os-freeradius</code>.</li>
+        <li>Under <code>System → Trust → Authorities</code>, create your own CA, e.g. <code>RADIUS-CA</code>.</li>
+        <li>Under <code>System → Trust → Certificates</code>, create a certificate of type <b>Server</b>, signed by this CA, with the common name <code>radius.example.com</code>.</li>
+      </ol>
+      <div class="note"><strong>Note</strong><p>You will need the CA again later: it is distributed to the devices so they trust the RADIUS server (step 11).</p></div>
+    </section>
+
+    <section id="eap">
+      <h2><span class="n">04</span>Configure EAP</h2>
+      <p>Under <code>Services → FreeRADIUS → EAP</code>:</p>
+      <ul>
+        <li><b>Default EAP Type:</b> <code>PEAP</code> with MSCHAPv2. Practically all clients support it.</li>
+        <li>Select the CA and the server certificate from step 03.</li>
+      </ul>
+    </section>
+
+    <section id="clients">
+      <h2><span class="n">05</span>APs as RADIUS clients</h2>
+      <p>Under <code>Services → FreeRADIUS → Clients</code>, enter the <b>APs</b>, not the controller. The easiest is the whole management network at once:</p>
+      <div class="table" tabindex="0"><table>
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>IP / network</td><td><code>10.0.10.0/24</code></td></tr>
+          <tr><td>Shared secret</td><td>long random password, e.g. from <code>openssl rand -base64 32</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="users">
+      <h2><span class="n">06</span>Create users</h2>
+      <p>Under <code>Services → FreeRADIUS → Users</code>, create one user with a password per person, e.g. <code>alice</code> and <code>bob</code>. Leave the <b>VLAN</b> field empty for now; it only becomes relevant in step 10.</p>
+    </section>
+
+    <section id="firewall">
+      <h2><span class="n">07</span>Enable and firewall <span class="pill req">required</span></h2>
+      <ol>
+        <li>Under <code>Services → FreeRADIUS → General</code>, enable the service and turn on <b>Log Authentication Requests</b>. Without this log, troubleshooting is guesswork.</li>
+        <li>On the interface the APs connect through, create a rule:</li>
+      </ol>
+      <div class="table" tabindex="0"><table>
+        <thead><tr><th>Source</th><th>Destination</th><th>Protocol / port</th></tr></thead>
+        <tbody>
+          <tr><td><code>10.0.10.0/24</code></td><td><code>10.0.10.1</code></td><td>UDP <code>1812</code> (auth), <code>1813</code> (accounting)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="profil">
+      <h2><span class="n">08</span>RADIUS profile in UniFi</h2>
+      <p>Under <code>Settings → Profiles → RADIUS → Create New</code>:</p>
+      <ul>
+        <li><b>Authentication server:</b> <code>10.0.10.1</code>, port <code>1812</code>, shared secret from step 05</li>
+        <li><b>Accounting:</b> optional, <code>10.0.10.1</code>, port <code>1813</code></li>
+      </ul>
+    </section>
+
+    <section id="ssid">
+      <h2><span class="n">09</span>Create the SSID</h2>
+      <p>Under <code>Settings → WiFi</code>, create a new SSID <code>Beispiel-WLAN</code> or change an existing one:</p>
+      <ul>
+        <li><b>Security:</b> WPA2-Enterprise, or WPA2/WPA3-Enterprise if all devices support WPA3</li>
+        <li><b>RADIUS profile:</b> the profile from step 08</li>
+        <li><b>Network:</b> the network with VLAN <code>30</code></li>
+      </ul>
+      <p>That gives you the simple setup: anyone who connects to <code>Beispiel-WLAN</code> must authenticate via RADIUS and lands in VLAN <code>30</code>.</p>
+    </section>
+
+    <section id="vlan">
+      <h2><span class="n">10</span>VLAN per user <span class="pill">optional</span></h2>
+      <p>With a single SSID, each user can land in their own VLAN, e.g. <code>alice</code> in <code>30</code> and <code>bob</code> in <code>40</code>.</p>
+      <ol>
+        <li><b>UniFi:</b> in the RADIUS profile, enable <i>Enable RADIUS assigned VLAN for wireless network</i>.</li>
+        <li><b>OPNsense:</b> fill in the <b>VLAN</b> field for the user. FreeRADIUS then sends the ID to the AP as <code>Tunnel-Private-Group-ID</code>.</li>
+      </ol>
+      <div class="note warn"><strong>Prerequisite</strong><p>Every VLAN that RADIUS can assign must exist as a network in UniFi and be tagged on the switch ports of the APs. Otherwise the client hangs without an address.</p></div>
+    </section>
+
+    <section id="geraete">
+      <h2><span class="n">11</span>Devices and certificates</h2>
+      <ul>
+        <li><b>Android 11 and later</b> asks for a CA and a domain in the Wi-Fi profile. Export the CA from step 03, install it on the device, and enter <code>radius.example.com</code> as the domain. With a publicly signed certificate, choose "system certificates" plus the domain instead.</li>
+        <li><b>Windows and macOS</b> ask whether to trust the certificate the first time they connect. Confirm once, done.</li>
+        <li>With <b>many devices</b>, it is better to distribute the CA via a profile; on macOS and iOS, for example, as a <code>.mobileconfig</code>.</li>
+      </ul>
+    </section>
+
+    <section id="debug">
+      <h2><span class="n">12</span>Troubleshooting</h2>
+      <p>Always start by looking at <code>Services → FreeRADIUS → Log File</code>:</p>
+      <div class="table" tabindex="0"><table>
+        <thead><tr><th>In the log</th><th>Likely cause</th></tr></thead>
+        <tbody>
+          <tr><td>nothing at all</td><td>network, firewall rule (wrong interface?), or the AP is missing under Clients</td></tr>
+          <tr><td><code>Reject</code></td><td>user, password or certificate</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><strong>Classic</strong><p>The request comes from the IP of the AP, not from the controller. If only the controller IP is listed under Clients, every request is silently dropped.</p></div>
+    </section>
+
+    <section id="mehr">
+      <h2><span class="n">13</span>Further steps</h2>
+      <ul>
+        <li><b>Cable:</b> the same RADIUS server can secure ports on UniFi switches via 802.1X.</li>
+        <li><b>IoT:</b> devices without Enterprise Wi-Fi can be connected via MAC authentication (MAB). That is more convenient, but MAC addresses are easy to spoof.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>WPA-Enterprise with OPNsense and UniFi · tested on UniFi U6 Lite, U6+ and U6-LR · example values: RFC 1918 / 2606</footer>
+
+<script>
+document.querySelectorAll('.code .copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = btn.parentElement.querySelector('pre');
+    var text = pre.innerText.replace(/\n$/, '');
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      done('Selected');
+    };
+    try {
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+// start with the table of contents collapsed on narrow screens
+if (window.matchMedia('(max-width: 959px)').matches) {
+  var d = document.getElementById('toc-details'); if (d) d.open = false;
+}
+</script>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="mark">oliverheld.com</p>
+    <p class="ai">Text and software are developed with AI assistance and reviewed by a human.</p>
+    <nav aria-label="Legal information">
+      <a href="../impressum.html">Legal notice</a>
+      <a href="../datenschutz.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

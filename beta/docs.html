@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · oliverheld.com</title>
+<meta name="description" content="Case reports and guides from a private home network. The cases are real. Most texts were written by an AI and reviewed by a human.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="oliverheld.com, home page">oliverheld<span>.com</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="projekte.html">Projects</a></li>
+        <li><a href="docs.html" aria-current="page">Documentation</a></li>
+        <li><a href="musik.html">Music</a></li>
+        <li><a href="visuell.html">Visuals</a></li>
+        <li><a href="ueber-mich.html">About</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="de/docs.html" lang="de" hreflang="de" aria-label="DE, Deutsch">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="docs.html" lang="en" hreflang="en" aria-label="EN, English" aria-current="true">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <h1 class="page-title">Documentation</h1>
+  <p class="page-lead">Case reports and guides from a private home network. The cases are real. Most texts were written by an AI and reviewed by a human.</p>
+
+  <section class="more" aria-labelledby="g0">
+    <div class="section-head"><h2 id="g0">Case reports</h2></div>
+    <ul class="rows">
+      <li><a href="doku/nas-sata-controller-ausfall.html">
+        <div>
+          <h3>Two drives fail within 22 seconds</h3>
+          <p class="meta">Network storage · <time datetime="2026-11-26">26 November 2026</time> · Implemented</p>
+        </div>
+        <p>A backup disk was no longer mounted and the Docker containers had disappeared. The system log led to the cause: both drives were connected to the same additional controller on the mainboard.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/nas-hdd-ueberhitzung-fallbericht.html">
+        <div>
+          <h3>Hard disk at 68 °C</h3>
+          <p class="meta">Network storage · <time datetime="2026-11-21">21 November 2026</time> · Implemented</p>
+        </div>
+        <p>A stopped case fan kept a hard disk at 62 to 68 °C for 44 hours. The read error that followed was not a damaged disk but a brief loss of connection.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="more" aria-labelledby="g1">
+    <div class="section-head"><h2 id="g1">Guides</h2></div>
+    <ul class="rows">
+      <li><a href="doku/luefter-ueberwachung.html">
+        <div>
+          <h3>Case fan monitoring</h3>
+          <p class="meta">Network storage · <time datetime="2026-11-21">21 November 2026</time> · Implemented</p>
+        </div>
+        <p>A script checks the fan speed every minute. It sends one email when the fan stops and one when it runs again.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/radius-opnsense-unifi.html">
+        <div>
+          <h3>Wi-Fi with individual accounts</h3>
+          <p class="meta">Network · <time datetime="2026-11-22">22 November 2026</time> · Implemented</p>
+        </div>
+        <p>Each person receives their own login instead of one shared Wi-Fi password. The firewall OPNsense checks the credentials for the UniFi access points.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/rename_if_doku.html">
+        <div>
+          <h3>Renaming network interfaces in OPNsense</h3>
+          <p class="meta">Network · <time datetime="2026-11-21">21 November 2026</time> · Implemented</p>
+        </div>
+        <p>After a hardware change, the interface names in the firewall configuration no longer match. The script rewrites them, shows the differences first and creates a backup.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/headscale-vps.html">
+        <div>
+          <h3>Private network with Headscale</h3>
+          <p class="meta">Server · <time datetime="2026-11-22">22 November 2026</time> · Implemented</p>
+        </div>
+        <p>A rented server connects personal devices to an encrypted network. Headscale replaces the coordination service of the provider Tailscale.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/matrix-stack-vps.html">
+        <div>
+          <h3>Chat server with Matrix</h3>
+          <p class="meta">Server · <time datetime="2026-11-22">22 November 2026</time> · <strong>Draft, not tested</strong></p>
+        </div>
+        <p>A messaging service on a rented server, including calls. Administration is reachable only through the private network.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/ollama-docker/index.html">
+        <div>
+          <h3>Local AI without a graphics card</h3>
+          <p class="meta">Artificial intelligence · <time datetime="2026-11-21">21 November 2026</time> · Implemented</p>
+        </div>
+        <p>A language model and two assistants run entirely on private hardware. The guide explains which model type works on an ordinary processor.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+      <li><a href="doku/ollama-docker/modell-optimieren.html">
+        <div>
+          <h3>Adapting a language model</h3>
+          <p class="meta">Artificial intelligence · <time datetime="2026-11-21">21 November 2026</time> · Implemented</p>
+        </div>
+        <p>How to turn a standard model into a variant with a larger context and suitable settings, and how to check the result.</p>
+        <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="mark">oliverheld.com</p>
+    <p class="ai">Text and software are developed with AI assistance and reviewed by a human.</p>
+    <nav aria-label="Legal information">
+      <a href="impressum.html">Legal notice</a>
+      <a href="datenschutz.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

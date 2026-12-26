@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAS: SATA controller failure · oliverheld.com</title>
+<meta name="description" content="NAS: SATA controller failure">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/doku.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html" aria-label="oliverheld.com, home page">oliverheld<span>.com</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="../projekte.html">Projects</a></li>
+        <li><a href="../docs.html" aria-current="true">Documentation</a></li>
+        <li><a href="../musik.html">Music</a></li>
+        <li><a href="../visuell.html">Visuals</a></li>
+        <li><a href="../ueber-mich.html">About</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="../de/doku/nas-sata-controller-ausfall.html" lang="de" hreflang="de" aria-label="DE, Deutsch">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="../doku/nas-sata-controller-ausfall.html" lang="en" hreflang="en" aria-label="EN, English" aria-current="true">EN</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doku">
+<main id="main">
+
+<header>
+  <p class="kicker">Incident report · homelab</p>
+  <h1>Two drives gone, a container vanished: the SATA controller was to blame</h1>
+  <p class="lead">On a homemade NAS running openmediavault, two drives failed at the same time overnight. The trigger was neither a hard drive nor Docker, but the extra SATA controller on the motherboard.</p>
+</header>
+
+<h2>Starting point</h2>
+<p>The NAS is built on a Mini-ITX board with an Intel Pentium Silver J5005 and runs openmediavault (Debian). The board has four SATA ports: two come directly from the Intel SoC, two from an additional soldered-on ASMedia chip, the <strong>ASM1061</strong>.</p>
+
+<div class="table" tabindex="0"><table>
+  <thead><tr><th>Port</th><th>Controller</th><th>Drive</th><th>File system</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Intel</td><td>HDD 12 TB</td><td>Btrfs</td><td>NFS shares, media</td></tr>
+    <tr><td>2</td><td>Intel</td><td>SSD 250 GB</td><td>ext4</td><td>system</td></tr>
+    <tr><td>3</td><td>ASMedia</td><td>HDD 20 TB</td><td>Btrfs</td><td>backups</td></tr>
+    <tr><td>4</td><td>ASMedia</td><td>SSD 250 GB</td><td>ext4</td><td>Docker, Compose files</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Symptoms</h2>
+<ul>
+  <li>The backup HDD was no longer mounted in the web interface.</li>
+  <li>A Docker container (media server, beta version) had disappeared.</li>
+  <li>Changing into the Compose directory failed with "directory not found".</li>
+</ul>
+<p>A reboot and an update of the container got everything running again. So the first impression was: the backup disk was acting up, and the container had a separate problem.</p>
+
+<h2>Analysis</h2>
+<p>Only the kernel log from the previous boot showed the full picture:</p>
+<pre tabindex="0"><code>journalctl -k -b -1 | grep -iE "ata[0-9]|reset|offline|I/O error|EXT4-fs|XFS|BTRFS"</code></pre>
+
+<h3>Timeline (shortened)</h3>
+<pre tabindex="0"><code>03:32:23  ata3: SError: { PHYRdyChg CommWake }
+03:32:23  ata3: hard resetting link
+03:32:45  ata4: SError: { RecovComm PHYRdyChg CommWake }
+03:32:45  ata4: hard resetting link
+03:33:34  ata3: limiting SATA link speed to 3.0 Gbps
+03:33:45  ata4: SATA link up 1.5 Gbps
+03:34:49  ata3: reset failed, giving up
+03:34:49  ata3.00: disable device
+03:34:49  BTRFS info (device sdc state EA): forced readonly
+03:34:50  ata4: reset failed, giving up
+03:34:50  ata4.00: disable device
+03:34:50  EXT4-fs error (device sdd1): Detected aborted journal
+03:34:50  EXT4-fs (sdd1): This should not happen!! Data will be lost</code></pre>
+
+<p>Three conclusions followed:</p>
+<ol>
+  <li><strong>Two drives were affected, not one.</strong> The Docker SSD failed 22 seconds after the backup HDD. It went unnoticed only because OMV kept showing it.</li>
+  <li><strong>Both hang off the same controller.</strong> At boot, the kernel reports a different address and a different IRQ for <code>ata1</code>/<code>ata2</code> than for <code>ata3</code>/<code>ata4</code>. <code>lspci</code> confirms it: the second controller is an ASMedia ASM1061.</li>
+  <li><strong>A drive defect is very unlikely.</strong> An HDD and an SSD failing almost at the same time, while the drives on the Intel controller kept running, clearly argues against the drives themselves.</li>
+</ol>
+
+<div class="callout">
+  <p>The container was only collateral damage. Compose files and Docker data lived on the SSD on port 4. When it dropped out, Docker could no longer find the container. The update was not needed for the fix.</p>
+</div>
+
+<h2>Effects on the file systems</h2>
+<div class="table" tabindex="0"><table>
+  <thead><tr><th>Drive</th><th>Behavior during the failure</th><th>State afterwards</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Backup HDD (Btrfs)</td>
+      <td>Transaction aborted, file system set to "read-only"</td>
+      <td class="good">Scrub: no errors</td>
+    </tr>
+    <tr>
+      <td>Docker SSD (ext4)</td>
+      <td>Journal aborted, write errors for Postgres, Valkey and one VM</td>
+      <td>Journal recovered at boot, 10 orphaned inodes removed (almost all 0 bytes), status <code>clean</code></td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Btrfs came through the failure cleanly thanks to copy-on-write. ext4 survived too, but explicitly reported possible data loss. A file system check only finds structural errors. Whether databases or VM images are damaged in content has to be checked separately.</p>
+
+<h3>Pitfall: reset error counters</h3>
+<p><code>btrfs device stats</code> showed only zeros after the incident, even though the log contained ten write errors. The reason: a monitoring job resets the counters every day. Only the scrub was meaningful. It also checks only used data. With 65 GiB in use, it took less than five minutes, even though the disk is 20 TB.</p>
+
+<h2>Looking for the cause: power saving?</h2>
+<p>On the ASM1061, two power-saving features are typical triggers: SATA link power management and PCIe ASPM. The check showed:</p>
+<pre tabindex="0"><code>lspci -vv -s 03:00.0 | grep -i aspm
+    LnkCap: Port #1, Speed 5GT/s, Width x1, ASPM not supported
+    LnkCtl: ASPM Disabled</code></pre>
+<p>The chip does not support ASPM at all. So that cause is ruled out, and the kernel parameter <code>pcie_aspm=off</code> does nothing here. What remains is SATA power saving. It can be turned off permanently:</p>
+<pre tabindex="0"><code># /etc/default/grub
+GRUB_CMDLINE_LINUX_DEFAULT="quiet ahci.mobile_lpm_policy=1"
+
+update-grub &amp;&amp; reboot
+
+# Check: all ports should show max_performance
+cat /sys/class/scsi_host/host*/link_power_management_policy</code></pre>
+<p>If that doesn't help, the cause is the controller itself or the power supply.</p>
+
+<h2>Measures</h2>
+<ol>
+  <li><strong>Turn off SATA power saving</strong> (see above).</li>
+  <li><strong>Distribute the drives by importance.</strong> The Docker SSD swaps places with the media HDD. That way the system and Docker sit on the stable Intel controller. Only the two Btrfs HDDs remain on the ASMedia controller, and they can survive a failure without damage.
+    <div class="table" tabindex="0"><table>
+      <thead><tr><th>Controller</th><th>before</th><th>after</th></tr></thead>
+      <tbody>
+        <tr><td>Intel</td><td>media HDD, system SSD</td><td>system SSD, <span class="good">Docker SSD</span></td></tr>
+        <tr><td>ASMedia</td><td>backup HDD, <span class="bad">Docker SSD</span></td><td>backup HDD, media HDD</td></tr>
+      </tbody>
+    </table></div>
+    Because OMV mounts all drives by UUID, no adjustment is needed after swapping them.
+  </li>
+  <li><strong>Long term: replace the controller.</strong> A PCIe card with an ASM1166 in a free x1 slot replaces onboard ports 3 and 4. The slot is only PCIe 2.0 x1 (about 400 MB/s for all drives combined). For HDDs in normal use, that is enough.</li>
+  <li><strong>Optional:</strong> <code>tune2fs -e remount-ro</code> on the Docker SSD. Then ext4 switches to "read-only" on errors instead of continuing to write.</li>
+</ol>
+
+<h3>What to watch for with a replacement card</h3>
+<ul>
+  <li><strong>Check the chip, not just the title.</strong> Sponsored search results for "ASM1166" often show cards with other chips. Stay away from the ASM1061 with 4 ports, and from cards with a port multiplier (JMB575). If a drive fails there, they all go.</li>
+  <li><strong>Compare the connector and slot.</strong> Many ASM1166 cards have an x4 connector. That fits a slot that is physically x16 but electrically x1, as here. With a closed x1 slot, it doesn't fit. After installation, <code>lspci -vv</code> shows <code>Speed 5GT/s, Width x1</code> under <code>LnkSta</code>. In this slot, that is the maximum.</li>
+  <li><strong>Bracket:</strong> in Mini-ITX cases you usually need a low-profile bracket.</li>
+</ul>
+
+<h3>Firmware update for the ASM1166: only if needed</h3>
+<p>A firmware update is often recommended for ASM1166 cards. It mainly concerns two points:</p>
+<ul>
+  <li><strong>Power saving:</strong> with old firmware, the card can prevent the CPU from reaching deep package C-states (C6/C7).</li>
+  <li><strong>Compatibility</strong> with certain chipsets, such as Intel 600 series.</li>
+</ul>
+<p>As a rule, the update is not needed for stability. A failed flash, on the other hand, can make the card unusable. So the rule here is: install it first and observe.</p>
+<pre tabindex="0"><code>apt install powertop
+powertop    # "Idle stats" tab: are C6/C7 reached?</code></pre>
+<p>If the deep C-states are reached and no SATA errors appear in the log, keep the firmware as it is.</p>
+<p>If flashing really is necessary:</p>
+<ol>
+  <li><strong>Linux has no reliable flash tool.</strong> You can't even read out the firmware version reliably. The usual route is a bootable stick with FreeDOS or Windows.</li>
+  <li>The community collects firmware and tools in the <a href="https://winraid.level1techs.com/t/latest-firmware-for-asm1064-1166-sata-controllers/98543">WinRAID thread on ASM1064/1166</a>. The version <code>221118-0000-00</code> is often mentioned. For some sub-versions (<code>-003E-00</code>, <code>-0048-00</code>) there are reports of power-saving problems on some boards (<a href="https://forums.unraid.net/topic/148173-asm1166-brakes-aspm/">Unraid forum</a>).</li>
+  <li>According to forum reports, SilverStone's tool for their ECS06 card sometimes doesn't recognize cards from other manufacturers.</li>
+  <li>During the update, don't attach drives to the card and don't interrupt the process. The readme of the download is authoritative.</li>
+  <li>Unofficial firmware patches from the internet are usually tested only on individual cards. Better to avoid them.</li>
+</ol>
+
+<h2>What I take from this</h2>
+<ul>
+  <li><strong>Read the kernel log first, then draw conclusions.</strong> The obvious error was only part of the problem.</li>
+  <li><strong>When several drives fail at once,</strong> the cause is almost always what they share: controller, power cable or power supply.</li>
+  <li><strong>Extra controllers on budget boards are the weak point.</strong> Critical data belongs on the chipset controller.</li>
+  <li><strong>Copy-on-write file systems</strong> like Btrfs survive hard failures far more calmly than ext4.</li>
+  <li><strong>Error counters can mislead</strong> when they are reset automatically. A scrub is the more reliable test.</li>
+</ul>
+
+<footer>
+  Hostnames, user names, drive labels, UUIDs and serial numbers have been removed or generalized in this description.
+</footer>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="mark">oliverheld.com</p>
+    <p class="ai">Text and software are developed with AI assistance and reviewed by a human.</p>
+    <nav aria-label="Legal information">
+      <a href="../impressum.html">Legal notice</a>
+      <a href="../datenschutz.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
