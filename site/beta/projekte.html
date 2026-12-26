@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · oliverheld.com</title>
+<meta name="description" content="Five projects in 3D printing, 3D modeling and software, with technical details, source code and print files.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="oliverheld.com, home page">oliverheld<span>.com</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="projekte.html" aria-current="page">Projects</a></li>
+        <li><a href="../docs.html">Documentation</a></li>
+        <li><a href="../musik.html">Music</a></li>
+        <li><a href="../visuell.html">Visuals</a></li>
+        <li><a href="../ueber-mich.html">About</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="de/projekte.html" lang="de" hreflang="de" aria-label="DE, Deutsch">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="projekte.html" lang="en" hreflang="en" aria-label="EN, English" aria-current="true">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <h1 class="page-title">Projects</h1>
+
+  <fieldset class="filter">
+    <legend class="vh">Filter projects</legend>
+    <label><input type="radio" name="filter" id="f-all" autocomplete="off" checked><span>All</span></label>
+    <label><input type="radio" name="filter" id="f-print" autocomplete="off"><span>3D Printing</span></label>
+    <label><input type="radio" name="filter" id="f-model" autocomplete="off"><span>3D Modeling</span></label>
+    <label><input type="radio" name="filter" id="f-soft" autocomplete="off"><span>Software</span></label>
+  </fieldset>
+
+  <article class="entry" id="moode-case" data-cat="print">
+    <figure>
+        <picture>
+          <source type="image/avif" srcset="assets/images/projects/moode-case-600.avif 600w, assets/images/projects/moode-case-900.avif 900w, assets/images/projects/moode-case-1350.avif 1350w" sizes="(min-width: 1440px) 620px, (min-width: 800px) 45vw, 92vw">
+          <img src="assets/images/projects/moode-case-900.jpg" alt="Dark blue 3D-printed enclosure with ventilation slots in the lid. The front has openings for optical and coaxial audio, HDMI, network and four USB ports." width="900" height="900" fetchpriority="high">
+        </picture>
+      <figcaption>Photograph. Printed and assembled enclosure. The lettering on the side differs from the published files.</figcaption>
+    </figure>
+    <div class="entry-text">
+      <p class="meta">3D Printing / Audio Hardware</p>
+      <h2>Enclosure for the moOde Music Player</h2>
+      <p>A two-part enclosure for a Raspberry Pi 3B and a DigiPi+ audio board. The enclosure separates at connector height, allowing the complete assembly to be inserted from above.</p>
+      <p>The Raspberry Pi is a small single-board computer. With the moOde software and the audio board it becomes a music player with digital outputs for a hi-fi system.</p>
+      <details>
+        <summary>Technical details</summary>
+        <dl>
+          <div><dt>Construction</dt><dd>The joint runs through the center of the coaxial connector. The audio connectors sit half in the base and half in the lid.</dd></div>
+          <div><dt>Assembly</dt><dd>Four screws pass through the lid and the audio board into the standoffs. Lid, both boards and base form one unit.</dd></div>
+          <div><dt>Size</dt><dd>Base 93 × 64 × 46.9 mm</dd></div>
+          <div><dt>Print</dt><dd>PLA, about 65 g, about 5.5 hours, no supports</dd></div>
+          <div><dt>Model</dt><dd>Generated in Blender by a Python script. Wall thickness, clearances and connector positions are adjustable parameters.</dd></div>
+          <div><dt>AI</dt><dd>AI-assisted</dd></div>
+          <div><dt>License</dt><dd>CC BY-SA 4.0</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="https://github.com/d3m0naz/Raspi-moOde-Case/blob/main/doc/README.md" rel="noopener">Parts list, printing and assembly (German) <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/d3m0naz/Raspi-moOde-Case" rel="noopener">Source code and print files on GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="haus-jetenburg" data-cat="model">
+    <figure>
+        <picture>
+          <source type="image/avif" srcset="assets/images/projects/haus-jetenburg-640.avif 640w, assets/images/projects/haus-jetenburg-1280.avif 1280w" sizes="(min-width: 1440px) 620px, (min-width: 800px) 45vw, 92vw">
+          <img src="assets/images/projects/haus-jetenburg-1280.jpg" alt="Computer rendering of a brick house with a red gable roof and a wide dormer, seen from above." width="1280" height="800" loading="lazy">
+        </picture>
+      <figcaption>Rendering. View from the southwest.</figcaption>
+    </figure>
+    <div class="entry-text">
+      <p class="meta">3D Modeling / Architecture</p>
+      <h2>Haus Jetenburg</h2>
+      <p>A 3D model of a brick house. The available plan contains floor plans and one section, but no elevations. The position and height of the windows and doors were therefore measured from photographs. Bricks have a known size, so counting the courses gives the height.</p>
+      <details>
+        <summary>Technical details</summary>
+        <dl>
+          <div><dt>Measurement</dt><dd>One brick course corresponds to 7.7 cm. The spacing of the joints in the image is determined computationally, including the perspective distortion.</dd></div>
+          <div><dt>Accuracy</dt><dd>Openings close to the camera within a few centimeters, heights within about 15 cm.</dd></div>
+          <div><dt>Model</dt><dd>Outer shell only, without interior walls. A Python script generates the entire geometry in Blender.</dd></div>
+          <div><dt>AI</dt><dd>AI-assisted</dd></div>
+          <div><dt>License</dt><dd>CC BY 4.0</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="../projekte/haus-jetenburg.html">Measurement method, renderings and 3D model <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/d3m0naz/haus-jetenburg" rel="noopener">Source code on GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="danzhouse" data-cat="print model">
+    <figure>
+        <picture>
+          <source type="image/avif" srcset="assets/images/projects/danzhouse-640.avif 640w, assets/images/projects/danzhouse-1280.avif 1280w" sizes="(min-width: 1440px) 620px, (min-width: 800px) 45vw, 92vw">
+          <img src="assets/images/projects/danzhouse-1280.jpg" alt="Computer rendering of a light-colored two-story house with a red tiled roof and a wooden lattice fence." width="1280" height="720" loading="lazy">
+        </picture>
+      <figcaption>Rendering. View from the northeast.</figcaption>
+    </figure>
+    <div class="entry-text">
+      <p class="meta">3D Modeling / 3D Printing</p>
+      <h2>House Model 1:90</h2>
+      <p>A single-family house from around 1950, reconstructed room by room. The roof and upper floor can be removed separately. The floor plan of each level is visible underneath.</p>
+      <details>
+        <summary>Technical details</summary>
+        <dl>
+          <div><dt>Parts</dt><dd>Ground floor, upper floor and roof</dd></div>
+          <div><dt>Original</dt><dd>11.98 × 9.41 m, exterior walls 38 cm</dd></div>
+          <div><dt>Scales</dt><dd>1:90, about 13 cm high, successfully printed. 1:60, about 18 cm high, not yet printed.</dd></div>
+          <div><dt>Print</dt><dd>1:90: about 410 g of PLA, about 17 hours. 1:60: about 820 g, about 27 hours.</dd></div>
+          <div><dt>AI</dt><dd>AI-assisted</dd></div>
+          <div><dt>License</dt><dd>CC BY-NC 4.0</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="https://d3m0naz.github.io/danzhouse/" rel="noopener">Project website (German) <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/d3m0naz/danzhouse" rel="noopener">Source code and print files on GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="csv2pdf-gui" data-cat="soft">
+    <div class="entry-head">
+      <p class="meta">Software / Office</p>
+      <h2>Class Account</h2>
+    </div>
+    <div class="entry-text">
+      <p>For schools that keep class funds in separate sub-accounts. The banking software StarMoney exports their transactions as plain tables. This application converts each table into a readable statement with logo, account name and date.</p>
+      <details>
+        <summary>Technical details</summary>
+        <dl>
+          <div><dt>Operation</dt><dd>Select a folder and create the statements. The application can also monitor the folder and process new exports automatically.</dd></div>
+          <div><dt>System</dt><dd>Windows 10 and 11 without installation. With Python also on macOS and Linux.</dd></div>
+          <div><dt>Account name</dt><dd>Taken from the file name of the export.</dd></div>
+          <div><dt>AI</dt><dd>Fully AI-generated</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="https://lutherschule30167.github.io/csv2pdf-gui/" rel="noopener">Project website (German) <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/Lutherschule30167/csv2pdf-gui" rel="noopener">Source code on GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="scat" data-cat="soft">
+    <figure>
+        <picture>
+          <source type="image/avif" srcset="assets/images/projects/scat-640.avif 640w, assets/images/projects/scat-1280.avif 1280w" sizes="(min-width: 1440px) 620px, (min-width: 800px) 45vw, 92vw">
+          <img src="assets/images/projects/scat-1280.jpg" alt="Text-based table with two servers. For web1 it lists response time, processor load, temperature, memory usage and operating time. For db1 it shows a login error." width="1280" height="204" loading="lazy">
+        </picture>
+      <figcaption>Screenshot with sample data.</figcaption>
+    </figure>
+    <div class="entry-text">
+      <p class="meta">Software / Server Monitoring</p>
+      <h2>Server Overview</h2>
+      <p>The application shows how busy several servers are, how warm they run and how full their disks are. The monitoring tool requires no additional software on the monitored servers.</p>
+      <details>
+        <summary>Technical details</summary>
+        <dl>
+          <div><dt>Connection</dt><dd>Uses SSH, the standard encrypted remote access. Access works with keys only. Passwords are neither requested nor stored.</dd></div>
+          <div><dt>Detail view</dt><dd>Processor, memory, disks, network and the most active processes. Containers are displayed read-only.</dd></div>
+          <div><dt>Requirements</dt><dd>Bash 5 on the local computer. Disk temperatures require one additional permission on the server.</dd></div>
+          <div><dt>AI</dt><dd>AI-generated</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="https://d3m0naz.github.io/scat/" rel="noopener">Project website <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/d3m0naz/scat" rel="noopener">Source code on GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="mark">oliverheld.com</p>
+    <p class="ai">Text and software are developed with AI assistance and reviewed by a human.</p>
+    <nav aria-label="Legal information">
+      <a href="../impressum.html">Legal notice</a>
+      <a href="../datenschutz.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

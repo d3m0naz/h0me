@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekte · oliverheld.com</title>
+<meta name="description" content="Fünf Projekte aus 3D-Druck, 3D-Modellierung und Software, mit technischen Details, Quellcode und Druckdateien.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121315">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="oliverheld.com, Startseite">oliverheld<span>.com</span></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="projekte.html" aria-current="page">Projekte</a></li>
+        <li><a href="../../de/docs.html">Anleitungen</a></li>
+        <li><a href="../../de/musik.html">Musik</a></li>
+        <li><a href="../../de/visuell.html">Bilder</a></li>
+        <li><a href="../../de/ueber-mich.html">Über mich</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Sprache">
+      <a href="projekte.html" lang="de" hreflang="de" aria-label="DE, Deutsch" aria-current="true">DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="../projekte.html" lang="en" hreflang="en" aria-label="EN, English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <h1 class="page-title">Projekte</h1>
+
+  <fieldset class="filter">
+    <legend class="vh">Projekte filtern</legend>
+    <label><input type="radio" name="filter" id="f-all" autocomplete="off" checked><span>Alle</span></label>
+    <label><input type="radio" name="filter" id="f-print" autocomplete="off"><span>3D-Druck</span></label>
+    <label><input type="radio" name="filter" id="f-model" autocomplete="off"><span>3D-Modellierung</span></label>
+    <label><input type="radio" name="filter" id="f-soft" autocomplete="off"><span>Software</span></label>
+  </fieldset>
+
+  <article class="entry" id="moode-case" data-cat="print">
+    <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/images/projects/moode-case-600.avif 600w, ../assets/images/projects/moode-case-900.avif 900w, ../assets/images/projects/moode-case-1350.avif 1350w" sizes="(min-width: 1440px) 620px, (min-width: 800px) 45vw, 92vw">
+          <img src="../assets/images/projects/moode-case-900.jpg" alt="Dunkelblaues Gehäuse aus dem 3D-Drucker mit Lüftungsschlitzen im Deckel. Vorne Öffnungen für optischen und koaxialen Tonausgang, HDMI, Netzwerk und vier USB-Anschlüsse." width="900" height="900" fetchpriority="high">
+        </picture>
+      <figcaption>Foto. Gedrucktes und montiertes Gehäuse. Der seitliche Schriftzug weicht von den veröffentlichten Dateien ab.</figcaption>
+    </figure>
+    <div class="entry-text">
+      <p class="meta">3D-Druck / Audiotechnik</p>
+      <h2>Gehäuse für den moOde-Musikspieler</h2>
+      <p>Ein zweiteiliges Gehäuse für einen Raspberry Pi 3B mit zusätzlicher Audioplatine. Die Trennfuge verläuft auf Höhe der Anschlüsse, sodass sich die komplette Einheit von oben einsetzen lässt.</p>
+      <p>Der Raspberry Pi ist ein kleiner Einplatinenrechner. Mit der Software moOde und der Audioplatine DigiPi+ wird er zum Musikspieler mit Digitalausgängen für die Stereoanlage.</p>
+      <details>
+        <summary>Technische Details</summary>
+        <dl>
+          <div><dt>Aufbau</dt><dd>Die Trennfuge verläuft durch die Mitte der Koaxialbuchse. Die Audioanschlüsse liegen je zur Hälfte in Unterteil und Deckel.</dd></div>
+          <div><dt>Montage</dt><dd>Vier Schrauben führen durch Deckel und Audioplatine in die Distanzbolzen. Deckel, beide Platinen und Boden bilden eine Einheit.</dd></div>
+          <div><dt>Maße</dt><dd>Unterteil 93 × 64 × 46,9 mm</dd></div>
+          <div><dt>Druck</dt><dd>PLA, etwa 65 g, etwa 5,5 Stunden, ohne Stützen</dd></div>
+          <div><dt>Modell</dt><dd>Per Python-Skript in Blender erzeugt. Wandstärke, Spiel und Position der Anschlüsse sind einstellbar.</dd></div>
+          <div><dt>KI</dt><dd>KI-unterstützt</dd></div>
+          <div><dt>Lizenz</dt><dd>CC BY-SA 4.0</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="https://github.com/d3m0naz/Raspi-moOde-Case/blob/main/doc/README.md" rel="noopener">Stückliste, Druck und Montage <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/d3m0naz/Raspi-moOde-Case" rel="noopener">Quellcode und Druckdateien auf GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="haus-jetenburg" data-cat="model">
+    <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/images/projects/haus-jetenburg-640.avif 640w, ../assets/images/projects/haus-jetenburg-1280.avif 1280w" sizes="(min-width: 1440px) 620px, (min-width: 800px) 45vw, 92vw">
+          <img src="../assets/images/projects/haus-jetenburg-1280.jpg" alt="Computergrafik eines Klinkerhauses mit rotem Satteldach und breiter Gaube, schräg von oben gesehen." width="1280" height="800" loading="lazy">
+        </picture>
+      <figcaption>Rendering. Ansicht von Südwesten.</figcaption>
+    </figure>
+    <div class="entry-text">
+      <p class="meta">3D-Modellierung / Architektur</p>
+      <h2>Haus Jetenburg</h2>
+      <p>Ein 3D-Modell eines Klinkerhauses. Der vorhandene Plan enthält Grundrisse und einen Schnitt, aber keine Ansichten. Lage und Höhe der Fenster und Türen wurden deshalb aus Fotos bestimmt. Ziegel haben ein bekanntes Maß, die Zahl der Schichten ergibt also die Höhe.</p>
+      <details>
+        <summary>Technische Details</summary>
+        <dl>
+          <div><dt>Vermessung</dt><dd>Eine Ziegelschicht entspricht 7,7 cm. Der Abstand der Fugen im Bild wird rechnerisch bestimmt, einschließlich der perspektivischen Verzerrung.</dd></div>
+          <div><dt>Genauigkeit</dt><dd>Öffnungen nahe der Kamera auf wenige Zentimeter, Höhen auf etwa 15 cm.</dd></div>
+          <div><dt>Modell</dt><dd>Nur die Außenhülle, ohne Innenwände. Ein Python-Skript erzeugt die gesamte Geometrie in Blender.</dd></div>
+          <div><dt>KI</dt><dd>KI-unterstützt</dd></div>
+          <div><dt>Lizenz</dt><dd>CC BY 4.0</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="../../de/projekte/haus-jetenburg.html">Messverfahren, Renderings und 3D-Modell <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/d3m0naz/haus-jetenburg" rel="noopener">Quellcode auf GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="danzhouse" data-cat="print model">
+    <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/images/projects/danzhouse-640.avif 640w, ../assets/images/projects/danzhouse-1280.avif 1280w" sizes="(min-width: 1440px) 620px, (min-width: 800px) 45vw, 92vw">
+          <img src="../assets/images/projects/danzhouse-1280.jpg" alt="Computergrafik eines hellen zweigeschossigen Hauses mit rotem Ziegeldach und Jägerzaun." width="1280" height="720" loading="lazy">
+        </picture>
+      <figcaption>Rendering. Ansicht von Nordosten.</figcaption>
+    </figure>
+    <div class="entry-text">
+      <p class="meta">3D-Modellierung / 3D-Druck</p>
+      <h2>Hausmodell 1:90</h2>
+      <p>Ein Einfamilienhaus aus der Zeit um 1950, Raum für Raum nachgebaut. Dach und Obergeschoss lassen sich einzeln abnehmen. Darunter ist jeweils der Grundriss des Geschosses zu sehen.</p>
+      <details>
+        <summary>Technische Details</summary>
+        <dl>
+          <div><dt>Teile</dt><dd>Erdgeschoss, Obergeschoss und Dach</dd></div>
+          <div><dt>Vorbild</dt><dd>11,98 × 9,41 m, Außenwände 38 cm</dd></div>
+          <div><dt>Maßstäbe</dt><dd>1:90, etwa 13 cm hoch, erfolgreich gedruckt. 1:60, etwa 18 cm hoch, noch nicht gedruckt.</dd></div>
+          <div><dt>Druck</dt><dd>1:90: etwa 410 g PLA, etwa 17 Stunden. 1:60: etwa 820 g, etwa 27 Stunden.</dd></div>
+          <div><dt>KI</dt><dd>KI-unterstützt</dd></div>
+          <div><dt>Lizenz</dt><dd>CC BY-NC 4.0</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="https://d3m0naz.github.io/danzhouse/" rel="noopener">Website des Projekts <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/d3m0naz/danzhouse" rel="noopener">Quellcode und Druckdateien auf GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="csv2pdf-gui" data-cat="soft">
+    <div class="entry-head">
+      <p class="meta">Software / Büro</p>
+      <h2>Klassenkonto</h2>
+    </div>
+    <div class="entry-text">
+      <p>Für Schulen, die Klassenkassen als Unterkonten führen. Die Banksoftware StarMoney exportiert deren Buchungen als einfache Tabellen. Das Programm macht aus jeder Tabelle einen lesbaren Kontoauszug mit Logo, Kontoname und Datum.</p>
+      <details>
+        <summary>Technische Details</summary>
+        <dl>
+          <div><dt>Bedienung</dt><dd>Ordner wählen und Kontoauszüge erstellen. Auf Wunsch überwacht das Programm den Ordner und verarbeitet neue Exporte selbst.</dd></div>
+          <div><dt>System</dt><dd>Windows 10 und 11 ohne Installation. Mit Python auch unter macOS und Linux.</dd></div>
+          <div><dt>Kontoname</dt><dd>Wird aus dem Dateinamen des Exports übernommen.</dd></div>
+          <div><dt>KI</dt><dd>Vollständig KI-generiert</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="https://lutherschule30167.github.io/csv2pdf-gui/" rel="noopener">Website des Projekts <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/Lutherschule30167/csv2pdf-gui" rel="noopener">Quellcode auf GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="entry" id="scat" data-cat="soft">
+    <figure>
+        <picture>
+          <source type="image/avif" srcset="../assets/images/projects/scat-640.avif 640w, ../assets/images/projects/scat-1280.avif 1280w" sizes="(min-width: 1440px) 620px, (min-width: 800px) 45vw, 92vw">
+          <img src="../assets/images/projects/scat-1280.jpg" alt="Textbasierte Tabelle mit zwei Servern. Für web1 stehen dort Antwortzeit, Prozessorlast, Temperatur, Speicherbelegung und Laufzeit. Für db1 wird ein Anmeldefehler angezeigt." width="1280" height="204" loading="lazy">
+        </picture>
+      <figcaption>Bildschirmfoto mit Beispieldaten.</figcaption>
+    </figure>
+    <div class="entry-text">
+      <p class="meta">Software / Serverüberwachung</p>
+      <h2>Serverübersicht</h2>
+      <p>Das Programm zeigt, wie stark mehrere Server ausgelastet sind, wie warm sie werden und wie voll ihre Festplatten sind. Auf den überwachten Servern ist keine zusätzliche Software nötig.</p>
+      <details>
+        <summary>Technische Details</summary>
+        <dl>
+          <div><dt>Verbindung</dt><dd>Über SSH, den üblichen verschlüsselten Fernzugang. Der Zugang funktioniert nur mit Schlüsseln. Passwörter werden weder abgefragt noch gespeichert.</dd></div>
+          <div><dt>Detailansicht</dt><dd>Prozessor, Arbeitsspeicher, Festplatten, Netzwerk und die aktivsten Prozesse. Container werden nur angezeigt, nicht verändert.</dd></div>
+          <div><dt>Voraussetzung</dt><dd>Bash 5 auf dem eigenen Rechner. Festplattentemperaturen brauchen eine zusätzliche Berechtigung auf dem Server.</dd></div>
+          <div><dt>KI</dt><dd>KI-generiert</dd></div>
+          <div><dt>Lizenz</dt><dd>MIT</dd></div>
+        </dl>
+      </details>
+      <ul class="links">
+        <li><a class="link" href="https://d3m0naz.github.io/scat/" rel="noopener">Website des Projekts (Englisch) <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+        <li><a class="link" href="https://github.com/d3m0naz/scat" rel="noopener">Quellcode auf GitHub <svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+      </ul>
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="mark">oliverheld.com</p>
+    <p class="ai">Texte und Software entstehen mit KI-Unterstützung und werden von einem Menschen geprüft.</p>
+    <nav aria-label="Rechtliches">
+      <a href="../../de/impressum.html">Impressum</a>
+      <a href="../../de/datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
