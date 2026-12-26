@@ -72,7 +72,7 @@ dd { color: var(--text-2); }
 .years dt { font-variant-numeric: tabular-nums; }
 .years div { grid-template-columns: 5em 1fr; }
 
-.prose h2 { padding-top: 32px; color: var(--text); font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight: 500; }
+.prose h2 { padding-top: 32px; font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem); font-weight: 500; }
 .prose b { color: var(--text); font-weight: 500; }
 .bullets li { position: relative; padding-left: 1.4em; margin-top: 6px; }
 .bullets li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
